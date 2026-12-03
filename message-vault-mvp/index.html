@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Message Vault | MVP Simulation</title>
+<style>
+:root{font-family:"Segoe UI",Arial,sans-serif;color:#152c38;background:#f4f6f6;font-size:16px;--nav:#152e3d;--teal:#006f66;--ink:#163040;--muted:#506570;--line:#cdd7da;--pale:#eef5f4;--green:#245b4e}*{box-sizing:border-box}body{margin:0}.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}aside{background:var(--nav);color:white;padding:30px 17px 24px;display:flex;flex-direction:column;align-items:stretch}.brand{display:flex;gap:11px;align-items:center;font:700 23px Georgia,serif;padding:0 8px;letter-spacing:-.4px}.mark{width:42px;height:42px;border:1px solid #8fb3ae;border-radius:9px;display:grid;place-items:center;font:700 16px Georgia,serif}.mode{font-size:14px;color:#c4dbdf;margin:18px 8px 34px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#e8f2f4;border:0;text-align:left;font-size:16px;font-weight:600;line-height:1.25;padding:13px 14px;border-radius:5px}.nav button:hover{background:#233f4e}.nav button[aria-current=page]{background:#25564c;color:white}.sidefoot{font-size:13px;color:#c4d6da;margin:40px 8px 0;line-height:1.5}.main{padding:19px clamp(22px,3vw,56px) 40px;min-width:0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:23px;border-bottom:1px solid var(--line)}.inline,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.buttons{margin-top:14px}.toolbar label,.control-label,.input-label{font-size:14px;color:var(--muted)}button,select,input{font-family:inherit}.btn,select,input{border:1px solid #b8c8cf;border-radius:5px;font-size:15px;background:white;color:var(--ink);padding:9px 12px;min-height:38px}button{cursor:pointer}.btn:hover,select:hover{border-color:#57877f}.btn.primary{background:var(--teal);border-color:var(--teal);color:white;font-weight:600}.btn.small{padding:6px 11px;min-height:31px;font-size:14px}.btn:disabled{opacity:.48;cursor:default}.btn:focus-visible,select:focus-visible,input:focus-visible,.nav button:focus-visible{outline:3px solid #e4a447;outline-offset:2px}.collection{min-width:180px}.pagehead{margin:29px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{margin:0;letter-spacing:-1.1px;font-size:clamp(30px,3vw,40px);line-height:1.1;font-weight:650}h2{font:700 21px Georgia,serif;margin:0 0 14px;letter-spacing:-.3px}p{line-height:1.47;margin:8px 0}.stamp{font-size:12px;letter-spacing:.02em;color:#21594f;background:#e2f0eb;border:1px solid #a8c9bd;padding:5px 9px;border-radius:4px;font-weight:650}.card{background:white;border:1px solid var(--line);border-radius:8px;padding:20px;margin:0 0 14px}.card p{color:#354e59}.cardtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.cardtop h2{margin:0}.note{font-size:14px;color:var(--muted)}.input-label{display:block;margin:16px 0 5px}.search{width:min(100%,580px)}.scroll{overflow-x:auto;margin-top:13px}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.35}th{background:#f3f6f6;font-size:13px;font-weight:650;color:#465b68}th,td{padding:10px 11px;border-bottom:1px solid #dfe5e7;vertical-align:middle}tr.selected td{background:#f2f8f6}td:first-child{font-weight:550}table.archive td:first-child{font-weight:400}.status{display:inline-block;font-size:13px;border-radius:4px;padding:3px 7px;background:#eef1f3;color:#435661;white-space:nowrap}.status.good{background:#e4f1e9;color:#255b45}.status.wait{background:#fbf1d9;color:#77531b}.facts{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:8px 13px;margin:15px 0 4px;font-size:15px}.facts dt{color:var(--muted)}.facts dd{margin:0}.notice,.empty{padding:12px 14px;border-radius:5px;background:#f2f6f6;color:#314c55;font-size:15px;margin-top:13px}.notice{border-left:3px solid #368074}.confirmbox{margin-top:14px;background:#eef6f4;border:1px solid #bdcec8;padding:14px;border-radius:6px}.confirmbox b{font-size:16px}.confirmbox .buttons{margin-top:9px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}.metric{background:white;border:1px solid var(--line);padding:17px;border-radius:7px}.metric span{font-size:14px;color:var(--muted);display:block}.metric strong{font-size:32px;display:block;margin-top:5px;line-height:1.2}.content-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin-top:18px}.textbtn{background:transparent;border:0;color:var(--teal);text-decoration:underline;text-underline-offset:2px;font:inherit;font-weight:600;padding:6px 2px}.dir{font-weight:600;color:#315b67}.summary{font-size:15px}.hidden{display:none!important}#notice:empty{display:none}.resetbox[hidden]{display:none}.resetbox{border:1px solid #adbfba;margin:9px 0;padding:13px;background:white;border-radius:6px}.topbuttons{display:flex;align-items:center;gap:12px}.perdevice{margin:12px 0 0}.perdevice label{margin-right:7px}.message{min-width:200px}.tagline{color:var(--muted);font-size:14px;margin:4px 0 0}.archivefilter{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+@media(max-width:900px){.shell{grid-template-columns:205px minmax(0,1fr)}aside{padding:24px 12px}.main{padding:15px 20px}.card{padding:16px}.nav button{padding:11px 10px}.brand{font-size:21px}}
+@media(max-width:680px){.shell{display:block}aside{padding:13px 15px 8px}.brand{font-size:19px;padding:0}.mark{width:30px;height:30px}.mode{margin:4px 0 8px 41px;font-size:12px}.nav{display:flex;overflow-x:auto;gap:3px}.nav button{font-size:13px;white-space:nowrap;padding:9px}.sidefoot{display:none}.main{padding:12px}.toolbar{padding-bottom:13px;gap:5px}.toolbar .inline{gap:5px}.collection{min-width:145px}.pagehead{margin:19px 0 12px}.metrics{gap:5px}.metric{padding:10px}.metric strong{font-size:24px}.btn{font-size:14px}.card{padding:12px}.content-footer{align-items:flex-start}.stamp{font-size:11px}.nav::-webkit-scrollbar{height:5px}}
+.review-searchrow{display:grid;grid-template-columns:minmax(13rem,1.4fr) minmax(12rem,1fr) minmax(8.5rem,.55fr);gap:14px;align-items:end}.review-searchrow label,.review-raw>label{display:grid;gap:5px;font-size:.87rem;color:var(--muted);font-weight:550}.review-searchrow input,.review-searchrow select{min-width:0;width:100%;font-size:.92rem;font-weight:400}.review-searchrow.extra{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0}.review-filters,.review-context{margin-top:13px}.review-filters summary,.review-context summary{color:var(--teal);cursor:pointer;font-size:.9rem;font-weight:600}.review-table td{vertical-align:top}.review-table th{white-space:nowrap}.review-table td:first-child{font-weight:400!important}.review-table small,.review-date small{display:block;font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.3}.review-date{white-space:nowrap}.review-message{min-width:12rem;max-width:38rem}.review-message strong,.review-message span{display:block}.review-message strong{font-size:.83rem;color:var(--muted);font-weight:600;margin-bottom:4px}.review-message span{font-size:.95rem;line-height:1.4}.review-row-actions{display:flex;flex-wrap:wrap;gap:5px;min-width:9.1rem}.review-row-actions .btn{white-space:nowrap}.review-direction{display:inline-block;font-size:.78rem;font-weight:650;border-radius:4px;padding:3px 7px;white-space:nowrap}.review-direction.in{color:#285672;background:#eaf1f8}.review-direction.out{color:#185749;background:#e1f2e9}.review-capture{margin-top:16px}.review-capture .inline>span:last-of-type{font-size:.9rem}.review-nav{margin-bottom:20px}.review-thread-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0 12px;border-bottom:1px solid var(--line)}.review-thread-heading h3{margin:0;font-size:1.25rem;line-height:1.3}.review-thread-heading p{margin:4px 0 0;color:var(--muted)}.review-bubbles{list-style:none;margin:16px 0;padding:0;display:flex;flex-direction:column;gap:9px;max-width:60rem}.review-day{font-size:.8rem;color:var(--muted);text-align:center;margin:8px 0}.review-bubble{width:fit-content;max-width:80%;padding:11px 15px;border:1px solid #c9d8df;border-radius:12px;background:#f0f5f8;align-self:flex-start}.review-bubble.out{background:#e7f3ed;border-color:#c4d9cf;align-self:flex-end}.review-bubble[aria-current]{box-shadow:inset 3px 0 #478a7f}.review-bubble-head,.review-bubble-foot{display:flex;justify-content:space-between;align-items:center;gap:16px}.review-bubble-head strong{font-size:.9rem}.review-bubble p{color:var(--ink);margin:7px 0}.review-bubble-foot{font-size:.8rem;color:var(--muted)}.review-bubble-foot .quiet{border:0;background:transparent;text-decoration:underline;color:var(--teal);font-size:.81rem;padding:4px 0;min-height:24px}.review-selected{font-size:.72rem;color:#386f63}.review-pagination{display:flex;gap:12px;align-items:center;justify-content:end;margin-top:15px;color:var(--muted);font-size:.88rem}.review-quote{padding:15px 17px;background:#f0f6f5;border-left:3px solid #4d8e81;border-radius:2px;margin:15px 0!important;font-size:1.06rem}.review-tabs{display:flex;gap:14px;border-bottom:1px solid var(--line);margin:17px 0}.review-tabs button{background:transparent;color:#42616f;border:0;padding:9px 3px;font-size:.94rem;border-bottom:3px solid transparent}.review-tabs button[aria-pressed=true]{color:#005e50;border-color:#087f71;font-weight:650}.review-facts{display:grid;grid-template-columns:minmax(10rem,13rem) minmax(0,1fr);gap:8px 15px;margin:13px 0;font-size:.91rem}.review-facts dt{color:var(--muted)}.review-facts dd{margin:0;overflow-wrap:anywhere}.review-context .review-facts{font-size:.86rem}.review-raw select{margin:5px 0}.review-raw pre{font: .85rem/1.52 "Consolas","Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:26rem;overflow:auto;padding:14px 16px;background:#f3f6f8;border:1px solid var(--line);border-radius:5px;color:#234154}.review-warning{color:#7d3900!important}.review-thread-heading .status{align-self:start}
+@media(max-width:1050px){.review-searchrow{grid-template-columns:1fr 1fr}.review-searchrow label:first-child{grid-column:1/-1}.review-searchrow.extra{grid-template-columns:1fr 1fr 1fr}.review-searchrow.extra label:first-child{grid-column:auto}.review-table{font-size:14px}.review-message{min-width:10rem}.review-row-actions .btn{font-size:13px}}
+@media(max-width:680px){.review-searchrow,.review-searchrow.extra{grid-template-columns:1fr}.review-searchrow label:first-child{grid-column:auto}.review-bubble{max-width:94%}.review-facts{grid-template-columns:minmax(7rem,35%) 1fr;font-size:.85rem}.review-thread-heading{align-items:start}.review-row-actions{min-width:8rem}.review-searchrow{gap:8px}.review-nav{margin-bottom:14px}}
+.review-shortcut{margin:8px 0 4px}.review-shortcut .btn{color:#075f55;border-color:#acc8c0}
+
+</style></head><body>
+<div class="shell">
+<aside><div class="brand"><span class="mark" aria-hidden="true">MV</span><span>Message Vault</span></div><div class="mode">Dedicated phone lab</div><nav class="nav" id="nav" aria-label="Console navigation"></nav><div class="sidefoot">MVP Simulation<br>Fictional demonstration data</div></aside>
+<main class="main"><div class="toolbar"><div class="inline"><label for="collection">Collection</label><select id="collection" class="collection"><option value="mvp">MVP Simulation</option><option value="empty">Empty sample collection</option></select></div><button class="btn" id="refresh" type="button">Refresh</button></div>
+<div class="pagehead"><h1 id="heading" tabindex="-1"></h1><span class="stamp">Simulation</span></div><div id="content"></div><div role="status" aria-live="polite" id="notice"></div>
+<div class="content-footer"><span>Fictional data · Browser-only simulation</span><button class="textbtn" id="reset" type="button">Reset simulation</button></div><div id="resetbox" class="resetbox" hidden><b>Reset this demonstration?</b><p>Restore both sample phones and their original records for your next walkthrough.</p><button class="btn primary" id="confirm-reset" type="button">Reset demo</button> <button class="btn" id="cancel-reset" type="button">Cancel</button></div>
+<noscript><p>Enable JavaScript to use this interactive simulation.</p></noscript></main></div>
+<script>
+"use strict";
+const phones = [
+  {id:"aspen", device:"GOV", person:"Jefferson Stabille GOV", department:"Demo planning", number:"+1 202-555-0106", email:"gov.demo@example.org"},
+  {id:"cedar", device:"HTT", person:"Jefferson Stabille - HTT", department:"Demo operations", number:"+1 202-555-0124", email:"htt.demo@example.org"}
+];
+const pages = {
+  overview:"Overview", people:"People & Devices", readiness:"Capture Readiness & Authorization", archive:"Message Archive"
+};
+const key = "message-vault.synthetic-console.v2";
+const correspondents = {
+  david: {name:"David", title:"Design review"},
+  derek: {name:"Derek", title:"Print proof"},
+  dan: {name:"Dan B", title:"Demo rehearsal"}
+};
+function makeRecord(id, ownerId, peerId, timestamp, direction, body, origin) {
+  const owner = phones.find(p => p.id === ownerId);
+  const peer = correspondents[peerId];
+  const incoming = direction === "Incoming";
+  return {
+    id, phone:ownerId, threadId:ownerId+"-"+peerId, threadTitle:peer.title,
+    participants:[owner.person, peer.name], sender:incoming ? peer.name : owner.person,
+    recipients:[incoming ? owner.person : peer.name],
+    direction, body, occurredAt:timestamp, time:timestamp.slice(11,19), origin
+  };
+}
+const sampleMessages = [
+  ["david","2026-12-01T09:05:00Z","Incoming","I have the first draft of the design slides. Which screen should open the review?"],
+  ["david","2026-12-01T09:08:00Z","Outgoing","Open with the conversation view. A short exchange is easier to follow than a list of records."],
+  ["derek","2026-12-01T14:20:00Z","Incoming","The print proof is ready. Do you want the chart on one page?"],
+  ["derek","2026-12-01T14:22:00Z","Outgoing","Yes, please keep the chart and its caption together."],
+  ["dan","2026-12-02T09:15:00Z","Incoming","Can I run the demo rehearsal on Thursday morning?"],
+  ["dan","2026-12-02T09:17:00Z","Outgoing","That works. Start from the archive and use the sample conversation with David."],
+  ["derek","2026-12-02T13:04:00Z","Incoming","The revised print proof keeps the chart and caption on the same page."],
+  ["derek","2026-12-02T13:11:00Z","Outgoing","Thank you. That version is ready for the practice session."],
+  ["david","2026-12-03T09:02:00Z","Incoming","Can we move the design review to 10? I would like to walk through the sample messages first."],
+  ["david","2026-12-03T09:06:00Z","Outgoing","Yes. I’ll send the updated invite and have the conversation open."],
+  ["dan","2026-12-03T09:16:00Z","Incoming","I ran the demo rehearsal. The thread and the downloadable example both opened."],
+  ["dan","2026-12-03T09:18:00Z","Outgoing","Thanks for checking both. I’ll use that path in the walkthrough."],
+  ["david","2026-12-03T09:22:00Z","Incoming","The invite came through. I’ll start with the two latest messages and then open the original record."],
+  ["david","2026-12-03T09:24:00Z","Outgoing","Sounds good. See you at 10."]
+];
+const recordsSeed = sampleMessages.map(([peer,timestamp,direction,body], index) =>
+  makeRecord("SIM-GOV-"+String(index+1).padStart(4,"0"),"aspen",peer,timestamp,direction,body,"Seed example")
+);
+recordsSeed.find(r => r.id === "SIM-GOV-0007").evidenceState = "pending";
+const exchange = [
+  "Can we move the design review to 10?",
+  "Yes. I’ll send the updated invite."
+];
+function defaults() {
+  return {
+    version:2, collection:"mvp", page:"archive", phone:"aspen", archivePhone:"aspen",
+    devices:{aspen:{linked:true,capture:"stopped",excluded:0},cedar:{linked:false,capture:"disabled",excluded:0}},
+    records:[...recordsSeed], clock:0
+  };
+}
+function validDevice(d){
+  return d && typeof d.linked==="boolean" && ["active","stopped","disabled"].includes(d.capture)
+    && (d.linked || d.capture==="disabled") && Number.isSafeInteger(d.excluded) && d.excluded>=0;
+}
+function validRecord(r) {
+  if (!r || typeof r !== "object") return false;
+  const owner = phones.find(p => p.id === r.phone);
+  if (!owner || !["Incoming","Outgoing"].includes(r.direction)) return false;
+  const peer = Object.entries(correspondents).find(([id]) => r.threadId === owner.id+"-"+id);
+  if (!peer || r.threadTitle !== peer[1].title) return false;
+  const sender = r.direction === "Incoming" ? peer[1].name : owner.person;
+  const receiver = r.direction === "Incoming" ? owner.person : peer[1].name;
+  return /^SIM-(GOV|HTT)-[0-9]+$/.test(r.id) && typeof r.body === "string"
+    && Array.isArray(r.participants) && r.participants.length === 2
+    && r.participants.includes(owner.person) && r.participants.includes(peer[1].name)
+    && r.sender === sender && Array.isArray(r.recipients) && r.recipients.length === 1
+    && r.recipients[0] === receiver && typeof r.occurredAt === "string"
+    && Number.isFinite(Date.parse(r.occurredAt)) && r.time === r.occurredAt.slice(11,19)
+    && (r.evidenceState === undefined || ["pending","verified"].includes(r.evidenceState))
+    && ["Seed example","Simulated exchange"].includes(r.origin);
+}
+function load(){
+  try {
+    let s;
+    try { s=JSON.parse(localStorage.getItem(key)); }
+    catch { s=history.state?.syntheticMvp; }
+    if(s && s.version === 2 && s.devices && phones.every(p=>validDevice(s.devices[p.id]))
+      && Object.prototype.hasOwnProperty.call(pages,s.page)
+      && phones.some(p=>p.id===s.phone) && phones.some(p=>p.id===s.archivePhone)
+      && ["mvp","empty"].includes(s.collection) && Array.isArray(s.records) && s.records.every(validRecord)
+      && Number.isSafeInteger(s.clock) && s.clock>=0 && new Set(s.records.map(r=>r.id)).size===s.records.length) return s;
+  } catch { /* Browser storage may be blocked for local files. */ }
+  return defaults();
+}
+let state=load(),confirmPhone="",filterWord="",flash="";
+const $=s=>document.getElementById(s);
+function save(){
+  try { localStorage.setItem(key,JSON.stringify(state)); }
+  catch {
+    try { history.replaceState({syntheticMvp:state},""); }
+    catch { /* The simulation can still run in memory. */ }
+  }
+}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function h(tag,cls,t){return '<'+tag+(cls?' class="'+cls+'"':'')+'>'+t+'</'+tag+'>';}
+function b(label,action,kind="",value=""){return '<button type="button" class="btn '+kind+'" data-act="'+action+'"'+(value?' data-id="'+value+'"':'')+'>'+label+'</button>';}
+function status(text,cls=""){return '<span class="status '+cls+'">'+text+'</span>';}
+function table(heads,rows,cls=""){return '<div class="scroll"><table class="'+cls+'"><thead><tr>'+heads.map(c=>h("th","",c)).join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>';}
+const phone=()=>phones.find(p=>p.id===state.phone);
+const capText=d=>d.capture==="active"?"Capturing":d.capture==="stopped"?"Stopped":"Disabled";
+const capBadge=d=>status(capText(d),d.capture==="active"?"good":"");
+const enrollBadge=d=>status(d.linked?"Verification complete":"Not linked",d.linked?"good":"wait");
+const card=(title,body)=>'<section class="card"><h2>'+title+'</h2>'+body+'</section>';
+function phoneSelector(current,id){return '<label class="control-label" for="'+id+'">Receiving device</label> <select id="'+id+'">'+phones.map(p=>'<option value="'+p.id+'"'+(current===p.id?" selected":"")+'>'+p.person+'</option>').join("")+'</select>';}
+function overview(){const n=Object.values(state.devices).filter(d=>d.linked).length,going=Object.values(state.devices).filter(d=>d.capture==="active").length;return '<div class="metrics">'+[[n+" / 2","Verified phones"],[going,"Actively capturing"],[state.records.length,"Archived texts"]].map(([v,t])=>'<div class="metric"><span>'+t+'</span><strong>'+v+'</strong></div>').join("")+'</div>'+card("Receiving accounts",table(["Device","Custodian","Enrollment","Capture","Records",""],phones.map(p=>'<tr><td>'+p.device+'</td><td>'+p.person+'</td><td>'+enrollBadge(state.devices[p.id])+'</td><td>'+capBadge(state.devices[p.id])+'</td><td>'+state.records.filter(r=>r.phone===p.id).length+'</td><td>'+b("Open device","person","small",p.id)+'</td></tr>')))+card("Demonstration phones",'<p>Explore the GOV archive for conversations with David, Derek and Dan B. Use the HTT phone to demonstrate enrollment and capture from an empty archive.</p><div class="buttons">'+b("Explore GOV archive","govarchive","primary")+' '+b("Open HTT device","person","","cedar")+'</div>');}
+function directory(){return card("Custodian directory",'<label for="filter" class="input-label">Find a custodian</label><input class="search" type="search" id="filter" placeholder="Name, email or department" value="'+esc(filterWord)+'">'+table(["Name","Email","Department","Phone",""],phones.map(p=>'<tr data-search="'+p.id+'"'+(p.id===state.phone?' class="selected"':'')+'><td>'+p.person+'</td><td>'+p.email+'</td><td>'+p.department+'</td><td>'+p.number+'</td><td>'+b(p.id===state.phone?"Selected":"Select person","person","small",p.id)+'</td></tr>'))+'<p id="nomatch" class="note hidden">No matching custodians.</p>');}
+function selection(){const p=phone();return card(p.person,'<dl class="facts"><dt>Receiving device</dt><dd>'+p.device+'</dd><dt>Department</dt><dd>'+p.department+'</dd><dt>Phone</dt><dd>'+p.number+'</dd></dl>');}
+function controls(p){const d=state.devices[p.id];if(!d.linked)return b("Enroll Signal","enroll","primary");return (d.capture==="active"?b("Stop capture","stop","")+' '+b("Simulate two texts","exchange","primary"):b("Start capture","start","primary"))+' '+b("View messages","openarchive")+(d.capture==="stopped"?' '+b("Try post-Stop text","control"):'');}
+function registration(){const p=phone(),d=state.devices[p.id];return card("Corporate phone registration",table(["Messaging service","Enrollment status","Capture status","Available action"],['<tr><td>Signal</td><td>'+enrollBadge(d)+'</td><td>'+capBadge(d)+'</td><td><div class="inline">'+controls(p)+'</div></td></tr>'])+(confirmPhone===p.id?'<div class="confirmbox"><b>Link '+p.device+' in this simulation?</b><p>The presenter confirms a fictional handset pairing. No QR scan is needed.</p><div class="buttons">'+b("Confirm simulated link","confirm","primary")+' '+b("Cancel","cancel")+'</div></div>':'')+(d.linked?'<p class="note perdevice">'+(d.capture==="active"?'Capture is active for '+p.device+'. Simulate two texts to add an incoming message and a handset reply.':d.capture==="stopped"?'Capture stopped for '+p.device+'. The archive retains previous texts.':'The simulated Signal link is verified. Select Start capture to open a sample exchange.')+'</p>':''));}
+function people(){return directory()+selection()+registration();}
+function readiness(){const p=phone(),d=state.devices[p.id];return card("Selected receiving device",'<div class="archivefilter">'+phoneSelector(p.id,"readinessDevice")+'</div>')+card("Capture readiness",table(["Check","Simulated result"],[['Signal link',enrollBadge(d)],['Sample correspondents',p.id==='aspen'?'David, Derek and Dan B':'David'],['Capture status',capBadge(d)],['Current archive',state.records.filter(r=>r.phone===p.id).length+' records'],['Post-Stop attempts excluded',d.excluded]].map(([x,y])=>'<tr><td>'+x+'</td><td>'+y+'</td></tr>'))+'<div class="buttons">'+(d.linked?controls(p):b("Open enrollment","person","primary",p.id))+'</div>');}
+/* Standalone reviewer for fictional records. No application endpoints are used. */
+const reviewInitial = () => ({
+  device: "", scope: "", query: "", direction: "", evidence: "", from: "", to: "",
+  page: 1, panel: "list", record: "", anchor: "", tab: "fields", raw: "original",
+  origin: "list", advanced: false, searchError: "", threadPage: 0
+});
+let review = reviewInitial();
+function clearArchiveView(){review=reviewInitial();}
+function reviewDevice(id){return phones.find(p=>p.id===id);}
+function reviewRecord(id){return state.records.find(r=>r.id===id);}
+function reviewPeer(r){return r.participants.find(name=>name!==reviewDevice(r.phone).person) || r.threadTitle;}
+function reviewAt(r, seconds=0){return new Date(Date.parse(r.occurredAt)+seconds*1000).toISOString();}
+function reviewTime(iso){return String(iso).slice(0,19).replace("T"," ")+" UTC";}
+function reviewShortTime(iso){return String(iso).slice(11,19);}
+function reviewAction(label, action, id="", kind=""){
+  return '<button type="button" class="btn '+esc(kind)+'" data-review-action="'+esc(action)+'"'+
+    (id?' data-record="'+esc(id)+'"':'')+'>'+esc(label)+'</button>';
+}
+function reviewFields(entries){
+  return '<dl class="review-facts">'+entries.map(([term,value])=>'<dt>'+esc(term)+'</dt><dd>'+esc(value)+'</dd>').join('')+'</dl>';
+}
+function reviewOptions(entries, selected){
+  return entries.map(([id,label])=>'<option value="'+esc(id)+'"'+(id===selected?' selected':'')+'>'+esc(label)+'</option>').join('');
+}
+function reviewDirection(r){return '<span class="review-direction '+(r.direction==="Outgoing"?'out':'in')+'">'+esc(r.direction)+'</span>';}
+function reviewActive(){
+  if(review.device!==state.archivePhone){clearArchiveView();review.device=state.archivePhone;review.scope=state.archivePhone;}
+}
+function reviewEvidenceState(r){return r.evidenceState==="pending"?"pending":"verified";}
+function reviewSearchForm(){
+  const scopeOptions=[["all","All sample devices"],...phones.map(p=>[p.id,p.person+" · "+p.device])];
+  const controls='<form id="review-search"><div class="review-searchrow">'+
+    '<label>Message text, custodian, sender or receiver<input type="search" maxlength="200" name="query" placeholder="Search names, conversations or text" value="'+esc(review.query)+'"></label>'+
+    '<label>Receiving device<select name="scope">'+reviewOptions(scopeOptions,review.scope)+'</select></label>'+
+    '<label>Direction<select name="direction">'+reviewOptions([["","Both directions"],["Incoming","Incoming"],["Outgoing","Outgoing"]],review.direction)+'</select></label></div>'+
+    '<details class="review-filters" id="review-more"'+(review.advanced?' open':'')+'><summary>Date and evidence filters</summary><div class="review-searchrow extra">'+
+    '<label>Received on or after (local time)<input type="datetime-local" name="from" value="'+esc(review.from)+'"></label>'+
+    '<label>Received before (local time)<input type="datetime-local" name="to" value="'+esc(review.to)+'"></label>'+
+    '<label>Evidence state<select name="evidence">'+reviewOptions([["","Any state"],["verified","Verified"],["pending","Pending"],["processing","Processing"],["retry","Retry"],["missing","Missing"],["corrupt","Corrupt"],["failed","Failed"]],review.evidence)+'</select></label></div></details>'+
+    (review.searchError?'<p class="review-warning" role="alert">'+esc(review.searchError)+'</p>':'')+
+    '<div class="buttons"><button class="btn primary" type="submit">Search archive</button>'+reviewAction("Clear filters","clear")+'</div></form>';
+  return card("Search archive",controls);
+}
+function reviewMatches(r){
+  if(review.scope!=="all" && r.phone!==review.scope) return false;
+  if(review.direction && r.direction!==review.direction) return false;
+  if(review.evidence && review.evidence!==reviewEvidenceState(r)) return false;
+  const received=Date.parse(reviewAt(r,1));
+  if(review.from && received<new Date(review.from).getTime())return false;
+  if(review.to && received>=new Date(review.to).getTime())return false;
+  const p=reviewDevice(r.phone);
+  const text=[r.body,r.threadTitle,r.sender,...r.recipients,...r.participants,p.person,p.device,p.number,p.email,r.id].join(" ").toLocaleLowerCase();
+  return !review.query.trim() || text.includes(review.query.trim().toLocaleLowerCase());
+}
+function reviewCaptureLinks(){
+  if(review.scope==="all")return "";
+  const p=reviewDevice(review.scope),d=state.devices[p.id];
+  return '<div class="review-capture"><div class="inline">'+capBadge(d)+'<span>'+esc(p.device)+'</span>'+
+    (d.capture==="active"?b("Simulate two texts","archiveexchange")+" "+b("Stop capture","archivestop"):
+      d.capture==="stopped"?b("Try post-Stop text","archivecontrol"):"")+
+    b("Open device","person","",p.id)+'</div>'+
+    (d.excluded?'<p class="note">Post-Stop attempts excluded for '+esc(p.device)+': '+d.excluded+'.</p>':'')+'</div>';
+}
+function reviewList(){
+  const matches=state.records.filter(reviewMatches).sort((a,b)=>b.occurredAt.localeCompare(a.occurredAt)||b.id.localeCompare(a.id));
+  const pages=Math.max(1,Math.ceil(matches.length/10));
+  review.page=Math.min(review.page,pages);
+  const shown=matches.slice((review.page-1)*10,review.page*10);
+  const rows=shown.map(r=>'<tr><td class="review-date"><span>'+esc(r.occurredAt.slice(0,10))+'</span><small>'+esc(reviewShortTime(reviewAt(r,1)))+' UTC</small></td>'+
+    '<td>'+reviewDirection(r)+'<small>'+esc(r.sender)+'</small></td><td class="review-message"><strong>'+esc(r.threadTitle)+'</strong><span>'+esc(r.body)+'</span></td>'+
+    (review.scope==="all"?'<td>'+esc(reviewDevice(r.phone).person)+'</td>':'')+
+    '<td>'+status(reviewEvidenceState(r)==="verified"?"Verified":"Pending",reviewEvidenceState(r)==="verified"?"good":"wait")+'</td><td><div class="review-row-actions">'+reviewAction('View as conversation','thread',r.id,'small')+reviewAction('View record','record',r.id,'small')+'</div></td></tr>');
+  const summary='<p class="summary">'+esc(review.scope==="all"?"All sample devices":reviewDevice(review.scope).person)+' · '+matches.length+' '+(matches.length===1?'record':'records')+'</p>';
+  const list=shown.length?table(["Received","Direction / sender","Conversation / message",...(review.scope==="all"?["Custodian"]:[]),"Evidence","Actions"],rows,"review-table"):
+    '<p class="empty">No archived messages match the current device and filters.</p>';
+  const paging=pages>1?'<div class="review-pagination">'+(review.page>1?reviewAction('Previous','prev'):'')+'<span>Page '+review.page+' of '+pages+'</span>'+(review.page<pages?reviewAction('Next','next'):'')+'</div>':'';
+  const david=matches.find(r=>r.phone==="aspen"&&reviewPeer(r)==="David");
+  const shortcut=david?'<div class="review-shortcut">'+reviewAction("Open David thread","thread",david.id,"small")+'</div>':'';
+  return reviewSearchForm()+card("Archived messages",summary+shortcut+list+paging+reviewCaptureLinks());
+}
+function reviewConversation(){
+  const anchor=reviewRecord(review.anchor),p=reviewDevice(anchor.phone);
+  const messages=state.records.filter(r=>r.phone===anchor.phone && r.threadId===anchor.threadId).sort((a,b)=>a.occurredAt.localeCompare(b.occurredAt)||a.id.localeCompare(b.id));
+  const count=Math.ceil(messages.length/12), page=Math.min(review.threadPage,count-1);
+  const slice=messages.slice(page*12,page*12+12);
+  let lastDate="";
+  const bubbles=slice.map(r=>{
+    const day=r.occurredAt.slice(0,10),date=day!==lastDate?'<li class="review-day"><time datetime="'+esc(day)+'">'+esc(day)+' · UTC</time></li>':'';
+    lastDate=day;
+    const chosen=r.id===anchor.id;
+    return date+'<li class="review-bubble '+(r.direction==="Outgoing"?'out':'in')+'"'+(chosen?' aria-current="true"':'')+'><div class="review-bubble-head"><strong>'+esc(r.sender)+'</strong>'+reviewDirection(r)+'</div>'+
+      '<p>'+esc(r.body)+'</p><div class="review-bubble-foot"><time datetime="'+esc(r.occurredAt)+'">'+esc(reviewShortTime(r.occurredAt))+' UTC</time>'+reviewAction("View record","record",r.id,"quiet")+'</div>'+
+      (chosen?'<small class="review-selected">Selected message</small>':'')+'</li>';
+  }).join('');
+  return '<section class="card review-thread"><div class="review-nav">'+reviewAction("Back to archived messages","list")+'</div><h2>Archived conversation</h2>'+
+    '<div class="review-thread-heading"><div><h3>'+esc(anchor.threadTitle)+'</h3><p>'+esc(p.person)+' and '+esc(reviewPeer(anchor))+'</p></div><span class="status">'+messages.length+' messages</span></div>'+
+    '<details class="review-context"><summary>Coverage observations</summary><p>Only captured records are shown. The complete message history is unknown. Both directions are shown within the selected device, account and binding.</p>'+
+    reviewFields([["Enrolled device",p.device],["Custodian",p.person],["Other participant",reviewPeer(anchor)],["Binding epoch",1]])+'</details>'+
+    '<ol class="review-bubbles" aria-label="Archived messages in chronological order">'+bubbles+'</ol>'+
+    (count>1?'<div class="review-pagination">'+(page?reviewAction("Earlier messages","earlier"):'')+'<span>Page '+(page+1)+' of '+count+'</span>'+(page+1<count?reviewAction("Later messages","later"):'')+'</div>':'')+'</section>';
+}
+const reviewEncoder=new TextEncoder();
+// FIPS 180-4 SHA-256 for small local fixtures, including file: and isolated sandbox contexts.
+function reviewDigest(input){
+  const source=typeof input==="string"?reviewEncoder.encode(input):input;
+  const bytes=new Uint8Array(Math.ceil((source.length+9)/64)*64);
+  bytes.set(source);bytes[source.length]=128;
+  const view=new DataView(bytes.buffer);
+  view.setUint32(bytes.length-4,source.length*8);
+  const h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  const k=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  const rot=(n,b)=>(n>>>b)|(n<<(32-b));
+  for(let offset=0;offset<bytes.length;offset+=64){
+    const w=new Uint32Array(64);for(let i=0;i<16;i++)w[i]=view.getUint32(offset+i*4);
+    for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];w[i]=(rot(a,7)^rot(a,18)^(a>>>3))+w[i-16]+(rot(b,17)^rot(b,19)^(b>>>10))+w[i-7];}
+    let [a,b,c,d,e,f,g,z]=h;
+    for(let i=0;i<64;i++){
+      const t1=z+(rot(e,6)^rot(e,11)^rot(e,25))+((e&f)^(~e&g))+k[i]+w[i];
+      const t2=(rot(a,2)^rot(a,13)^rot(a,22))+((a&b)^(a&c)^(b&c));
+      z=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
+    }
+    [a,b,c,d,e,f,g,z].forEach((n,i)=>{h[i]=(h[i]+n)>>>0;});
+  }
+  return h.map(n=>n.toString(16).padStart(8,'0')).join('');
+}
+function reviewId(kind,value){
+  const s=reviewDigest("message-vault-simulation/"+kind+"/"+value);
+  return s.slice(0,8)+"-"+s.slice(8,12)+"-8"+s.slice(13,16)+"-a"+s.slice(17,20)+"-"+s.slice(20,32);
+}
+function reviewEvidence(r){
+  const p=reviewDevice(r.phone),incoming=r.direction==="Incoming",owner=reviewId("participant",p.person);
+  const sender=reviewId("participant",r.sender),receiver=reviewId("participant",r.recipients[0]);
+  const operation=reviewId("operation",r.id),receiptId=reviewId("receipt",r.id),device=reviewId("device",r.phone);
+  const sent=Date.parse(r.occurredAt), msg={timestamp:sent,message:r.body,attachments:[]};
+  const envelope={sourceUuid:sender,sourceName:r.sender,timestamp:sent};
+  if(incoming)envelope.dataMessage=msg;
+  else envelope.syncMessage={sentMessage:{destinationUuid:receiver,...msg}};
+  const original=JSON.stringify({simulation:true,jsonrpc:"2.0",method:"receive",params:{result:{account:p.number,envelope}}},null,2);
+  const bytes=reviewEncoder.encode(original),originalHash=reviewDigest(bytes);
+  const committed=reviewAt(r,2);
+  const canonical=JSON.stringify({committed_at:committed,operation:"observation",operation_id:operation,receipt_id:receiptId,schema_version:1});
+  const receipt={id:receiptId,canonical,sha256:reviewDigest(canonical),state:"verified"};
+  const obj={object_id:reviewId("original",r.id),kind:"original",media_type:"application/json",bytes:bytes.length,sha256:originalHash,state:"verified",attempts:1,verified_at:committed,checked_at:committed,base64:btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(""))};
+  const captured={operation_id:operation,device_id:device,device_label:p.device,provider:"Signal",source_account_id:owner,event_ref:"SIM-"+r.id,conversation:r.threadTitle,body:r.body,sender_id:sender,receiver_id:receiver,sender_name:r.sender,phone:incoming?null:p.number,username:null,source_sent_at:r.occurredAt,received_at:reviewAt(r,1),committed_at:committed,custodian_id:reviewId("custodian",p.person),custodian:p.person,receiving_phone:p.number,receiving_phone_basis:"simulated_assignment",binding_id:reviewId("binding",r.phone),binding_version:1,capture_session_id:reviewId("capture",r.phone),evidence_sha256:originalHash,submission_sha256:null,source_format:incoming?"offline-signal-direct-v2":"offline-signal-sent-v1",collection_id:reviewId("collection","MVP Simulation"),participants:{sender_id:sender,receiver_id:receiver,display_name:{state:"observed",value:r.sender}},service_authority:null};
+  const derived={direction:r.direction.toLowerCase(),db_state:"committed",blob_state:"verified",coverage:"captured_records_only",acceptance:"fictional",person_verification:"not_assessed_in_local_enrollment_scope"};
+  return {original,bytes,receipt,objects:[obj],captured,derived};
+}
+function reviewDownload(r,kind){
+  if(reviewEvidenceState(r)!=="verified")return;
+  const e=reviewEvidence(r);let payload,name,type;
+  if(kind==="original"){payload=e.bytes;name="archive-evidence.bin";type="application/octet-stream";}
+  else{
+    const result={schema_version:"message-vault.archive-evidence.v1",simulation:true,exported_at:new Date().toISOString(),verification:"verified",captured:e.captured,derived:e.derived,receipt:e.receipt,objects:e.objects};
+    payload=JSON.stringify(result,null,2);name="evidence-"+e.captured.operation_id+".json";type="application/json";
+  }
+  const url=URL.createObjectURL(new Blob([payload],{type})),a=document.createElement("a");
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1800);
+  const output=$("review-download-status");if(output)output.textContent="Download requested: "+name;
+}
+function reviewDetail(){
+  const r=reviewRecord(review.record),e=reviewEvidence(r),p=reviewDevice(r.phone);
+  const tabs='<div class="review-tabs" aria-label="Record views">'+[["fields","Record fields"],["raw","Raw data"]].map(([k,v])=>'<button type="button" data-review-action="'+k+'" aria-pressed="'+(review.tab===k)+'">'+v+'</button>').join('')+'</div>';
+  const fields=reviewFields([["Custodian at message time",p.person],["Enrolled device",p.device],["Assigned receiving phone",p.number],["Sender",r.sender],["Destination",r.recipients.join(', ')],["Provider","Signal"],["Source time",reviewTime(r.occurredAt)],["Archive receipt",reviewTime(e.captured.received_at)],["Database commit",reviewTime(e.captured.committed_at)],["Operation ID",e.captured.operation_id],["Source format",e.captured.source_format]]);
+  const verified=reviewEvidenceState(r)==="verified";
+  const rawNames=verified?{original:"Original provider JSON",receipt:"Canonical receipt",captured:"Captured fields"}:{receipt:"Canonical receipt",captured:"Captured fields"};
+  if(!Object.hasOwn(rawNames,review.raw))review.raw="receipt";
+  const rawContent=review.raw==="receipt"?e.receipt.canonical:review.raw==="captured"?JSON.stringify(e.captured,null,2):e.original;
+  const raw='<div class="review-raw"><label for="review-raw-kind">Data to inspect</label><select id="review-raw-kind">'+reviewOptions(Object.entries(rawNames),review.raw)+'</select><pre tabindex="0" aria-label="'+esc(rawNames[review.raw])+'">'+esc(rawContent)+'</pre></div>';
+  return '<section class="card review-detail"><div class="review-nav">'+reviewAction(review.origin==="thread"?"Back to conversation":"Back to results","back-record")+'</div><h2>Record details</h2>'+
+    '<div class="review-thread-heading"><div><h3>'+esc(r.threadTitle)+'</h3><p>'+esc(r.sender)+' to '+esc(r.recipients.join(", "))+'</p></div>'+reviewDirection(r)+'</div><p class="review-quote">'+esc(r.body)+'</p>'+tabs+(review.tab==="raw"?raw:fields)+'</section>'+
+    '<section class="card"><h2>Evidence and exports</h2><p>These checksums cover this simulated record’s original bytes and canonical receipt.</p>'+
+    reviewFields([["Original evidence",verified?e.bytes.length+" bytes · UTF-8 JSON · Verified":"Pending verification"],["Evidence SHA-256",verified?e.captured.evidence_sha256:"Awaiting original verification"],["Canonical receipt SHA-256",e.receipt.sha256]])+
+    (verified?'<div class="buttons">'+reviewAction("Download verified evidence (JSON)","download-json",r.id,"primary")+reviewAction("Download original evidence","download-original",r.id)+'</div>':
+      '<p class="note">The database record is committed. Downloads require the original evidence and canonical receipt to verify.</p><div class="buttons"><button class="btn" disabled>Download verified evidence (JSON)</button><button class="btn" disabled>Download original evidence</button></div>')+
+    '<p class="note" role="status" id="review-download-status"></p></section>';
+}
+function archive(){
+  reviewActive();
+  if(review.panel==="thread" && reviewRecord(review.anchor))return reviewConversation();
+  if(review.panel==="record" && reviewRecord(review.record))return reviewDetail();
+  return reviewList();
+}
+function openSampleThread(){
+  const sample=state.records.filter(r=>r.phone==="aspen"&&reviewPeer(r)==="David").sort((a,b)=>a.occurredAt.localeCompare(b.occurredAt))[0];
+  if(!sample)return false;
+  state.collection="mvp";state.page="archive";state.phone=sample.phone;state.archivePhone=sample.phone;
+  reviewActive();review.panel="thread";review.anchor=sample.id;review.threadPage=0;flash="";render();return true;
+}
+function reviewFocus(){
+  const h=document.querySelector("#content h2");if(h){h.tabIndex=-1;h.focus();}
+}
+document.addEventListener("submit",event=>{
+  if(event.target.id!=="review-search")return;
+  event.preventDefault();
+  const form=event.target,e=form.elements,controls=new FormData(form);
+  const from=String(controls.get("from")||""),to=String(controls.get("to")||"");
+  if(from && to && Date.parse(from)>=Date.parse(to)){const end=e.namedItem("to");end.setCustomValidity("The end must be later than the start.");end.reportValidity();return;}
+  const scope=String(controls.get("scope"));if(scope!=="all"&&!reviewDevice(scope))return;
+  if(scope!=="all"){state.archivePhone=scope;state.phone=scope;review.device=scope;}
+  Object.assign(review,{scope,from,to,direction:String(controls.get("direction")),evidence:String(controls.get("evidence")),query:String(controls.get("query")),advanced:$("review-more").open,page:1});
+  render();
+});
+document.addEventListener("input",event=>{
+  if(event.target.closest("#review-search") && ["to","from"].includes(event.target.name)){const end=event.target.form.elements.namedItem("to");end.setCustomValidity("");}
+});
+document.addEventListener("change",event=>{
+  if(event.target.id==="review-raw-kind"){review.raw=event.target.value;render();$("review-raw-kind").focus();}
+});
+document.addEventListener("click",event=>{
+  const trigger=event.target.closest("[data-review-action]");
+  if(!trigger||state.page!=="archive"||state.collection!=="mvp")return;
+  const action=trigger.dataset.reviewAction,r=reviewRecord(trigger.dataset.record);
+  if(action==="download-json"||action==="download-original"){
+    if(r)reviewDownload(r,action==="download-original"?"original":"json");return;
+  }
+  switch(action){
+    case "clear": {const scope=review.scope;clearArchiveView();review.device=state.archivePhone;review.scope=scope;break;}
+    case "prev":review.page=Math.max(1,review.page-1);break;
+    case "next":review.page++;break;
+    case "list":review.panel="list";break;
+    case "thread":{
+      if(!r)return;review.anchor=r.id;review.panel="thread";
+      const rows=state.records.filter(x=>x.phone===r.phone&&x.threadId===r.threadId).sort((a,b)=>a.occurredAt.localeCompare(b.occurredAt)||a.id.localeCompare(b.id));
+      review.threadPage=Math.floor(rows.findIndex(x=>x.id===r.id)/12);break;
+    }
+    case "earlier":review.threadPage=Math.max(0,review.threadPage-1);break;
+    case "later":review.threadPage++;break;
+    case "record":if(!r)return;review.record=r.id;review.origin=review.panel;review.panel="record";review.tab="fields";review.raw="original";break;
+    case "back-record":review.panel=review.origin==="thread"?"thread":"list";break;
+    case "raw":case "fields":review.tab=action;break;
+    default:return;
+  }
+  render();
+  if(["thread","record","list","back-record"].includes(action))reviewFocus();
+  else if(["raw","fields"].includes(action)){document.querySelector('[data-review-action="'+action+'"]')?.focus();}
+});
+
+function filterRows(){const f=filterWord.trim().toLowerCase();let found=0;document.querySelectorAll("[data-search]").forEach(row=>{const p=phones.find(x=>x.id===row.dataset.search);const match=[p.person,p.email,p.department,p.device,p.number].join(" ").toLowerCase().includes(f);row.hidden=!match;if(match)found++;});if($("nomatch"))$("nomatch").classList.toggle("hidden",found>0);}
+function note(t){flash=t;}
+function render(){const empty=state.collection==="empty";$("collection").value=state.collection;$("heading").textContent=pages[state.page];$("nav").innerHTML=Object.entries(pages).map(([k,v])=>'<button type="button" data-nav="'+k+'"'+(state.page===k?' aria-current="page"':'')+'>'+esc(v)+'</button>').join("");$("content").innerHTML=empty?card("Empty sample collection",'<p>This fictional collection contains no phones or messages. Select <strong>MVP Simulation</strong> in the Collection menu to begin the walkthrough.</p>'):({people,overview,archive,readiness})[state.page]();$("notice").className=flash?"notice":"";$("notice").textContent=flash;if(state.page==="people"&&!empty)filterRows();save();}
+function addExchange(owner) {
+  const start = Date.parse("2026-12-03T09:40:00Z");
+  exchange.forEach((body,index) => {
+    state.clock += 1;
+    const timestamp = new Date(start + state.clock * 13000).toISOString().replace(".000Z", "Z");
+    const id = "SIM-"+owner.device+"-"+String(recordsSeed.length + state.clock).padStart(4,"0");
+    state.records.push(makeRecord(id,owner.id,"david",timestamp,index===0?"Incoming":"Outgoing",body,"Simulated exchange"));
+  });
+}
+function act(action,id){if(state.collection!=="mvp")return;flash="";const target=action.startsWith("archive")?state.archivePhone:state.phone;const d=state.devices[target],p=phones.find(x=>x.id===target);switch(action){
+case "govarchive":state.phone="aspen";state.archivePhone="aspen";state.page="archive";break;
+case "person":if(!phones.some(x=>x.id===id))return;state.page="people";state.phone=id;confirmPhone="";break;
+case "enroll":if(!d.linked)confirmPhone=p.id;break;
+case "confirm":if(confirmPhone!==p.id||d.linked)return;d.linked=true;confirmPhone="";note("Simulated Signal link verified for "+p.device+".");break;
+case "cancel":confirmPhone="";break;
+case "start":if(!d.linked||d.capture==="active")return;d.capture="active";note("Simulated capture started for "+p.device+".");break;
+case "stop":case "archivestop":if(d.capture!=="active")return;d.capture="stopped";note("Capture stopped for "+p.device+". Its archived messages remain available.");break;
+case "exchange":case "archiveexchange":if(d.capture!=="active"||!d.linked)return;addExchange(p);note("Two texts archived for "+p.device+".");break;
+case "control":case "archivecontrol":if(d.capture!=="stopped")return;d.excluded+=1;note("The post-Stop test text was excluded. The archive count for "+p.device+" did not change.");break;
+case "openarchive":state.page="archive";state.archivePhone=state.phone;break;
+default:return;}render();}
+document.addEventListener("click",e=>{const n=e.target.closest("[data-nav]"),a=e.target.closest("[data-act]");if(n){state.page=n.dataset.nav;if(state.page==="archive")state.archivePhone=state.phone;confirmPhone="";flash="";render();$("heading").focus();}else if(a){act(a.dataset.act,a.dataset.id);}});
+document.addEventListener("input",e=>{if(e.target.id==="filter"){filterWord=e.target.value;filterRows();}});
+document.addEventListener("change",e=>{const t=e.target;if(t.id==="collection"){state.collection=t.value==="empty"?"empty":"mvp";confirmPhone="";flash="";render();}else if(t.id==="archiveDevice"||t.id==="readinessDevice"){if(!phones.some(p=>p.id===t.value))return;state.phone=t.value;state.archivePhone=t.value;confirmPhone="";flash="";render();}});
+$("refresh").addEventListener("click",()=>{note("Refreshed this browser’s simulation.");render();});
+$("reset").addEventListener("click",()=>{$("resetbox").hidden=false;$("confirm-reset").focus();});
+$("cancel-reset").addEventListener("click",()=>{$("resetbox").hidden=true;$("reset").focus();});
+$("confirm-reset").addEventListener("click",()=>{state=defaults();if(typeof clearArchiveView==="function")clearArchiveView();confirmPhone="";filterWord="";note("Simulation reset. The GOV sample conversations are ready to explore.");$("resetbox").hidden=true;render();$("heading").focus();});
+function openRequestedExample() {
+  if (window.location.hash !== "#example-thread") return false;
+  return openSampleThread();
+}
+window.addEventListener("hashchange", openRequestedExample);
+if (!openRequestedExample()) render();
+</script></body></html>
