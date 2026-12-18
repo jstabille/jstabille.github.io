@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C/K+SgXcYNdPxlhd8yi76OkzP9+6cLelSAftu1AGFsQ='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Ccb9T1PhQVU7L//LDwYw7I9fM/CEtBRrqb4sLAzDVnY='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; connect-src 'none'; object-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>Message Vault · Blank layout</title>
 <style>
@@ -80,13 +80,76 @@ dialog h2{font-size:21px;line-height:1.25;letter-spacing:-.04em;margin:0}
 @media(max-width:520px){#dock{gap:0}#dock .line,#dock .narrow{display:none}#dock button{padding:3px 4px}#demoLink{padding:5px 7px;font-size:12px}#counter{min-width:40px}}
 @media(max-width:375px){#dock #hide{display:none}}
 @media print{#demoTop{display:none}}
+#openActivity{position:absolute;top:16.76707%;height:4.21687%;right:28.75%;width:16%;border:1px solid #bdd8d9;border-radius:.55cqw;font-size:1.035cqw;font-weight:650;display:flex;align-items:center;justify-content:center;gap:.55cqw;color:#006e69;background:white;padding:0}
+#openActivity svg{width:1.32cqw;height:1.32cqw;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#openActivity:hover,#backToFleet:hover{background:#e3f5f1}
+#activity{width:min(var(--pageW),100vw);max-width:100%;padding:0 3.33% 1.5%;background:#f0f5fa;font-size:14px;align-self:start;color:#142b44;box-shadow:0 8px 28px #0e284610}
+#activity:focus{outline:none}
+#activity .chartBox{border:1px solid #d9e3ed;border-radius:15px;background:#fff;padding:20px 22px 14px}
+#activity header,#activity footer,.chartFilters,#activityPeriods,.blankTotals>div{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#activity h2{margin:0;font-size:21px;letter-spacing:-.03em}
+.blankFlag{color:#006e69;background:#e3f5f1;padding:4px 11px;border-radius:20px;font-weight:650;font-size:12px}
+.chartFilters{margin-left:auto}
+#activityPeriods{gap:3px;background:#eef3f8;border-radius:9px;padding:3px}
+#activityPeriods button{min-height:29px;min-width:44px;border-radius:7px;font-size:13px;font-weight:650;color:#516881}
+#activityPeriods button:hover{box-shadow:0 0 0 1px #278580}
+#activityPeriods button[aria-pressed=true]{color:white;background:#123854}
+.chartFilters select{border-radius:7px;border:1px solid #d9e3ed;background:white;color:#142b44;font-weight:550;font-size:13px;min-height:35px;padding:5px 9px}
+.chartFilters select:disabled{color:#536d85;background:#f6f8fa;cursor:default;opacity:1}
+.chartBody{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;margin:19px 0;color:#536d85}
+.blankTotals{display:flex;flex-direction:column;justify-content:center;padding-right:20px;border-right:1px solid #d9e3ed}
+.blankTotals>strong{font-size:38px;color:#536d85;line-height:1}
+.blankTotals b{color:#142b44}
+.blankTotals span{font-size:13px;margin:1px 0 11px}
+.blankTotals>div{margin:5px 0;color:#142b44}
+.blankTotals>div:before{content:'';width:11px;height:11px;border-radius:3px;background:#007d76}
+.blankTotals #waKey:before{background:#447cc0}
+.blankTotals div b{margin-left:auto}
+#activityScope{font-size:13px}
+.blankPlot{display:flex;align-items:center;justify-content:center;flex-direction:column;background:#f6f9fc;border:1px dashed #bdd0e0;border-radius:8px;min-height:152px;text-align:center;margin-top:9px;gap:4px;padding:16px}
+.blankPlot strong{font-size:16px;color:#142b44}
+#activity footer{padding-top:12px;border-top:1px solid #d9e3ed;font-size:13px;color:#536d85}
+#activity footer span{margin-right:auto}
+#activity footer a,#backToFleet{color:#006e69;font-weight:600;text-decoration:none}
+#activity footer a:hover,#backToFleet:hover{text-decoration:underline}
+#backToFleet{padding:5px;border-radius:6px}
+@media(max-width:900px){.chartFilters{margin:0}.chartBody{grid-template-columns:1fr;gap:12px}.blankTotals{padding:0;border:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:5px 12px;justify-content:flex-start}.blankTotals span{margin:0}.blankTotals>strong{font-size:24px}.blankTotals>div{gap:6px}#activity{justify-self:start;padding:0 12px 12px}#activity .chartBox{padding:15px}}
+@media print{#openActivity{display:none!important}#activity{box-shadow:none;break-inside:avoid}}
+
 </style>
 </head>
 <body>
 <main id="viewport" tabindex="-1" aria-label="Message Vault walkthrough">
 <div id="canvas"><section id="surface" aria-label="Application preview">
 <img id="screen" alt="" draggable="false"><div id="copy" class="sr"></div><div id="targets"></div><a class="target" style="top:8.55%;right:3.3%;width:13.8%;height:4.6%" id="demoTop" href="./" aria-label="Open fictional demo on this screen"></a>
-</section></div>
+<button hidden id="openActivity" type="button" aria-controls="activity"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Messages received</button>
+</section>
+<section id="activity" hidden tabindex="-1" aria-labelledby="activityHeading">
+<div class="chartBox">
+<header>
+<h2 id="activityHeading">Messages received</h2>
+<span class="blankFlag">Blank layout</span>
+<div class="chartFilters">
+<div role="group" aria-label="Time range" id="activityPeriods">
+<button type="button" aria-pressed="false">1h</button>
+<button type="button" aria-pressed="true">24h</button>
+<button type="button" aria-pressed="false">7d</button>
+</div>
+<select id="activityProvider" aria-label="Filter chart by provider"><option>All providers</option><option>Signal</option><option>WhatsApp</option></select>
+<select disabled aria-label="Filter chart by device" title="No devices are connected"><option>All devices</option></select>
+</div>
+</header>
+<div class="chartBody">
+<div class="blankTotals"><strong>—</strong><b>Recorded messages</b><span>Incoming only</span>
+<div id="signalKey">Signal <b>—</b></div><div id="waKey">WhatsApp <b>—</b></div></div>
+<div class="blankTime"><div id="activityScope" aria-live="polite">Hourly intervals · Last 24 hours · All providers</div>
+<div class="blankPlot"><strong>Activity unavailable</strong><span>This preview has no connection to message counters.</span></div></div>
+</div>
+<footer><span>Missing readings stay blank. Zero means the counter recorded no arrivals.</span>
+<a href="./#activity" id="activityDemo">See fictional activity →</a>
+<button type="button" id="backToFleet">Back to overview ↑</button></footer>
+</div></section>
+</div>
 </main>
 <nav id="dock" aria-label="Prototype navigation">
 <span class="badge">BLANK LAYOUT</span><a id="demoLink" href="./">Fictional demo →</a><span class="line"></span>
@@ -140,7 +203,7 @@ dialog h2{font-size:21px;line-height:1.25;letter-spacing:-.04em;margin:0}
  }
  function goto(n){
     if(n<0||n>=pages.length)return;
-    if(n===pageIndex){vp.scrollTo(0,0);return;}
+    if(n===pageIndex&&location.hash!=='#activity'){vp.scrollTo(0,0);return;}
     location.hash='screen-'+(n+1);
  }
  function current(){
@@ -230,6 +293,7 @@ dialog h2{font-size:21px;line-height:1.25;letter-spacing:-.04em;margin:0}
     pageIndex=current();const p=pages[pageIndex];
     document.title=p.title+' | Message Vault · Blank layout';
     $('demoLink').href=$('demoTop').href='./#screen-'+(pageIndex+1);
+    $('openActivity').hidden=$('activity').hidden=pageIndex!==0;
     $('copy').textContent=p.text;
     $('screen').src=p.art;surface.setAttribute('aria-label',p.title);
     targets.replaceChildren(...p.elements.map(control));
@@ -239,7 +303,35 @@ dialog h2{font-size:21px;line-height:1.25;letter-spacing:-.04em;margin:0}
     $('prev').disabled=pageIndex===0;$('next').disabled=pageIndex===pages.length-1;
     $('announce').textContent='';
     size();vp.scrollTo(0,0);vp.focus({preventScroll:true});
+    if(location.hash==='#activity')revealActivity();
  }
+ function revealActivity(){
+   $('activity').scrollIntoView({block:'end',inline:'start'});
+   $('activity').focus({preventScroll:true});
+ }
+ $('openActivity').addEventListener('click',()=>{
+   if(location.hash==='#activity')revealActivity();else location.hash='activity';
+ });
+ $('backToFleet').addEventListener('click',()=>{
+   if(location.hash==='#activity')location.hash='screen-1';
+   else{vp.scrollTo(0,0);vp.focus({preventScroll:true})}
+ });
+ const intervals={'1h':'5-minute intervals · Last hour','24h':'Hourly intervals · Last 24 hours','7d':'24-hour intervals · Last 7 days'};
+ let period='24h';
+ function showScope(){
+   const provider=$('activityProvider').value;
+   $('signalKey').hidden=provider==='WhatsApp';
+   $('waKey').hidden=provider==='Signal';
+   $('activityScope').textContent=intervals[period]+' · '+provider;
+ }
+ const choices=$('activityPeriods').querySelectorAll('button');
+ for(const option of choices)option.addEventListener('click',()=>{
+   period=option.textContent;
+   for(const b of choices)b.setAttribute('aria-pressed',String(b===option));
+   showScope();
+ });
+ $('activityProvider').addEventListener('change',showScope);
+
  $('indexBtn').addEventListener('click',index);
  $('prev').addEventListener('click',()=>goto(pageIndex-1));
  $('next').addEventListener('click',()=>goto(pageIndex+1));

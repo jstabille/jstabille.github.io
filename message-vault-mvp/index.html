@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Walk through Message Vault with fictional devices, sample messages and simulated records workflows.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PANn9gKEQzjgyjm8LnnuH13qo/aNw1nzMalXaAwTwnc='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u/CFqJLRZkGjTKJV4D2fdAdDTX5eapRyAORLZiTbL1I='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
 <title>Message Vault | Interactive demo · Fictional data</title>
 <style>
 :root{--nav:#0d2035;--navy:#0d2035;--dark:#102e47;--ink:#142b44;--muted:#536d85;--line:#d9e3ed;--teal:#006e69;--mint:#e3f5f1;--ice:#eff5fa;--blue:#175ea0;--aqua:#58d9ce;--paper:#fff;--bg:#f0f5fa;--slate:#506981;--red:#a62c40;font-family:"Segoe UI",Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
@@ -269,6 +269,67 @@ dialog::backdrop{background:#081e33A6}
 nav{position:relative}
 @media(max-width:900px){.cardhead .actions{max-width:100%}.card .row .btn{white-space:normal}.cap-help .step{padding:8px 0}}
 
+#act-card{margin-bottom:18px;padding:20px 23px 14px}
+.act-heading,.act-filters,.act-context,.act-info,.act-key,.act-gap,.act-pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.act-heading,.act-context{justify-content:space-between}
+.act-filters select{font-size:13px;min-height:35px;margin:0;padding:7px 10px;width:auto;font-weight:550;background:white}
+.act-pills{gap:3px;padding:3px;background:#eef3f8;border-radius:9px;flex-wrap:nowrap}
+.act-pills button{min-height:29px;min-width:46px;border-radius:7px;font-weight:650;color:#516881;font-size:13px}
+.act-pills button[aria-pressed=true]{background:#123854;color:white}
+.act-pills button:hover{box-shadow:0 0 0 1px #278580}
+.act-layout{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:24px;margin:18px 0 13px}
+.act-summary{padding:4px 24px 4px 0;border-right:1px solid #dbe5ef}
+.act-n{font-size:43px;letter-spacing:-1.5px;line-height:1.12;font-weight:700;color:var(--nav)}
+.act-summary b{display:block;font-size:14px;margin:3px 0 2px}
+.act-meta,.act-context,.act-info,.act-more,.act-more p,.act-more summary{font-size:13px;color:#506880}
+.act-meta{margin-bottom:17px}
+.act-key{font-size:14px;margin-top:7px}
+.act-key strong{margin-left:auto}
+.act-key i,.act-gap i{display:inline-block;width:11px;height:11px;border-radius:3px}
+.act-sig{background:#007d76}
+.act-wa{background:#447cc0}
+.act-gap{gap:7px;color:#845000;font-weight:600}
+.act-gap i{border:1px solid #cd9046;background:repeating-linear-gradient(135deg,#fff5dd 0 3px,#c98933 3px 4px)}
+.act-context{padding-left:6px;gap:4px 14px}
+.act-plot,.act-scroll{min-width:0}
+.act-scroll{overflow-x:auto;padding-top:3px}
+.act-scroll svg{display:block;width:100%;min-width:735px;height:auto;max-height:232px}
+.act-item{cursor:pointer}
+.act-item:hover .act-hot,.act-item:focus-visible .act-hot,.act-item.selected .act-hot{fill-opacity:1}
+.act-item.selected .act-hot,.act-item:focus-visible .act-hot{stroke:#195874;stroke-width:1.5px}
+.act-info{border-top:1px solid var(--line);padding:12px 0 4px;gap:8px}
+.act-info .ico{width:16px;height:16px;color:#176f78}
+.act-hint{margin-left:auto}
+.act-more summary{cursor:pointer;font-weight:600;color:#006e69;display:list-item;width:max-content;max-width:100%;padding:5px 0}
+.act-more p{margin:8px 0 15px}
+@media(max-width:1050px){
+.act-layout{grid-template-columns:1fr;gap:13px}
+.act-summary{display:flex;align-items:center;flex-wrap:wrap;gap:7px 13px;border:none;padding:0}
+.act-n{font-size:30px}
+.act-meta,.act-key,.act-summary b{margin:0}
+.act-key{gap:6px}
+}
+@media(max-width:720px){
+#act-card{padding:15px}
+.act-layout{margin-top:12px}
+.act-key{font-size:13px}
+.act-meta{width:100%}
+.act-filters{gap:7px}
+.act-info{display:grid;grid-template-columns:16px 1fr;align-items:start}
+.act-info .act-hint{grid-column:2;margin:0}
+.act-pills button{min-width:38px}
+.act-filters select{font-size:12px;padding-inline:7px}
+.act-scroll svg{min-width:690px}
+}
+#act-card{scroll-margin:22px}
+#act-card:focus{outline:0}
+@media(min-width:1151px) and (max-height:820px){
+ .metrics{padding-block:14px;margin-bottom:14px}
+ .metrics+.fleetpanel .fleetrow td{padding-block:8px}
+ .metrics+.fleetpanel .fleettools{padding-block:11px}
+ .metrics+.fleetpanel .fleetfoot{padding-block:8px}
+ .pagehead:has(+ .metrics){margin-block:16px}
+}
 
 .layout-link{display:inline-flex;align-items:center;gap:7px;color:#006e69;font-weight:600;line-height:1.35;text-decoration:none;padding:5px 12px;border-right:1px solid #d9e3ed}
 .layout-link:hover{text-decoration:underline}
@@ -420,11 +481,128 @@ on('all-devices',()=>{S.dir={...S.filter};go('devices')});
 on('quick',k=>{S.dir.quick=k;render()});
 on('metric',k=>{if(k==='Incidents')return go('alerts');S.dir={quick:k};go('devices')});
 on('refresh',()=>{S.refresh++;render();toast('Demo snapshot refreshed · No live devices connected.')});
-views.overview=()=>head('Fleet overview','Meridian Studio  /  All authorized devices  /  17 Dec 2026',btn('Refresh now','refresh','refresh','outline')+btn('Enroll Device','@enroll','plus'))+
+/* Standalone demo. Simulated historical counters and a one-hour sample inbox. */
+function activityData(){
+ const opt=S.activity||{}, deviceId=opt.device||'all',provider=opt.provider||'all',range=opt.range||'24h';
+ const devices=S.devices.filter(d=>(deviceId==='all'||d.id===deviceId)&&(provider==='all'||d.provider===provider));
+ const clock=m=>[Math.floor(m/60)%24,m%60].map(n=>String(n).padStart(2,'0')).join(':');
+ const counts=()=>({Signal:0,WhatsApp:0});
+ const sum=x=>x.Signal+x.WhatsApp;
+ const combine=arr=>arr.reduce((a,b)=>({Signal:a.Signal+b.Signal,WhatsApp:a.WhatsApp+b.WhatsApp}),counts());
+ const recent=Array.from({length:12},(_,i)=>({...counts(),label:clock(575+5*i),desc:clock(575+5*i)+'–'+clock(580+5*i)+' ET'}));
+ const seen=new Set();
+ for(const m of S.messages){
+  if(m.direction!=='Incoming')continue;
+  const d=devices.find(d=>d.id===m.device);
+  if(!d)continue;
+  const key=d.id+'|'+d.provider+'|'+m.id;
+  if(seen.has(key))continue;
+  const [hh,mm]=m.time.split(':').map(Number),slot=recent[Math.floor((60*hh+mm-575)/5)];
+  if(slot){slot[d.provider]++;seen.add(key)}
+ }
+ const original=['MV-101','MV-102','MV-103','MV-104','MV-105'];
+ const simulated=(n,k)=>{
+  const out=counts();
+  for(let i=0;i<n;i++){
+    const id=original[(k+i)%5],d=devices.find(d=>d.id===id);
+    if(d)out[d.provider]++;
+  }
+  return out
+ };
+ const history=[13,17,12,22,16,19,12,9,14,8,6,9,4,3,1,2,null,0,1,3,6,11,8,0];
+ const hours=history.map((n,i)=>{
+   const m=635+i*60, day=m<1440?16:17;
+   return {...(i===23?combine(recent):simulated(n||0,i)),label:clock(m),desc:day+' Dec · '+clock(m)+'–'+clock(m+60)+' ET',gap:n===null};
+ });
+ const week=[132,159,79,102,176,194,0].map((n,i)=>({...i===6?combine(hours):simulated(n,i),label:(11+i)+' Dec',desc:(10+i)+'–'+(11+i)+' Dec · 10:35 ET',partial:i===6}));
+ const bins=range==='1h'?recent:range==='7d'?week:hours, total=combine(bins);
+ const scope=devices.length===1?devices[0].id:devices.length+' devices';
+ const unit=range==='1h'?'5-minute':range==='7d'?'24-hour':'Hourly';
+ const duration=range==='1h'?'09:35–10:35 ET':range==='7d'?'10–17 Dec · through 10:35 ET':'16–17 Dec · through 10:35 ET';
+ const peak=bins.reduce((j,b,i)=>sum(b)>sum(bins[j])?i:j,0);
+ return {bins,total,sum,range,provider,deviceId,scope,unit,duration,peak,tally:sum(total),partial:bins.some(b=>b.gap||b.partial)};
+}
+function activityPlot(a){
+ const {bins,sum,range,peak}=a,n=bins.length,w=912,h=184,l=36,right=12,y=155,step=(w-l-right)/n;
+ const max=sum(bins[peak]),inc=[1,2,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,150,200,300,500].find(v=>v*4>=max)||Math.ceil(max/4);
+ const levels=Math.min(4,Math.max(2,Math.ceil(max/inc))),top=levels*inc,scale=132/top;
+ const txt=(x,y,s,fill='#506880',size=12,anchor='middle',wt=500)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${wt}" fill="${fill}">${esc(s)}</text>`;
+ let out=`<svg xmlns="http://www.w3.org/2000/svg" width="912" height="184" viewBox="0 0 912 184" role="group" aria-label="Messages received by interval. Select an interval for details." font-family="Inter, Segoe UI, sans-serif"><defs><pattern id="act-hatch" patternUnits="userSpaceOnUse" width="7" height="7"><rect width="7" height="7" fill="#fff7e6"/><path d="M-2 2 L2 -2 M0 7 L7 0 M5 9 L9 5" stroke="#c98a39" stroke-width="1.5"/></pattern></defs>`;
+ for(let i=0;i<=levels;i++){
+  const yy=y-i*inc*scale;
+  out+=`<path d="M${l} ${yy}H${w-right}" stroke="${i?'#dfe8f0':'#b4c5d5'}" stroke-width="1"/>`+txt(l-11,yy+4,i*inc,'#496078',12,'end');
+ }
+ bins.forEach((b,i)=>{
+   const cx=l+(i+.5)*step,bw=Math.min(step*.67,63),x=cx-bw/2,sy=y-scale*b.Signal,ty=y-scale*sum(b);
+   const label=activityDesc(b);
+   out+=`<g class="act-item" data-act="act-inspect" data-val="${i}" tabindex="0" role="button" aria-label="${esc(label)}"><title>${esc(label)}</title><rect class="act-hot" x="${cx-step/2+1}" y="6" width="${step-2}" height="153" rx="5" fill="#e1f0f8" fill-opacity="0"/>`;
+   if(b.gap||b.partial)out+=`<rect x="${x}" y="23" width="${bw}" height="132" rx="3" fill="url(#act-hatch)"/>`;
+   if(!b.gap){
+    if(b.Signal)out+=`<rect x="${x}" y="${sy}" width="${bw}" height="${y-sy}" rx="2" fill="#007d76"/>`;
+    if(b.WhatsApp)out+=`<rect x="${x}" y="${ty}" width="${bw}" height="${sy-ty}" rx="2" fill="#447cc0"/>`;
+    if(!sum(b))out+=`<path d="M${x} ${y}h${bw}" stroke="#8399ae" stroke-width="2"/>`;
+    if(max===0||i===peak||n<=12||!sum(b))out+=txt(cx,ty-7,sum(b)+(b.partial?'+':''),'#183853',13,'middle',700);
+   }
+   if(n!==24||i%3===0||i===23)out+=txt(cx,177,b.label);
+   out+='</g>';
+ });
+ return out+'</svg>';
+}
+function activityDesc(b){
+ if(b.gap)return b.desc+' · Counter unavailable. The message count is unknown.';
+ const n=b.Signal+b.WhatsApp;
+ return b.desc+' · '+(b.partial?'At least ':'')+n+' received · '+b.Signal+' Signal · '+b.WhatsApp+' WhatsApp'+(b.partial?' · 1 hour missing':'');
+}
+function activityPanel(){
+ const a=activityData();
+ const devs=S.devices.filter(d=>a.provider==='all'||a.provider===d.provider);
+ const filters=`<div class="act-filters"><div class="act-pills" role="group" aria-label="Time range">${['1h','24h','7d'].map(k=>`<button type="button" data-act="act-range" data-val="${k}" aria-pressed="${a.range===k}">${k}</button>`).join('')}</div>
+ <select id="act-provider" aria-label="Filter chart by provider">${['all','Signal','WhatsApp'].map(k=>`<option value="${k}" ${a.provider===k?'selected':''}>${k==='all'?'All providers':k}</option>`).join('')}</select>
+ <select id="act-device" aria-label="Filter chart by device"><option value="all">All devices</option>${devs.map(d=>`<option value="${esc(d.id)}" ${d.id===a.deviceId?'selected':''}>${esc(d.id)}</option>`).join('')}</select></div>`;
+ return `<div class="between act-heading"><div class="actions"><h2 id="act-title">Messages received</h2>${badge('Fictional data','teal')}</div>${filters}</div>
+ <div class="act-layout"><div class="act-summary"><div class="act-n">${a.tally}</div><b>${a.partial?'Recorded messages':'Received'}</b><div class="act-meta">${esc(a.scope)} · Incoming only</div>
+ ${['Signal','WhatsApp'].filter(p=>a.provider==='all'||a.provider===p).map(p=>`<div class="act-key"><i class="${p==='Signal'?'act-sig':'act-wa'}"></i>${p}<strong>${a.total[p]}</strong></div>`).join('')}</div>
+ <div class="act-plot"><div class="act-context"><span>${a.unit} intervals · ${a.duration}</span>${a.partial?'<span class="act-gap"><i></i>1 hour missing</span>':'<span>Full counter history</span>'}</div>
+ <div class="act-scroll">${activityPlot(a)}</div></div></div>
+ <div class="act-info">${icon('info')}<span id="act-info" aria-live="polite">${a.partial?'Totals exclude 02:35–03:35 ET on 17 Dec. A zero means no recorded arrivals.':'The last hour uses incoming records from the demo inbox. Handset replies are excluded.'}</span><span class="act-hint">Select a bar for details</span></div>
+ <details class="act-more"><summary>Counts by interval</summary><p>Fictional snapshot through 17 Dec 2026 at 10:35 ET. Earlier hours use simulated counters. The final hour counts each incoming message once per device in the sample archive. Missing counter history leaves the total incomplete. Device heartbeats and database delivery are tracked separately.</p>${table(['Interval','Signal','WhatsApp','Received','Counter coverage'],a.bins.map(b=>[b.desc,b.gap?'—':b.Signal,b.gap?'—':b.WhatsApp,b.gap?'—':(a.sum(b)+(b.partial?'+':'')),b.gap?'Unavailable':b.partial?'23 of 24 hours':'Complete']))}</details>`;
+}
+function activityRefresh(sel){
+ const el=$('act-card');if(!el)return;
+ el.innerHTML=activityPanel();
+ el.querySelector(sel)?.focus({preventScroll:true});
+}
+on('act-range',r=>{
+ (S.activity ||= {}).range=r;
+ activityRefresh('[data-act="act-range"][data-val="'+r+'"]')
+});
+on('act-inspect',(i,el)=>{
+ const b=activityData().bins[Number(i)];if(!b)return;
+ document.querySelectorAll('.act-item').forEach(x=>x.classList.toggle('selected',x===el));
+ $('act-info').textContent=activityDesc(b);
+});
+document.addEventListener('keydown',e=>{
+ if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.act==='act-inspect'){
+  e.preventDefault();actions['act-inspect'](e.target.dataset.val,e.target);
+ }
+});
+document.addEventListener('change',e=>{
+ const t=e.target;if(!['act-device','act-provider'].includes(t.id))return;
+ const f=S.activity ||= {};
+ if(t.id==='act-provider'){f.provider=t.value;f.device='all'}else f.device=t.value;
+ activityRefresh('#'+t.id);
+});
+on('act-open',()=>{
+ if(location.hash!=='#activity'){location.hash='activity';return}
+ const card=$('act-card');card.scrollIntoView({block:'start'});card.focus({preventScroll:true})
+});
+
+views.overview=()=>head('Fleet overview','Meridian Studio  /  All authorized devices  /  17 Dec 2026',btn('Messages received','act-open','pulse','outline')+btn('Refresh now','refresh','refresh','outline')+btn('Enroll Device','@enroll','plus'))+
  `<section class="dark metrics" aria-label="Fleet totals">${stats().map(([ic,t,n,s,k])=>`<button class="metric" data-act="metric" data-val="${k}"><span class="stampico">${icon(ic)}</span><span><b>${t}</b><strong>${n}</strong><small>${s}</small></span></button>`).join('')}</section>
  <section class="card fleetpanel"><div class="between fleettools"><div class="actions"><h2>Device health</h2>${badge('Issues first','teal')}</div><div class="actions">${finder('filter-q',S.filter)}${select('filter-status','',statuses,S.filter.status)}</div><div class="actions"><span class="fresh small muted">Last refresh 10:35:${String(S.refresh%60).padStart(2,'0')} ET</span>${browse()}</div></div>
  <div id="fleetrows">${fleetRows('filter')}</div></section>
- <section class="card queuebar space"><div>${icon('layers')}Pending deliveries <strong>${queue()}</strong></div><div>${icon('clock')}Oldest pending item <strong>13 min</strong></div><div>${icon('db')}Last database commit <strong>${last()} ET</strong></div>${btn('Component health','@components','arrow','link')}</section>`;
+ <section class="card queuebar space"><div>${icon('layers')}Pending deliveries <strong>${queue()}</strong></div><div>${icon('clock')}Oldest pending item <strong>13 min</strong></div><div>${icon('db')}Last database commit <strong>${last()} ET</strong></div>${btn('Component health','@components','arrow','link')}</section>
+ <section id="act-card" tabindex="-1" aria-labelledby="act-title" class="card space">${activityPanel()}</section>`;
 views.devices=()=>{
  const filters=`<div class="stack"><div class="quick">${[['All devices','phone'],['Reporting','pulse'],['Needs attention','alert'],['Stale or unknown','clock'],['Pending deliveries','layers']].map(([k,ic])=>`<button data-act="quick" data-val="${k}" class="${(S.dir.quick||'All devices')===k?'picked':''}">${icon(ic)}${k}</button>`).join('')}</div>${select('dir-provider','Provider',['All providers','Signal','WhatsApp'],S.dir.provider)}${select('dir-group','Device group',['All groups','Design','Events'],S.dir.group)}${select('dir-status','Health',statuses,S.dir.status)}</div>`;
  return head('Device directory','All authorized devices  /  Meridian Studio',btn('Create User','@create','user','outline')+btn('Enroll Device','@enroll','plus'))+
@@ -1121,14 +1299,14 @@ const groups=[
 ];
 const pages='overview devices enroll link test follow detail search record analysis report review exports foia nara package holds users create audit components alerts access guidance'.split(' ');
 const labels=Object.assign({},...groups.map(g=>g[2]),{devices:'Device directory',analysis:'Insider Threat Analysis',link:'Link & verify',report:'AI threat analysis report',foia:'FOIA review package',nara:'NARA transfer preparation',guidance:'Records guidance',components:'Component health',alerts:'Alerts and coverage'});
-const route=()=>{let page=location.hash.slice(1);if(page==='example-thread')return 'record';if(/^screen-\d+$/.test(page))page=pages[+page.split('-')[1]-1];return pages.includes(page)?page:'overview'};
+const route=()=>{let page=location.hash.slice(1);if(page==='activity')return 'overview';if(page==='example-thread')return 'record';if(/^screen-\d+$/.test(page))page=pages[+page.split('-')[1]-1];return pages.includes(page)?page:'overview'};
 function go(page){closeModal();if(location.hash==='#'+page){render();scrollTo(0,0)}else location.hash=page}
 function navitem(id,label,current,ic=''){return `<a href="#${id}" ${current?'class="active" aria-current="page"':''}>${icon(ic)}${label}</a>`}
 function render(){
  const page=route(),group=groups.find(g=>Object.hasOwn(g[2],page)),index=pages.indexOf(page);
  document.title=labels[page]+' | Message Vault · Fictional demo';
  $('top').innerHTML=`<div class="mast wrap"><a class="brand" href="#overview"><span class="logo">${icon('shield')}</span>Message Vault</a><nav class="mainnav" aria-label="Main navigation">${groups.map(g=>navitem(Object.keys(g[2])[0],g[0],group===g,g[1])).join('')}</nav><span class="demo-label">Demo · Fictional data</span></div>`;
- $('secondary').innerHTML=`<div class="wrap navrow"><nav aria-label="${group[0]} screens">${Object.entries(group[2]).map(([id,name])=>navitem(id,name,id===page)).join('')}</nav><div class="identity"><a class="layout-link" href="mockup.html#screen-${index+1}" target="_blank" rel="noopener noreferrer" title="Open the matching blank screen in a new tab">${icon('layers')} Blank layout <span aria-hidden="true">↗</span></a>${btn('Reset demo','reset','refresh','link')}</div></div>`;
+ $('secondary').innerHTML=`<div class="wrap navrow"><nav aria-label="${group[0]} screens">${Object.entries(group[2]).map(([id,name])=>navitem(id,name,id===page)).join('')}</nav><div class="identity"><a class="layout-link" href="mockup.html#${location.hash==='#activity'?'activity':'screen-'+(index+1)}" target="_blank" rel="noopener noreferrer" title="Open the matching blank screen in a new tab">${icon('layers')} Blank layout <span aria-hidden="true">↗</span></a>${btn('Reset demo','reset','refresh','link')}</div></div>`;
  $('main').innerHTML=views[page]();
  $('footer').innerHTML=`<div class="foot"><div class="actions">${icon('info')} Fictional data only. No live services. Changes stay in this tab until reset or reload.</div><div class="actions">${btn('Screen index','index','grid','link')} &nbsp; ${btn('Previous','@'+pages[(index+23)%24],'back','link')} <b>${String(index+1).padStart(2,'0')} / 24</b> ${btn('Next','@'+pages[(index+1)%24],'arrow','link')}</div></div>`;
  document.querySelectorAll('nav a.active').forEach(a=>{const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-15});
@@ -1145,7 +1323,8 @@ document.addEventListener('click',e=>{
 function changeScreen(){
  closeModal();
  if(location.hash==='#example-thread') S.record='MSG-204';
- render();scrollTo(0,0)
+ render();
+ if(location.hash==='#activity')actions['act-open']();else scrollTo(0,0)
 }
 window.addEventListener('hashchange',changeScreen);
 if('scrollRestoration' in history)history.scrollRestoration='manual';
