@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Walk through Message Vault with fictional devices, sample messages and simulated records workflows.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9mRoBEYo9pGHxF1SSjQQ6sdRVlKPeuEqCPGnGMsrtgw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PANn9gKEQzjgyjm8LnnuH13qo/aNw1nzMalXaAwTwnc='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
 <title>Message Vault | Interactive demo · Fictional data</title>
 <style>
 :root{--nav:#0d2035;--navy:#0d2035;--dark:#102e47;--ink:#142b44;--muted:#536d85;--line:#d9e3ed;--teal:#006e69;--mint:#e3f5f1;--ice:#eff5fa;--blue:#175ea0;--aqua:#58d9ce;--paper:#fff;--bg:#f0f5fa;--slate:#506981;--red:#a62c40;font-family:"Segoe UI",Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
@@ -269,6 +269,13 @@ dialog::backdrop{background:#081e33A6}
 nav{position:relative}
 @media(max-width:900px){.cardhead .actions{max-width:100%}.card .row .btn{white-space:normal}.cap-help .step{padding:8px 0}}
 
+
+.layout-link{display:inline-flex;align-items:center;gap:7px;color:#006e69;font-weight:600;line-height:1.35;text-decoration:none;padding:5px 12px;border-right:1px solid #d9e3ed}
+.layout-link:hover{text-decoration:underline}
+.layout-link .ico{width:16px;height:16px}
+.identity .layout-link span{display:inline;font-size:14px;color:inherit;margin:0}
+@media(max-width:800px){.identity{gap:7px}.layout-link{padding:5px 8px 5px 0;font-size:12px}}
+@media(max-width:650px){.identity{gap:8px;justify-content:space-between}.navrow{flex-direction:column;gap:0;align-items:stretch;padding-bottom:4px}.navrow nav{min-height:44px}.layout-link{border:0}.identity .ico{display:inline;width:14px;height:14px}}
 </style>
 </head>
 <body>
@@ -1121,7 +1128,7 @@ function render(){
  const page=route(),group=groups.find(g=>Object.hasOwn(g[2],page)),index=pages.indexOf(page);
  document.title=labels[page]+' | Message Vault · Fictional demo';
  $('top').innerHTML=`<div class="mast wrap"><a class="brand" href="#overview"><span class="logo">${icon('shield')}</span>Message Vault</a><nav class="mainnav" aria-label="Main navigation">${groups.map(g=>navitem(Object.keys(g[2])[0],g[0],group===g,g[1])).join('')}</nav><span class="demo-label">Demo · Fictional data</span></div>`;
- $('secondary').innerHTML=`<div class="wrap navrow"><nav aria-label="${group[0]} screens">${Object.entries(group[2]).map(([id,name])=>navitem(id,name,id===page)).join('')}</nav><div class="identity"><span>${icon('layers')} &nbsp;MVP · Demo Console</span>${btn('Reset demo','reset','refresh','link')}</div></div>`;
+ $('secondary').innerHTML=`<div class="wrap navrow"><nav aria-label="${group[0]} screens">${Object.entries(group[2]).map(([id,name])=>navitem(id,name,id===page)).join('')}</nav><div class="identity"><a class="layout-link" href="mockup.html#screen-${index+1}" target="_blank" rel="noopener noreferrer" title="Open the matching blank screen in a new tab">${icon('layers')} Blank layout <span aria-hidden="true">↗</span></a>${btn('Reset demo','reset','refresh','link')}</div></div>`;
  $('main').innerHTML=views[page]();
  $('footer').innerHTML=`<div class="foot"><div class="actions">${icon('info')} Fictional data only. No live services. Changes stay in this tab until reset or reload.</div><div class="actions">${btn('Screen index','index','grid','link')} &nbsp; ${btn('Previous','@'+pages[(index+23)%24],'back','link')} <b>${String(index+1).padStart(2,'0')} / 24</b> ${btn('Next','@'+pages[(index+1)%24],'arrow','link')}</div></div>`;
  document.querySelectorAll('nav a.active').forEach(a=>{const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-15});
