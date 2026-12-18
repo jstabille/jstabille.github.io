@@ -1,411 +1,1149 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'"><title>Message Vault | MVP Simulation</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Walk through Message Vault with fictional devices, sample messages and simulated records workflows.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9mRoBEYo9pGHxF1SSjQQ6sdRVlKPeuEqCPGnGMsrtgw='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
+<title>Message Vault | Interactive demo · Fictional data</title>
 <style>
-:root{font-family:"Segoe UI",Arial,sans-serif;color:#152c38;background:#f4f6f6;font-size:16px;--nav:#152e3d;--teal:#006f66;--ink:#163040;--muted:#506570;--line:#cdd7da;--pale:#eef5f4;--green:#245b4e}*{box-sizing:border-box}body{margin:0}.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}aside{background:var(--nav);color:white;padding:30px 17px 24px;display:flex;flex-direction:column;align-items:stretch}.brand{display:flex;gap:11px;align-items:center;font:700 23px Georgia,serif;padding:0 8px;letter-spacing:-.4px}.mark{width:42px;height:42px;border:1px solid #8fb3ae;border-radius:9px;display:grid;place-items:center;font:700 16px Georgia,serif}.mode{font-size:14px;color:#c4dbdf;margin:18px 8px 34px}.nav{display:grid;gap:6px}.nav button{background:transparent;color:#e8f2f4;border:0;text-align:left;font-size:16px;font-weight:600;line-height:1.25;padding:13px 14px;border-radius:5px}.nav button:hover{background:#233f4e}.nav button[aria-current=page]{background:#25564c;color:white}.sidefoot{font-size:13px;color:#c4d6da;margin:40px 8px 0;line-height:1.5}.main{padding:19px clamp(22px,3vw,56px) 40px;min-width:0}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:23px;border-bottom:1px solid var(--line)}.inline,.buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.buttons{margin-top:14px}.toolbar label,.control-label,.input-label{font-size:14px;color:var(--muted)}button,select,input{font-family:inherit}.btn,select,input{border:1px solid #b8c8cf;border-radius:5px;font-size:15px;background:white;color:var(--ink);padding:9px 12px;min-height:38px}button{cursor:pointer}.btn:hover,select:hover{border-color:#57877f}.btn.primary{background:var(--teal);border-color:var(--teal);color:white;font-weight:600}.btn.small{padding:6px 11px;min-height:31px;font-size:14px}.btn:disabled{opacity:.48;cursor:default}.btn:focus-visible,select:focus-visible,input:focus-visible,.nav button:focus-visible{outline:3px solid #e4a447;outline-offset:2px}.collection{min-width:180px}.pagehead{margin:29px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{margin:0;letter-spacing:-1.1px;font-size:clamp(30px,3vw,40px);line-height:1.1;font-weight:650}h2{font:700 21px Georgia,serif;margin:0 0 14px;letter-spacing:-.3px}p{line-height:1.47;margin:8px 0}.stamp{font-size:12px;letter-spacing:.02em;color:#21594f;background:#e2f0eb;border:1px solid #a8c9bd;padding:5px 9px;border-radius:4px;font-weight:650}.card{background:white;border:1px solid var(--line);border-radius:8px;padding:20px;margin:0 0 14px}.card p{color:#354e59}.cardtop{display:flex;justify-content:space-between;align-items:center;gap:12px}.cardtop h2{margin:0}.note{font-size:14px;color:var(--muted)}.input-label{display:block;margin:16px 0 5px}.search{width:min(100%,580px)}.scroll{overflow-x:auto;margin-top:13px}table{width:100%;border-collapse:collapse;text-align:left;font-size:15px;line-height:1.35}th{background:#f3f6f6;font-size:13px;font-weight:650;color:#465b68}th,td{padding:10px 11px;border-bottom:1px solid #dfe5e7;vertical-align:middle}tr.selected td{background:#f2f8f6}td:first-child{font-weight:550}table.archive td:first-child{font-weight:400}.status{display:inline-block;font-size:13px;border-radius:4px;padding:3px 7px;background:#eef1f3;color:#435661;white-space:nowrap}.status.good{background:#e4f1e9;color:#255b45}.status.wait{background:#fbf1d9;color:#77531b}.facts{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:8px 13px;margin:15px 0 4px;font-size:15px}.facts dt{color:var(--muted)}.facts dd{margin:0}.notice,.empty{padding:12px 14px;border-radius:5px;background:#f2f6f6;color:#314c55;font-size:15px;margin-top:13px}.notice{border-left:3px solid #368074}.confirmbox{margin-top:14px;background:#eef6f4;border:1px solid #bdcec8;padding:14px;border-radius:6px}.confirmbox b{font-size:16px}.confirmbox .buttons{margin-top:9px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 14px}.metric{background:white;border:1px solid var(--line);padding:17px;border-radius:7px}.metric span{font-size:14px;color:var(--muted);display:block}.metric strong{font-size:32px;display:block;margin-top:5px;line-height:1.2}.content-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:13px;margin-top:18px}.textbtn{background:transparent;border:0;color:var(--teal);text-decoration:underline;text-underline-offset:2px;font:inherit;font-weight:600;padding:6px 2px}.dir{font-weight:600;color:#315b67}.summary{font-size:15px}.hidden{display:none!important}#notice:empty{display:none}.resetbox[hidden]{display:none}.resetbox{border:1px solid #adbfba;margin:9px 0;padding:13px;background:white;border-radius:6px}.topbuttons{display:flex;align-items:center;gap:12px}.perdevice{margin:12px 0 0}.perdevice label{margin-right:7px}.message{min-width:200px}.tagline{color:var(--muted);font-size:14px;margin:4px 0 0}.archivefilter{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-@media(max-width:900px){.shell{grid-template-columns:205px minmax(0,1fr)}aside{padding:24px 12px}.main{padding:15px 20px}.card{padding:16px}.nav button{padding:11px 10px}.brand{font-size:21px}}
-@media(max-width:680px){.shell{display:block}aside{padding:13px 15px 8px}.brand{font-size:19px;padding:0}.mark{width:30px;height:30px}.mode{margin:4px 0 8px 41px;font-size:12px}.nav{display:flex;overflow-x:auto;gap:3px}.nav button{font-size:13px;white-space:nowrap;padding:9px}.sidefoot{display:none}.main{padding:12px}.toolbar{padding-bottom:13px;gap:5px}.toolbar .inline{gap:5px}.collection{min-width:145px}.pagehead{margin:19px 0 12px}.metrics{gap:5px}.metric{padding:10px}.metric strong{font-size:24px}.btn{font-size:14px}.card{padding:12px}.content-footer{align-items:flex-start}.stamp{font-size:11px}.nav::-webkit-scrollbar{height:5px}}
-.review-searchrow{display:grid;grid-template-columns:minmax(13rem,1.4fr) minmax(12rem,1fr) minmax(8.5rem,.55fr);gap:14px;align-items:end}.review-searchrow label,.review-raw>label{display:grid;gap:5px;font-size:.87rem;color:var(--muted);font-weight:550}.review-searchrow input,.review-searchrow select{min-width:0;width:100%;font-size:.92rem;font-weight:400}.review-searchrow.extra{grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 0}.review-filters,.review-context{margin-top:13px}.review-filters summary,.review-context summary{color:var(--teal);cursor:pointer;font-size:.9rem;font-weight:600}.review-table td{vertical-align:top}.review-table th{white-space:nowrap}.review-table td:first-child{font-weight:400!important}.review-table small,.review-date small{display:block;font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.3}.review-date{white-space:nowrap}.review-message{min-width:12rem;max-width:38rem}.review-message strong,.review-message span{display:block}.review-message strong{font-size:.83rem;color:var(--muted);font-weight:600;margin-bottom:4px}.review-message span{font-size:.95rem;line-height:1.4}.review-row-actions{display:flex;flex-wrap:wrap;gap:5px;min-width:9.1rem}.review-row-actions .btn{white-space:nowrap}.review-direction{display:inline-block;font-size:.78rem;font-weight:650;border-radius:4px;padding:3px 7px;white-space:nowrap}.review-direction.in{color:#285672;background:#eaf1f8}.review-direction.out{color:#185749;background:#e1f2e9}.review-capture{margin-top:16px}.review-capture .inline>span:last-of-type{font-size:.9rem}.review-nav{margin-bottom:20px}.review-thread-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0 12px;border-bottom:1px solid var(--line)}.review-thread-heading h3{margin:0;font-size:1.25rem;line-height:1.3}.review-thread-heading p{margin:4px 0 0;color:var(--muted)}.review-bubbles{list-style:none;margin:16px 0;padding:0;display:flex;flex-direction:column;gap:9px;max-width:60rem}.review-day{font-size:.8rem;color:var(--muted);text-align:center;margin:8px 0}.review-bubble{width:fit-content;max-width:80%;padding:11px 15px;border:1px solid #c9d8df;border-radius:12px;background:#f0f5f8;align-self:flex-start}.review-bubble.out{background:#e7f3ed;border-color:#c4d9cf;align-self:flex-end}.review-bubble[aria-current]{box-shadow:inset 3px 0 #478a7f}.review-bubble-head,.review-bubble-foot{display:flex;justify-content:space-between;align-items:center;gap:16px}.review-bubble-head strong{font-size:.9rem}.review-bubble p{color:var(--ink);margin:7px 0}.review-bubble-foot{font-size:.8rem;color:var(--muted)}.review-bubble-foot .quiet{border:0;background:transparent;text-decoration:underline;color:var(--teal);font-size:.81rem;padding:4px 0;min-height:24px}.review-selected{font-size:.72rem;color:#386f63}.review-pagination{display:flex;gap:12px;align-items:center;justify-content:end;margin-top:15px;color:var(--muted);font-size:.88rem}.review-quote{padding:15px 17px;background:#f0f6f5;border-left:3px solid #4d8e81;border-radius:2px;margin:15px 0!important;font-size:1.06rem}.review-tabs{display:flex;gap:14px;border-bottom:1px solid var(--line);margin:17px 0}.review-tabs button{background:transparent;color:#42616f;border:0;padding:9px 3px;font-size:.94rem;border-bottom:3px solid transparent}.review-tabs button[aria-pressed=true]{color:#005e50;border-color:#087f71;font-weight:650}.review-facts{display:grid;grid-template-columns:minmax(10rem,13rem) minmax(0,1fr);gap:8px 15px;margin:13px 0;font-size:.91rem}.review-facts dt{color:var(--muted)}.review-facts dd{margin:0;overflow-wrap:anywhere}.review-context .review-facts{font-size:.86rem}.review-raw select{margin:5px 0}.review-raw pre{font: .85rem/1.52 "Consolas","Courier New",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:26rem;overflow:auto;padding:14px 16px;background:#f3f6f8;border:1px solid var(--line);border-radius:5px;color:#234154}.review-warning{color:#7d3900!important}.review-thread-heading .status{align-self:start}
-@media(max-width:1050px){.review-searchrow{grid-template-columns:1fr 1fr}.review-searchrow label:first-child{grid-column:1/-1}.review-searchrow.extra{grid-template-columns:1fr 1fr 1fr}.review-searchrow.extra label:first-child{grid-column:auto}.review-table{font-size:14px}.review-message{min-width:10rem}.review-row-actions .btn{font-size:13px}}
-@media(max-width:680px){.review-searchrow,.review-searchrow.extra{grid-template-columns:1fr}.review-searchrow label:first-child{grid-column:auto}.review-bubble{max-width:94%}.review-facts{grid-template-columns:minmax(7rem,35%) 1fr;font-size:.85rem}.review-thread-heading{align-items:start}.review-row-actions{min-width:8rem}.review-searchrow{gap:8px}.review-nav{margin-bottom:14px}}
-.review-shortcut{margin:8px 0 4px}.review-shortcut .btn{color:#075f55;border-color:#acc8c0}
+:root{--nav:#0d2035;--navy:#0d2035;--dark:#102e47;--ink:#142b44;--muted:#536d85;--line:#d9e3ed;--teal:#006e69;--mint:#e3f5f1;--ice:#eff5fa;--blue:#175ea0;--aqua:#58d9ce;--paper:#fff;--bg:#f0f5fa;--slate:#506981;--red:#a62c40;font-family:"Segoe UI",Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+h1,h2,h3,strong,b,th{font-weight:650}
+h1{font-size:clamp(25px,2.24vw,32px);color:var(--nav);line-height:1.2;letter-spacing:-.75px}
+h2{font-size:20px;letter-spacing:-.31px;line-height:1.32}
+h3{font-size:15px;line-height:1.4}
+p{font-size:14px;color:var(--muted);line-height:1.55}
+p+p,h2+p,h3+p{margin-top:7px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:0;cursor:pointer}
+button:disabled{opacity:.56;cursor:default}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #26b9af;outline-offset:2px}
+[hidden]{display:none!important}
+.ico{width:18px;height:18px;flex:none;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1520px;width:100%;margin:0 auto;padding:0 clamp(20px,3.3vw,50px)}
+#top{color:white;background:var(--nav)}
+.mast,.brand,.mainnav,.mainnav a,.navrow,.navrow nav,.demo-label,.actions,.btn,.between,.cardhead,.pagehead,.foot,.identity{display:flex;align-items:center}
+.mast,.navrow{justify-content:space-between;gap:16px}
+.mast{height:72px}
+.brand{font-weight:650;font-size:21px;letter-spacing:-.5px;gap:12px;padding-right:22px;white-space:nowrap;color:white;text-decoration:none;border-right:1px solid #3e5369}
+.logo,.stampico{width:38px;height:38px;border-radius:12px;display:inline-grid;place-items:center;background:var(--aqua);color:var(--nav);flex:none}
+.logo .ico{height:26px;width:26px;stroke-width:2}
+.mainnav{flex:1;align-self:stretch;gap:clamp(5px,1vw,18px)}
+.mainnav a{padding:3px 8px 0;gap:8px;height:100%;border-bottom:3px solid transparent;color:#cad6e3;text-decoration:none;font-weight:500;white-space:nowrap;font-size:15px}
+.mainnav a.active,.mainnav a:hover{color:var(--aqua);border-color:var(--aqua)}
+.demo-label{font-size:12px;font-weight:650;color:#ffe5ac;background:#47392f;border:1px solid #6f5940;padding:7px 13px;gap:8px;border-radius:24px;white-space:nowrap}
+.demo-label:before{content:"";width:7px;height:7px;background:#f9c058;border-radius:50%}
+#secondary{background:white;border-bottom:1px solid var(--line)}
+.navrow{min-height:56px}
+.navrow nav{gap:3px;overflow:auto;scrollbar-width:thin}
+.navrow a{color:var(--muted);font-size:14px;text-decoration:none;white-space:nowrap;padding:8px 14px;font-weight:500;border-radius:8px}
+.navrow a.active,.navrow a:hover{color:var(--teal);background:var(--mint);font-weight:600}
+.identity{gap:15px;white-space:nowrap;font-size:13px;color:var(--muted)}
+.identity button{font-size:13px}
+.pagehead{justify-content:space-between;gap:16px;margin:26px 0 21px}
+.pagehead p{margin-top:7px}
+.muted{color:var(--muted)}
+.small,small{font-size:13px}
+.actions,.between,.cardhead{gap:10px;flex-wrap:wrap}
+.between,.cardhead{justify-content:space-between}
+.btn{gap:8px;padding:10px 17px;border:1px solid transparent;border-radius:9px;font-size:14px;font-weight:600;min-height:40px;line-height:1.35;justify-content:center;display:inline-flex;transition:background .16s,color .16s,border-color .16s;text-decoration:none}
+.btn.primary{background:var(--teal);color:white}
+.btn.primary:hover{background:#005a56}
+.btn.outline{border-color:#b8d4d5;color:var(--teal);background:white}
+.btn.link{padding:3px 0;min-height:28px;color:var(--teal);font-size:13.5px;text-align:left}
+.btn.link:hover{text-decoration:underline;text-underline-offset:3px}
+.btn.light{background:var(--aqua);color:var(--nav)}
+.btn.subtle{background:#f3f7fb;color:#355571;border-color:#d7e1ec}
+.btn.outline:hover,.btn.subtle:hover{background:#ecf8f7;border-color:#8acdc7}
+.btn.light:hover{background:#8ceddf}
+.split,.trio,.formgrid,.stack{display:grid;gap:18px;min-width:0;align-items:start}
+.split{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.split.even,.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr))}
+.stack{grid-template-columns:minmax(0,1fr)}
+.wide{grid-column:1/-1}
+.space{margin-top:18px}
+.card,.dark{min-width:0;border-radius:16px;padding:clamp(17px,1.7vw,26px)}
+.card{border:1px solid var(--line);background:white;box-shadow:0 1px 2px #20355003}
+.cardhead{margin-bottom:17px}
+.cardhead:empty{display:none}
+.dark{background:var(--dark);color:white}
+.dark p,.dark .muted{color:#d0e3ef}
+.dark .btn.link{color:var(--aqua)}
+label,.label{display:block;font-size:13px;font-weight:600}
+input:not([type=checkbox]):not([type=radio]),select,textarea{width:100%;min-width:0;max-width:100%;border:1px solid #c7d6e4;background:#fbfcfe;border-radius:9px;padding:10px 11px;font-size:14px;font-weight:400;min-height:42px;line-height:1.4}
+label input,label select,label textarea{margin-top:6px}
+input::placeholder,textarea::placeholder{color:#69819a}
+select{cursor:pointer}
+textarea{resize:vertical}
+input[type=checkbox],input[type=radio]{accent-color:var(--teal)}
+.row,.step{display:flex;align-items:center;padding:14px 0;gap:14px;border-bottom:1px solid #e0e8f1}
+.row{justify-content:space-between;color:var(--muted);font-size:14px}
+.row>:last-child{text-align:right;color:var(--ink);font-weight:550;overflow-wrap:anywhere;max-width:67%}
+.step{align-items:flex-start}
+.step:first-child,.row:first-child{padding-top:2px}
+.step:last-child,.row:last-child{border:0;padding-bottom:1px}
+.step p,.note p{font-size:13.5px;margin-top:4px}
+.step h3,.note h3{font-size:14px}
+.step .stampico{color:var(--teal);background:var(--mint);width:34px;height:34px;border-radius:10px}
+.note{display:flex;align-items:flex-start;gap:11px;padding:16px 17px;background:#eef5fb;border-radius:11px;color:#175a92}
+.note>.ico{margin-top:1px}
+.note.teal,.note.green{color:#056b69;background:var(--mint)}
+.note.amber{color:#885113;background:#fff5e3}
+.note.red{color:#9d2637;background:#fef2f4}
+.note p,.dark .note p{color:#47617b}
+.badge{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;max-width:100%;border-radius:100px;color:#516a82;background:#edf3f8;font-size:12px;font-weight:600;padding:5px 11px;line-height:1.3}
+.badge.green{background:#e2f6ea;color:#176844}
+.badge.teal{background:var(--mint);color:var(--teal)}
+.badge.blue{background:#eaf3ff;color:#145b9b}
+.badge.amber{background:#fff1dc;color:#924f07}
+.badge.red{background:#ffecee;color:#ad2c40}
+.tablebox{width:100%;overflow-x:auto;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+thead{background:#f4f7fa}
+th{font-size:11px;letter-spacing:.34px;text-transform:uppercase;color:#5f758e;white-space:nowrap}
+th,td{padding:12px 14px;vertical-align:middle}
+td{border-bottom:1px solid #e1e8f0}
+td .btn{font-size:13px}
+tbody tr:last-child td{border-bottom:0}
+tbody tr[data-act]{cursor:pointer}
+tbody tr:hover{background:#f5fbfb}
+.foot{justify-content:space-between;font-size:12.5px;color:var(--muted);gap:12px;flex-wrap:wrap;margin:20px 0;padding:13px 2px;border-top:1px solid #d1deea}
+.foot .btn{font-size:13px}
+#toast{position:fixed;z-index:15;bottom:28px;left:50%;transform:translateX(-50%);max-width:min(88vw,640px);width:max-content;color:white;background:var(--nav);padding:13px 20px;border-radius:12px;box-shadow:0 4px 22px #10294130}
+#toast:empty{display:none}
+dialog{width:min(570px,92vw);max-height:90vh;padding:25px;color:var(--ink);border:0;border-radius:18px;box-shadow:0 20px 80px #0d203540}
+dialog::backdrop{background:#081e33A6}
+.dialogbody{margin:17px 0;max-height:60vh;overflow:auto}
+@media(max-width:1200px){.wrap{padding:0 23px}.mainnav{gap:6px}.mainnav a{padding:3px 5px 0;gap:5px;font-size:14px}.brand{font-size:19px;padding-right:14px}.mast{gap:10px}.demo-label{padding:6px 9px}.identity span{display:none}}
+@media(max-width:1060px){.mast{height:auto;flex-wrap:wrap;gap:0;padding-top:14px}.brand{border:0}.mainnav{order:3;flex-basis:100%;height:48px;gap:15px;overflow:auto;scrollbar-width:thin}.split{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.trio{grid-template-columns:1fr}.pagehead{margin:21px 0 18px}.navrow nav a{padding:8px 10px}}
+@media(max-width:800px){.wrap{padding:0 15px}.split,.split.even{grid-template-columns:100%}.pagehead{align-items:start;flex-direction:column;gap:13px}.navrow{gap:6px}.btn{padding:9px 13px;font-size:13px}.mainnav{gap:10px}.mainnav a{font-size:13.5px}.mainnav a .ico{width:16px;height:16px}.navrow a{font-size:13px}.navrow nav{gap:0}.identity .ico{display:none}h2{font-size:18px}.card,.dark{padding:17px}.foot{font-size:12px}.split,.trio,.stack{gap:14px}}
+@media(max-width:520px){.formgrid{grid-template-columns:100%;gap:14px}.brand{font-size:17px;gap:7px;padding:0}.logo{width:32px;height:32px;border-radius:9px}.logo .ico{width:21px}.demo-label{font-size:11px}.navrow{flex-direction:column;align-items:stretch;gap:0;padding-bottom:3px}.navrow nav{min-height:46px}.identity{justify-content:flex-end}.identity .btn{min-height:22px;font-size:12px}.identity .ico{display:block;width:14px;height:14px}.identity span{display:inline;margin-right:auto;font-size:11px}.pagehead{margin-top:16px}.cardhead{margin-bottom:13px}th,td{padding:10px}.actions{gap:7px}.row{font-size:13px}.note{padding:13px}.step{gap:10px}.row>:last-child{max-width:60%}}
+@media print{#top,#secondary,.foot,.btn,#toast{display:none!important}body:before{content:"Message Vault • Fictional demo data";display:block}body{background:white}.wrap{padding:0}.card,.dark{break-inside:avoid}.tablebox{overflow:visible}table{font-size:11px}.dark,.dark p,.dark .muted{color:#162e43;background:#ecf3f9}}
 
-</style></head><body>
-<div class="shell">
-<aside><div class="brand"><span class="mark" aria-hidden="true">MV</span><span>Message Vault</span></div><div class="mode">Dedicated phone lab</div><nav class="nav" id="nav" aria-label="Console navigation"></nav><div class="sidefoot">MVP Simulation<br>Fictional demonstration data</div></aside>
-<main class="main"><div class="toolbar"><div class="inline"><label for="collection">Collection</label><select id="collection" class="collection"><option value="mvp">MVP Simulation</option><option value="empty">Empty sample collection</option></select></div><button class="btn" id="refresh" type="button">Refresh</button></div>
-<div class="pagehead"><h1 id="heading" tabindex="-1"></h1><span class="stamp">Simulation</span></div><div id="content"></div><div role="status" aria-live="polite" id="notice"></div>
-<div class="content-footer"><span>Fictional data · Browser-only simulation</span><button class="textbtn" id="reset" type="button">Reset simulation</button></div><div id="resetbox" class="resetbox" hidden><b>Reset this demonstration?</b><p>Restore both sample phones and their original records for your next walkthrough.</p><button class="btn primary" id="confirm-reset" type="button">Reset demo</button> <button class="btn" id="cancel-reset" type="button">Cancel</button></div>
-<noscript><p>Enable JavaScript to use this interactive simulation.</p></noscript></main></div>
-<script>
-"use strict";
-const phones = [
-  {id:"aspen", device:"GOV", person:"Jefferson Stabille GOV", department:"Demo planning", number:"+1 202-555-0106", email:"gov.demo@example.org"},
-  {id:"cedar", device:"HTT", person:"Jefferson Stabille - HTT", department:"Demo operations", number:"+1 202-555-0124", email:"htt.demo@example.org"}
-];
-const pages = {
-  overview:"Overview", people:"People & Devices", readiness:"Capture Readiness & Authorization", archive:"Message Archive"
-};
-const key = "message-vault.synthetic-console.v2";
-const correspondents = {
-  david: {name:"David", title:"Design review"},
-  derek: {name:"Derek", title:"Print proof"},
-  dan: {name:"Dan B", title:"Demo rehearsal"}
-};
-function makeRecord(id, ownerId, peerId, timestamp, direction, body, origin) {
-  const owner = phones.find(p => p.id === ownerId);
-  const peer = correspondents[peerId];
-  const incoming = direction === "Incoming";
-  return {
-    id, phone:ownerId, threadId:ownerId+"-"+peerId, threadTitle:peer.title,
-    participants:[owner.person, peer.name], sender:incoming ? peer.name : owner.person,
-    recipients:[incoming ? owner.person : peer.name],
-    direction, body, occurredAt:timestamp, time:timestamp.slice(11,19), origin
-  };
-}
-const sampleMessages = [
-  ["david","2026-12-01T09:05:00Z","Incoming","I have the first draft of the design slides. Which screen should open the review?"],
-  ["david","2026-12-01T09:08:00Z","Outgoing","Open with the conversation view. A short exchange is easier to follow than a list of records."],
-  ["derek","2026-12-01T14:20:00Z","Incoming","The print proof is ready. Do you want the chart on one page?"],
-  ["derek","2026-12-01T14:22:00Z","Outgoing","Yes, please keep the chart and its caption together."],
-  ["dan","2026-12-02T09:15:00Z","Incoming","Can I run the demo rehearsal on Thursday morning?"],
-  ["dan","2026-12-02T09:17:00Z","Outgoing","That works. Start from the archive and use the sample conversation with David."],
-  ["derek","2026-12-02T13:04:00Z","Incoming","The revised print proof keeps the chart and caption on the same page."],
-  ["derek","2026-12-02T13:11:00Z","Outgoing","Thank you. That version is ready for the practice session."],
-  ["david","2026-12-03T09:02:00Z","Incoming","Can we move the design review to 10? I would like to walk through the sample messages first."],
-  ["david","2026-12-03T09:06:00Z","Outgoing","Yes. I’ll send the updated invite and have the conversation open."],
-  ["dan","2026-12-03T09:16:00Z","Incoming","I ran the demo rehearsal. The thread and the downloadable example both opened."],
-  ["dan","2026-12-03T09:18:00Z","Outgoing","Thanks for checking both. I’ll use that path in the walkthrough."],
-  ["david","2026-12-03T09:22:00Z","Incoming","The invite came through. I’ll start with the two latest messages and then open the original record."],
-  ["david","2026-12-03T09:24:00Z","Outgoing","Sounds good. See you at 10."]
-];
-const recordsSeed = sampleMessages.map(([peer,timestamp,direction,body], index) =>
-  makeRecord("SIM-GOV-"+String(index+1).padStart(4,"0"),"aspen",peer,timestamp,direction,body,"Seed example")
-);
-recordsSeed.find(r => r.id === "SIM-GOV-0007").evidenceState = "pending";
-const exchange = [
-  "Can we move the design review to 10?",
-  "Yes. I’ll send the updated invite."
-];
-function defaults() {
-  return {
-    version:2, collection:"mvp", page:"archive", phone:"aspen", archivePhone:"aspen",
-    devices:{aspen:{linked:true,capture:"stopped",excluded:0},cedar:{linked:false,capture:"disabled",excluded:0}},
-    records:[...recordsSeed], clock:0
-  };
-}
-function validDevice(d){
-  return d && typeof d.linked==="boolean" && ["active","stopped","disabled"].includes(d.capture)
-    && (d.linked || d.capture==="disabled") && Number.isSafeInteger(d.excluded) && d.excluded>=0;
-}
-function validRecord(r) {
-  if (!r || typeof r !== "object") return false;
-  const owner = phones.find(p => p.id === r.phone);
-  if (!owner || !["Incoming","Outgoing"].includes(r.direction)) return false;
-  const peer = Object.entries(correspondents).find(([id]) => r.threadId === owner.id+"-"+id);
-  if (!peer || r.threadTitle !== peer[1].title) return false;
-  const sender = r.direction === "Incoming" ? peer[1].name : owner.person;
-  const receiver = r.direction === "Incoming" ? owner.person : peer[1].name;
-  return /^SIM-(GOV|HTT)-[0-9]+$/.test(r.id) && typeof r.body === "string"
-    && Array.isArray(r.participants) && r.participants.length === 2
-    && r.participants.includes(owner.person) && r.participants.includes(peer[1].name)
-    && r.sender === sender && Array.isArray(r.recipients) && r.recipients.length === 1
-    && r.recipients[0] === receiver && typeof r.occurredAt === "string"
-    && Number.isFinite(Date.parse(r.occurredAt)) && r.time === r.occurredAt.slice(11,19)
-    && (r.evidenceState === undefined || ["pending","verified"].includes(r.evidenceState))
-    && ["Seed example","Simulated exchange"].includes(r.origin);
-}
-function load(){
-  try {
-    let s;
-    try { s=JSON.parse(localStorage.getItem(key)); }
-    catch { s=history.state?.syntheticMvp; }
-    if(s && s.version === 2 && s.devices && phones.every(p=>validDevice(s.devices[p.id]))
-      && Object.prototype.hasOwnProperty.call(pages,s.page)
-      && phones.some(p=>p.id===s.phone) && phones.some(p=>p.id===s.archivePhone)
-      && ["mvp","empty"].includes(s.collection) && Array.isArray(s.records) && s.records.every(validRecord)
-      && Number.isSafeInteger(s.clock) && s.clock>=0 && new Set(s.records.map(r=>r.id)).size===s.records.length) return s;
-  } catch { /* Browser storage may be blocked for local files. */ }
-  return defaults();
-}
-let state=load(),confirmPhone="",filterWord="",flash="";
-const $=s=>document.getElementById(s);
-function save(){
-  try { localStorage.setItem(key,JSON.stringify(state)); }
-  catch {
-    try { history.replaceState({syntheticMvp:state},""); }
-    catch { /* The simulation can still run in memory. */ }
-  }
-}
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function h(tag,cls,t){return '<'+tag+(cls?' class="'+cls+'"':'')+'>'+t+'</'+tag+'>';}
-function b(label,action,kind="",value=""){return '<button type="button" class="btn '+kind+'" data-act="'+action+'"'+(value?' data-id="'+value+'"':'')+'>'+label+'</button>';}
-function status(text,cls=""){return '<span class="status '+cls+'">'+text+'</span>';}
-function table(heads,rows,cls=""){return '<div class="scroll"><table class="'+cls+'"><thead><tr>'+heads.map(c=>h("th","",c)).join("")+'</tr></thead><tbody>'+rows.join("")+'</tbody></table></div>';}
-const phone=()=>phones.find(p=>p.id===state.phone);
-const capText=d=>d.capture==="active"?"Capturing":d.capture==="stopped"?"Stopped":"Disabled";
-const capBadge=d=>status(capText(d),d.capture==="active"?"good":"");
-const enrollBadge=d=>status(d.linked?"Verification complete":"Not linked",d.linked?"good":"wait");
-const card=(title,body)=>'<section class="card"><h2>'+title+'</h2>'+body+'</section>';
-function phoneSelector(current,id){return '<label class="control-label" for="'+id+'">Receiving device</label> <select id="'+id+'">'+phones.map(p=>'<option value="'+p.id+'"'+(current===p.id?" selected":"")+'>'+p.person+'</option>').join("")+'</select>';}
-function overview(){const n=Object.values(state.devices).filter(d=>d.linked).length,going=Object.values(state.devices).filter(d=>d.capture==="active").length;return '<div class="metrics">'+[[n+" / 2","Verified phones"],[going,"Actively capturing"],[state.records.length,"Archived texts"]].map(([v,t])=>'<div class="metric"><span>'+t+'</span><strong>'+v+'</strong></div>').join("")+'</div>'+card("Receiving accounts",table(["Device","Custodian","Enrollment","Capture","Records",""],phones.map(p=>'<tr><td>'+p.device+'</td><td>'+p.person+'</td><td>'+enrollBadge(state.devices[p.id])+'</td><td>'+capBadge(state.devices[p.id])+'</td><td>'+state.records.filter(r=>r.phone===p.id).length+'</td><td>'+b("Open device","person","small",p.id)+'</td></tr>')))+card("Demonstration phones",'<p>Explore the GOV archive for conversations with David, Derek and Dan B. Use the HTT phone to demonstrate enrollment and capture from an empty archive.</p><div class="buttons">'+b("Explore GOV archive","govarchive","primary")+' '+b("Open HTT device","person","","cedar")+'</div>');}
-function directory(){return card("Custodian directory",'<label for="filter" class="input-label">Find a custodian</label><input class="search" type="search" id="filter" placeholder="Name, email or department" value="'+esc(filterWord)+'">'+table(["Name","Email","Department","Phone",""],phones.map(p=>'<tr data-search="'+p.id+'"'+(p.id===state.phone?' class="selected"':'')+'><td>'+p.person+'</td><td>'+p.email+'</td><td>'+p.department+'</td><td>'+p.number+'</td><td>'+b(p.id===state.phone?"Selected":"Select person","person","small",p.id)+'</td></tr>'))+'<p id="nomatch" class="note hidden">No matching custodians.</p>');}
-function selection(){const p=phone();return card(p.person,'<dl class="facts"><dt>Receiving device</dt><dd>'+p.device+'</dd><dt>Department</dt><dd>'+p.department+'</dd><dt>Phone</dt><dd>'+p.number+'</dd></dl>');}
-function controls(p){const d=state.devices[p.id];if(!d.linked)return b("Enroll Signal","enroll","primary");return (d.capture==="active"?b("Stop capture","stop","")+' '+b("Simulate two texts","exchange","primary"):b("Start capture","start","primary"))+' '+b("View messages","openarchive")+(d.capture==="stopped"?' '+b("Try post-Stop text","control"):'');}
-function registration(){const p=phone(),d=state.devices[p.id];return card("Corporate phone registration",table(["Messaging service","Enrollment status","Capture status","Available action"],['<tr><td>Signal</td><td>'+enrollBadge(d)+'</td><td>'+capBadge(d)+'</td><td><div class="inline">'+controls(p)+'</div></td></tr>'])+(confirmPhone===p.id?'<div class="confirmbox"><b>Link '+p.device+' in this simulation?</b><p>The presenter confirms a fictional handset pairing. No QR scan is needed.</p><div class="buttons">'+b("Confirm simulated link","confirm","primary")+' '+b("Cancel","cancel")+'</div></div>':'')+(d.linked?'<p class="note perdevice">'+(d.capture==="active"?'Capture is active for '+p.device+'. Simulate two texts to add an incoming message and a handset reply.':d.capture==="stopped"?'Capture stopped for '+p.device+'. The archive retains previous texts.':'The simulated Signal link is verified. Select Start capture to open a sample exchange.')+'</p>':''));}
-function people(){return directory()+selection()+registration();}
-function readiness(){const p=phone(),d=state.devices[p.id];return card("Selected receiving device",'<div class="archivefilter">'+phoneSelector(p.id,"readinessDevice")+'</div>')+card("Capture readiness",table(["Check","Simulated result"],[['Signal link',enrollBadge(d)],['Sample correspondents',p.id==='aspen'?'David, Derek and Dan B':'David'],['Capture status',capBadge(d)],['Current archive',state.records.filter(r=>r.phone===p.id).length+' records'],['Post-Stop attempts excluded',d.excluded]].map(([x,y])=>'<tr><td>'+x+'</td><td>'+y+'</td></tr>'))+'<div class="buttons">'+(d.linked?controls(p):b("Open enrollment","person","primary",p.id))+'</div>');}
-/* Standalone reviewer for fictional records. No application endpoints are used. */
-const reviewInitial = () => ({
-  device: "", scope: "", query: "", direction: "", evidence: "", from: "", to: "",
-  page: 1, panel: "list", record: "", anchor: "", tab: "fields", raw: "original",
-  origin: "list", advanced: false, searchError: "", threadPage: 0
-});
-let review = reviewInitial();
-function clearArchiveView(){review=reviewInitial();}
-function reviewDevice(id){return phones.find(p=>p.id===id);}
-function reviewRecord(id){return state.records.find(r=>r.id===id);}
-function reviewPeer(r){return r.participants.find(name=>name!==reviewDevice(r.phone).person) || r.threadTitle;}
-function reviewAt(r, seconds=0){return new Date(Date.parse(r.occurredAt)+seconds*1000).toISOString();}
-function reviewTime(iso){return String(iso).slice(0,19).replace("T"," ")+" UTC";}
-function reviewShortTime(iso){return String(iso).slice(11,19);}
-function reviewAction(label, action, id="", kind=""){
-  return '<button type="button" class="btn '+esc(kind)+'" data-review-action="'+esc(action)+'"'+
-    (id?' data-record="'+esc(id)+'"':'')+'>'+esc(label)+'</button>';
-}
-function reviewFields(entries){
-  return '<dl class="review-facts">'+entries.map(([term,value])=>'<dt>'+esc(term)+'</dt><dd>'+esc(value)+'</dd>').join('')+'</dl>';
-}
-function reviewOptions(entries, selected){
-  return entries.map(([id,label])=>'<option value="'+esc(id)+'"'+(id===selected?' selected':'')+'>'+esc(label)+'</option>').join('');
-}
-function reviewDirection(r){return '<span class="review-direction '+(r.direction==="Outgoing"?'out':'in')+'">'+esc(r.direction)+'</span>';}
-function reviewActive(){
-  if(review.device!==state.archivePhone){clearArchiveView();review.device=state.archivePhone;review.scope=state.archivePhone;}
-}
-function reviewEvidenceState(r){return r.evidenceState==="pending"?"pending":"verified";}
-function reviewSearchForm(){
-  const scopeOptions=[["all","All sample devices"],...phones.map(p=>[p.id,p.person+" · "+p.device])];
-  const controls='<form id="review-search"><div class="review-searchrow">'+
-    '<label>Message text, custodian, sender or receiver<input type="search" maxlength="200" name="query" placeholder="Search names, conversations or text" value="'+esc(review.query)+'"></label>'+
-    '<label>Receiving device<select name="scope">'+reviewOptions(scopeOptions,review.scope)+'</select></label>'+
-    '<label>Direction<select name="direction">'+reviewOptions([["","Both directions"],["Incoming","Incoming"],["Outgoing","Outgoing"]],review.direction)+'</select></label></div>'+
-    '<details class="review-filters" id="review-more"'+(review.advanced?' open':'')+'><summary>Date and evidence filters</summary><div class="review-searchrow extra">'+
-    '<label>Received on or after (local time)<input type="datetime-local" name="from" value="'+esc(review.from)+'"></label>'+
-    '<label>Received before (local time)<input type="datetime-local" name="to" value="'+esc(review.to)+'"></label>'+
-    '<label>Evidence state<select name="evidence">'+reviewOptions([["","Any state"],["verified","Verified"],["pending","Pending"],["processing","Processing"],["retry","Retry"],["missing","Missing"],["corrupt","Corrupt"],["failed","Failed"]],review.evidence)+'</select></label></div></details>'+
-    (review.searchError?'<p class="review-warning" role="alert">'+esc(review.searchError)+'</p>':'')+
-    '<div class="buttons"><button class="btn primary" type="submit">Search archive</button>'+reviewAction("Clear filters","clear")+'</div></form>';
-  return card("Search archive",controls);
-}
-function reviewMatches(r){
-  if(review.scope!=="all" && r.phone!==review.scope) return false;
-  if(review.direction && r.direction!==review.direction) return false;
-  if(review.evidence && review.evidence!==reviewEvidenceState(r)) return false;
-  const received=Date.parse(reviewAt(r,1));
-  if(review.from && received<new Date(review.from).getTime())return false;
-  if(review.to && received>=new Date(review.to).getTime())return false;
-  const p=reviewDevice(r.phone);
-  const text=[r.body,r.threadTitle,r.sender,...r.recipients,...r.participants,p.person,p.device,p.number,p.email,r.id].join(" ").toLocaleLowerCase();
-  return !review.query.trim() || text.includes(review.query.trim().toLocaleLowerCase());
-}
-function reviewCaptureLinks(){
-  if(review.scope==="all")return "";
-  const p=reviewDevice(review.scope),d=state.devices[p.id];
-  return '<div class="review-capture"><div class="inline">'+capBadge(d)+'<span>'+esc(p.device)+'</span>'+
-    (d.capture==="active"?b("Simulate two texts","archiveexchange")+" "+b("Stop capture","archivestop"):
-      d.capture==="stopped"?b("Try post-Stop text","archivecontrol"):"")+
-    b("Open device","person","",p.id)+'</div>'+
-    (d.excluded?'<p class="note">Post-Stop attempts excluded for '+esc(p.device)+': '+d.excluded+'.</p>':'')+'</div>';
-}
-function reviewList(){
-  const matches=state.records.filter(reviewMatches).sort((a,b)=>b.occurredAt.localeCompare(a.occurredAt)||b.id.localeCompare(a.id));
-  const pages=Math.max(1,Math.ceil(matches.length/10));
-  review.page=Math.min(review.page,pages);
-  const shown=matches.slice((review.page-1)*10,review.page*10);
-  const rows=shown.map(r=>'<tr><td class="review-date"><span>'+esc(r.occurredAt.slice(0,10))+'</span><small>'+esc(reviewShortTime(reviewAt(r,1)))+' UTC</small></td>'+
-    '<td>'+reviewDirection(r)+'<small>'+esc(r.sender)+'</small></td><td class="review-message"><strong>'+esc(r.threadTitle)+'</strong><span>'+esc(r.body)+'</span></td>'+
-    (review.scope==="all"?'<td>'+esc(reviewDevice(r.phone).person)+'</td>':'')+
-    '<td>'+status(reviewEvidenceState(r)==="verified"?"Verified":"Pending",reviewEvidenceState(r)==="verified"?"good":"wait")+'</td><td><div class="review-row-actions">'+reviewAction('View as conversation','thread',r.id,'small')+reviewAction('View record','record',r.id,'small')+'</div></td></tr>');
-  const summary='<p class="summary">'+esc(review.scope==="all"?"All sample devices":reviewDevice(review.scope).person)+' · '+matches.length+' '+(matches.length===1?'record':'records')+'</p>';
-  const list=shown.length?table(["Received","Direction / sender","Conversation / message",...(review.scope==="all"?["Custodian"]:[]),"Evidence","Actions"],rows,"review-table"):
-    '<p class="empty">No archived messages match the current device and filters.</p>';
-  const paging=pages>1?'<div class="review-pagination">'+(review.page>1?reviewAction('Previous','prev'):'')+'<span>Page '+review.page+' of '+pages+'</span>'+(review.page<pages?reviewAction('Next','next'):'')+'</div>':'';
-  const david=matches.find(r=>r.phone==="aspen"&&reviewPeer(r)==="David");
-  const shortcut=david?'<div class="review-shortcut">'+reviewAction("Open David thread","thread",david.id,"small")+'</div>':'';
-  return reviewSearchForm()+card("Archived messages",summary+shortcut+list+paging+reviewCaptureLinks());
-}
-function reviewConversation(){
-  const anchor=reviewRecord(review.anchor),p=reviewDevice(anchor.phone);
-  const messages=state.records.filter(r=>r.phone===anchor.phone && r.threadId===anchor.threadId).sort((a,b)=>a.occurredAt.localeCompare(b.occurredAt)||a.id.localeCompare(b.id));
-  const count=Math.ceil(messages.length/12), page=Math.min(review.threadPage,count-1);
-  const slice=messages.slice(page*12,page*12+12);
-  let lastDate="";
-  const bubbles=slice.map(r=>{
-    const day=r.occurredAt.slice(0,10),date=day!==lastDate?'<li class="review-day"><time datetime="'+esc(day)+'">'+esc(day)+' · UTC</time></li>':'';
-    lastDate=day;
-    const chosen=r.id===anchor.id;
-    return date+'<li class="review-bubble '+(r.direction==="Outgoing"?'out':'in')+'"'+(chosen?' aria-current="true"':'')+'><div class="review-bubble-head"><strong>'+esc(r.sender)+'</strong>'+reviewDirection(r)+'</div>'+
-      '<p>'+esc(r.body)+'</p><div class="review-bubble-foot"><time datetime="'+esc(r.occurredAt)+'">'+esc(reviewShortTime(r.occurredAt))+' UTC</time>'+reviewAction("View record","record",r.id,"quiet")+'</div>'+
-      (chosen?'<small class="review-selected">Selected message</small>':'')+'</li>';
-  }).join('');
-  return '<section class="card review-thread"><div class="review-nav">'+reviewAction("Back to archived messages","list")+'</div><h2>Archived conversation</h2>'+
-    '<div class="review-thread-heading"><div><h3>'+esc(anchor.threadTitle)+'</h3><p>'+esc(p.person)+' and '+esc(reviewPeer(anchor))+'</p></div><span class="status">'+messages.length+' messages</span></div>'+
-    '<details class="review-context"><summary>Coverage observations</summary><p>Only captured records are shown. The complete message history is unknown. Both directions are shown within the selected device, account and binding.</p>'+
-    reviewFields([["Enrolled device",p.device],["Custodian",p.person],["Other participant",reviewPeer(anchor)],["Binding epoch",1]])+'</details>'+
-    '<ol class="review-bubbles" aria-label="Archived messages in chronological order">'+bubbles+'</ol>'+
-    (count>1?'<div class="review-pagination">'+(page?reviewAction("Earlier messages","earlier"):'')+'<span>Page '+(page+1)+' of '+count+'</span>'+(page+1<count?reviewAction("Later messages","later"):'')+'</div>':'')+'</section>';
-}
-const reviewEncoder=new TextEncoder();
-// FIPS 180-4 SHA-256 for small local fixtures, including file: and isolated sandbox contexts.
-function reviewDigest(input){
-  const source=typeof input==="string"?reviewEncoder.encode(input):input;
-  const bytes=new Uint8Array(Math.ceil((source.length+9)/64)*64);
-  bytes.set(source);bytes[source.length]=128;
-  const view=new DataView(bytes.buffer);
-  view.setUint32(bytes.length-4,source.length*8);
-  const h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-  const k=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
-  const rot=(n,b)=>(n>>>b)|(n<<(32-b));
-  for(let offset=0;offset<bytes.length;offset+=64){
-    const w=new Uint32Array(64);for(let i=0;i<16;i++)w[i]=view.getUint32(offset+i*4);
-    for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];w[i]=(rot(a,7)^rot(a,18)^(a>>>3))+w[i-16]+(rot(b,17)^rot(b,19)^(b>>>10))+w[i-7];}
-    let [a,b,c,d,e,f,g,z]=h;
-    for(let i=0;i<64;i++){
-      const t1=z+(rot(e,6)^rot(e,11)^rot(e,25))+((e&f)^(~e&g))+k[i]+w[i];
-      const t2=(rot(a,2)^rot(a,13)^rot(a,22))+((a&b)^(a&c)^(b&c));
-      z=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;
-    }
-    [a,b,c,d,e,f,g,z].forEach((n,i)=>{h[i]=(h[i]+n)>>>0;});
-  }
-  return h.map(n=>n.toString(16).padStart(8,'0')).join('');
-}
-function reviewId(kind,value){
-  const s=reviewDigest("message-vault-simulation/"+kind+"/"+value);
-  return s.slice(0,8)+"-"+s.slice(8,12)+"-8"+s.slice(13,16)+"-a"+s.slice(17,20)+"-"+s.slice(20,32);
-}
-function reviewEvidence(r){
-  const p=reviewDevice(r.phone),incoming=r.direction==="Incoming",owner=reviewId("participant",p.person);
-  const sender=reviewId("participant",r.sender),receiver=reviewId("participant",r.recipients[0]);
-  const operation=reviewId("operation",r.id),receiptId=reviewId("receipt",r.id),device=reviewId("device",r.phone);
-  const sent=Date.parse(r.occurredAt), msg={timestamp:sent,message:r.body,attachments:[]};
-  const envelope={sourceUuid:sender,sourceName:r.sender,timestamp:sent};
-  if(incoming)envelope.dataMessage=msg;
-  else envelope.syncMessage={sentMessage:{destinationUuid:receiver,...msg}};
-  const original=JSON.stringify({simulation:true,jsonrpc:"2.0",method:"receive",params:{result:{account:p.number,envelope}}},null,2);
-  const bytes=reviewEncoder.encode(original),originalHash=reviewDigest(bytes);
-  const committed=reviewAt(r,2);
-  const canonical=JSON.stringify({committed_at:committed,operation:"observation",operation_id:operation,receipt_id:receiptId,schema_version:1});
-  const receipt={id:receiptId,canonical,sha256:reviewDigest(canonical),state:"verified"};
-  const obj={object_id:reviewId("original",r.id),kind:"original",media_type:"application/json",bytes:bytes.length,sha256:originalHash,state:"verified",attempts:1,verified_at:committed,checked_at:committed,base64:btoa(Array.from(bytes,b=>String.fromCharCode(b)).join(""))};
-  const captured={operation_id:operation,device_id:device,device_label:p.device,provider:"Signal",source_account_id:owner,event_ref:"SIM-"+r.id,conversation:r.threadTitle,body:r.body,sender_id:sender,receiver_id:receiver,sender_name:r.sender,phone:incoming?null:p.number,username:null,source_sent_at:r.occurredAt,received_at:reviewAt(r,1),committed_at:committed,custodian_id:reviewId("custodian",p.person),custodian:p.person,receiving_phone:p.number,receiving_phone_basis:"simulated_assignment",binding_id:reviewId("binding",r.phone),binding_version:1,capture_session_id:reviewId("capture",r.phone),evidence_sha256:originalHash,submission_sha256:null,source_format:incoming?"offline-signal-direct-v2":"offline-signal-sent-v1",collection_id:reviewId("collection","MVP Simulation"),participants:{sender_id:sender,receiver_id:receiver,display_name:{state:"observed",value:r.sender}},service_authority:null};
-  const derived={direction:r.direction.toLowerCase(),db_state:"committed",blob_state:"verified",coverage:"captured_records_only",acceptance:"fictional",person_verification:"not_assessed_in_local_enrollment_scope"};
-  return {original,bytes,receipt,objects:[obj],captured,derived};
-}
-function reviewDownload(r,kind){
-  if(reviewEvidenceState(r)!=="verified")return;
-  const e=reviewEvidence(r);let payload,name,type;
-  if(kind==="original"){payload=e.bytes;name="archive-evidence.bin";type="application/octet-stream";}
-  else{
-    const result={schema_version:"message-vault.archive-evidence.v1",simulation:true,exported_at:new Date().toISOString(),verification:"verified",captured:e.captured,derived:e.derived,receipt:e.receipt,objects:e.objects};
-    payload=JSON.stringify(result,null,2);name="evidence-"+e.captured.operation_id+".json";type="application/json";
-  }
-  const url=URL.createObjectURL(new Blob([payload],{type})),a=document.createElement("a");
-  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1800);
-  const output=$("review-download-status");if(output)output.textContent="Download requested: "+name;
-}
-function reviewDetail(){
-  const r=reviewRecord(review.record),e=reviewEvidence(r),p=reviewDevice(r.phone);
-  const tabs='<div class="review-tabs" aria-label="Record views">'+[["fields","Record fields"],["raw","Raw data"]].map(([k,v])=>'<button type="button" data-review-action="'+k+'" aria-pressed="'+(review.tab===k)+'">'+v+'</button>').join('')+'</div>';
-  const fields=reviewFields([["Custodian at message time",p.person],["Enrolled device",p.device],["Assigned receiving phone",p.number],["Sender",r.sender],["Destination",r.recipients.join(', ')],["Provider","Signal"],["Source time",reviewTime(r.occurredAt)],["Archive receipt",reviewTime(e.captured.received_at)],["Database commit",reviewTime(e.captured.committed_at)],["Operation ID",e.captured.operation_id],["Source format",e.captured.source_format]]);
-  const verified=reviewEvidenceState(r)==="verified";
-  const rawNames=verified?{original:"Original provider JSON",receipt:"Canonical receipt",captured:"Captured fields"}:{receipt:"Canonical receipt",captured:"Captured fields"};
-  if(!Object.hasOwn(rawNames,review.raw))review.raw="receipt";
-  const rawContent=review.raw==="receipt"?e.receipt.canonical:review.raw==="captured"?JSON.stringify(e.captured,null,2):e.original;
-  const raw='<div class="review-raw"><label for="review-raw-kind">Data to inspect</label><select id="review-raw-kind">'+reviewOptions(Object.entries(rawNames),review.raw)+'</select><pre tabindex="0" aria-label="'+esc(rawNames[review.raw])+'">'+esc(rawContent)+'</pre></div>';
-  return '<section class="card review-detail"><div class="review-nav">'+reviewAction(review.origin==="thread"?"Back to conversation":"Back to results","back-record")+'</div><h2>Record details</h2>'+
-    '<div class="review-thread-heading"><div><h3>'+esc(r.threadTitle)+'</h3><p>'+esc(r.sender)+' to '+esc(r.recipients.join(", "))+'</p></div>'+reviewDirection(r)+'</div><p class="review-quote">'+esc(r.body)+'</p>'+tabs+(review.tab==="raw"?raw:fields)+'</section>'+
-    '<section class="card"><h2>Evidence and exports</h2><p>These checksums cover this simulated record’s original bytes and canonical receipt.</p>'+
-    reviewFields([["Original evidence",verified?e.bytes.length+" bytes · UTF-8 JSON · Verified":"Pending verification"],["Evidence SHA-256",verified?e.captured.evidence_sha256:"Awaiting original verification"],["Canonical receipt SHA-256",e.receipt.sha256]])+
-    (verified?'<div class="buttons">'+reviewAction("Download verified evidence (JSON)","download-json",r.id,"primary")+reviewAction("Download original evidence","download-original",r.id)+'</div>':
-      '<p class="note">The database record is committed. Downloads require the original evidence and canonical receipt to verify.</p><div class="buttons"><button class="btn" disabled>Download verified evidence (JSON)</button><button class="btn" disabled>Download original evidence</button></div>')+
-    '<p class="note" role="status" id="review-download-status"></p></section>';
-}
-function archive(){
-  reviewActive();
-  if(review.panel==="thread" && reviewRecord(review.anchor))return reviewConversation();
-  if(review.panel==="record" && reviewRecord(review.record))return reviewDetail();
-  return reviewList();
-}
-function openSampleThread(){
-  const sample=state.records.filter(r=>r.phone==="aspen"&&reviewPeer(r)==="David").sort((a,b)=>a.occurredAt.localeCompare(b.occurredAt))[0];
-  if(!sample)return false;
-  state.collection="mvp";state.page="archive";state.phone=sample.phone;state.archivePhone=sample.phone;
-  reviewActive();review.panel="thread";review.anchor=sample.id;review.threadPage=0;flash="";render();return true;
-}
-function reviewFocus(){
-  const h=document.querySelector("#content h2");if(h){h.tabIndex=-1;h.focus();}
-}
-document.addEventListener("submit",event=>{
-  if(event.target.id!=="review-search")return;
-  event.preventDefault();
-  const form=event.target,e=form.elements,controls=new FormData(form);
-  const from=String(controls.get("from")||""),to=String(controls.get("to")||"");
-  if(from && to && Date.parse(from)>=Date.parse(to)){const end=e.namedItem("to");end.setCustomValidity("The end must be later than the start.");end.reportValidity();return;}
-  const scope=String(controls.get("scope"));if(scope!=="all"&&!reviewDevice(scope))return;
-  if(scope!=="all"){state.archivePhone=scope;state.phone=scope;review.device=scope;}
-  Object.assign(review,{scope,from,to,direction:String(controls.get("direction")),evidence:String(controls.get("evidence")),query:String(controls.get("query")),advanced:$("review-more").open,page:1});
-  render();
-});
-document.addEventListener("input",event=>{
-  if(event.target.closest("#review-search") && ["to","from"].includes(event.target.name)){const end=event.target.form.elements.namedItem("to");end.setCustomValidity("");}
-});
-document.addEventListener("change",event=>{
-  if(event.target.id==="review-raw-kind"){review.raw=event.target.value;render();$("review-raw-kind").focus();}
-});
-document.addEventListener("click",event=>{
-  const trigger=event.target.closest("[data-review-action]");
-  if(!trigger||state.page!=="archive"||state.collection!=="mvp")return;
-  const action=trigger.dataset.reviewAction,r=reviewRecord(trigger.dataset.record);
-  if(action==="download-json"||action==="download-original"){
-    if(r)reviewDownload(r,action==="download-original"?"original":"json");return;
-  }
-  switch(action){
-    case "clear": {const scope=review.scope;clearArchiveView();review.device=state.archivePhone;review.scope=scope;break;}
-    case "prev":review.page=Math.max(1,review.page-1);break;
-    case "next":review.page++;break;
-    case "list":review.panel="list";break;
-    case "thread":{
-      if(!r)return;review.anchor=r.id;review.panel="thread";
-      const rows=state.records.filter(x=>x.phone===r.phone&&x.threadId===r.threadId).sort((a,b)=>a.occurredAt.localeCompare(b.occurredAt)||a.id.localeCompare(b.id));
-      review.threadPage=Math.floor(rows.findIndex(x=>x.id===r.id)/12);break;
-    }
-    case "earlier":review.threadPage=Math.max(0,review.threadPage-1);break;
-    case "later":review.threadPage++;break;
-    case "record":if(!r)return;review.record=r.id;review.origin=review.panel;review.panel="record";review.tab="fields";review.raw="original";break;
-    case "back-record":review.panel=review.origin==="thread"?"thread":"list";break;
-    case "raw":case "fields":review.tab=action;break;
-    default:return;
-  }
-  render();
-  if(["thread","record","list","back-record"].includes(action))reviewFocus();
-  else if(["raw","fields"].includes(action)){document.querySelector('[data-review-action="'+action+'"]')?.focus();}
-});
 
-function filterRows(){const f=filterWord.trim().toLowerCase();let found=0;document.querySelectorAll("[data-search]").forEach(row=>{const p=phones.find(x=>x.id===row.dataset.search);const match=[p.person,p.email,p.department,p.device,p.number].join(" ").toLowerCase().includes(f);row.hidden=!match;if(match)found++;});if($("nomatch"))$("nomatch").classList.toggle("hidden",found>0);}
-function note(t){flash=t;}
-function render(){const empty=state.collection==="empty";$("collection").value=state.collection;$("heading").textContent=pages[state.page];$("nav").innerHTML=Object.entries(pages).map(([k,v])=>'<button type="button" data-nav="'+k+'"'+(state.page===k?' aria-current="page"':'')+'>'+esc(v)+'</button>').join("");$("content").innerHTML=empty?card("Empty sample collection",'<p>This fictional collection contains no phones or messages. Select <strong>MVP Simulation</strong> in the Collection menu to begin the walkthrough.</p>'):({people,overview,archive,readiness})[state.page]();$("notice").className=flash?"notice":"";$("notice").textContent=flash;if(state.page==="people"&&!empty)filterRows();save();}
-function addExchange(owner) {
-  const start = Date.parse("2026-12-03T09:40:00Z");
-  exchange.forEach((body,index) => {
-    state.clock += 1;
-    const timestamp = new Date(start + state.clock * 13000).toISOString().replace(".000Z", "Z");
-    const id = "SIM-"+owner.device+"-"+String(recordsSeed.length + state.clock).padStart(4,"0");
-    state.records.push(makeRecord(id,owner.id,"david",timestamp,index===0?"Incoming":"Outgoing",body,"Simulated exchange"));
+
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:21px 4px;margin-bottom:19px;overflow:hidden}
+.metric{display:flex;gap:13px;text-align:left;color:white;border-right:1px solid #38546b;padding:4px clamp(12px,1.6vw,26px);align-items:flex-start}
+.metric:hover{background:#183f58}
+.metric:last-child{border:0}
+.dark .stampico{background:#19455b;color:#6ce2d8;border:1px solid #30576c}
+.metric .stampico{width:41px;height:41px}
+.metric .ico{width:21px;height:21px}
+.metric b,.metric strong,.metric small{display:block}
+.metric b{font-size:14px;padding-top:1px}
+.metric strong{font-size:30px;line-height:1.12;letter-spacing:-.6px;margin:5px 0}
+.metric small,.flow small{color:#b9cddd;font-size:12.5px}
+.metric:nth-of-type(3) strong{color:#ffdc9f}
+.fleetpanel,.queuebar{padding:0;overflow:hidden}
+.fleettools{padding:15px 22px;gap:14px}
+.fleettools h2{margin-right:4px}
+.fleettools label{width:auto}
+.fleettools input[type=text]{padding-left:35px}
+.fleettools .find{position:relative;width:226px}
+.find>.ico{position:absolute;left:11px;top:11px;color:#5d7691}
+.find input[type=text],.fleettools select{margin:0;min-height:38px;padding-block:8px;font-size:13px}
+.fleettools select{width:143px}
+.fleettools .fresh{border-right:1px solid var(--line);padding-right:20px}
+.fleetrow td{padding:11px 14px;white-space:nowrap}
+.fleetrow td:first-child,.fleetrow th:first-child{padding-left:23px}
+.fleetrow td:last-child,.fleetrow th:last-child{padding-right:23px;text-align:right}
+.fleetrow td:first-child{color:var(--muted);font-size:13px}
+.fleetrow td .btn{min-height:23px}
+.fleetrow td .ico{width:16px}
+.fleetrow td strong{font-size:14px}
+.fleetrow .badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.fleetrow .asset{display:flex;align-items:center;gap:10px}
+.fleetrow .asset .ico{color:#2577ac;width:19px;height:19px}
+.fleetrow .asset .btn{font-weight:650;color:var(--ink);font-size:14px}
+.fleetrow .actor{font-size:12px;margin-left:2px;color:var(--muted)}
+.fleetrow .flag{color:#a23535;font-weight:650}
+.fleetfoot{border-top:1px solid var(--line);padding:13px 22px}
+.fleetfoot .ico{width:16px}
+.queuebar{display:grid;align-items:center;grid-template-columns:1.1fr 1.1fr 1.25fr 1fr;padding:17px 0}
+.queuebar>div{display:flex;gap:10px;padding:4px 21px;align-items:center;border-right:1px solid var(--line);font-size:14px}
+.queuebar>div strong{margin-left:auto}
+.queuebar .ico{color:var(--teal)}
+.queuebar .btn{justify-self:center}
+.split.directory{grid-template-columns:255px minmax(0,1fr)}
+.quick{display:grid;gap:6px}
+.quick button{display:flex;align-items:center;gap:9px;text-align:left;font-size:14px;padding:10px;border-radius:8px}
+.quick button span{margin-left:auto}
+.quick button:hover,.quick .picked{background:var(--mint);color:var(--teal);font-weight:600}
+.directory .fleetrow td,.directory .fleetrow th{padding:12px 10px}
+.directory .fleetrow td:first-child,.directory .fleetrow th:first-child{padding-left:20px}
+.directory .fleetrow .actor{display:block}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:13px;text-align:center}
+.flow>div{position:relative}
+.flow>div:not(:last-child):after{content:"";position:absolute;top:20px;left:calc(50% + 30px);right:calc(-50% + 30px);border-top:1px dashed #82adbc}
+.flow b{display:block;font-size:14px;margin-top:8px}
+.flow small{display:block;margin-top:2px}
+.indexgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 13px}
+.indexgrid .btn{justify-content:flex-start;font-size:13px;padding:7px 10px}
+@media(max-width:1150px){.metric{gap:9px;padding:4px 12px}.metric .stampico{width:32px;height:32px;border-radius:10px}.metric b{font-size:13px}.metric small{font-size:12px}.fleettools .fresh{display:none}.queuebar{grid-template-columns:repeat(2,1fr);row-gap:12px}.fleetrow .actor{display:none}.split.directory{grid-template-columns:210px minmax(0,1fr)}}
+@media(max-width:850px){.metric .stampico{display:none}.metrics{padding:14px 2px}.metric strong{font-size:26px}.fleettools,.fleetfoot{padding:13px 15px}.fleettools .find{width:min(230px,100%)}.split.directory{grid-template-columns:1fr}.quick{display:flex;flex-wrap:wrap;gap:3px}.quick button{padding:6px;font-size:13px}.quick button .ico{display:none}.directory .stack{grid-template-columns:1fr 1fr}.directory .quick{grid-column:1/-1}.flow b{font-size:13px}}
+@media(max-width:645px){.metrics{grid-template-columns:repeat(2,1fr);gap:12px 0;margin-bottom:14px}.metric:nth-child(even){border-right:0}.metric:nth-child(5){grid-column:1/-1;border-top:1px solid #38546b;padding-top:13px}.metric:nth-child(5)>span:last-child{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.metric:nth-child(5) strong{font-size:24px;margin:0}.metric small{font-size:11.5px}.metric b{font-size:13px}.metric strong{margin:3px 0}.fleettools .actions{width:100%}.fleettools .find{flex:1;width:auto;min-width:145px}.fleettools select{width:112px}.queuebar{grid-template-columns:1fr;padding:14px 0;gap:6px}.queuebar>div{border:0}.flow{grid-template-columns:1fr;gap:10px}.flow div{display:flex;align-items:center;gap:9px}.flow b{margin:0}.flow small{margin-left:auto}.flow>div:after{display:none}.flow .stampico{height:28px;width:28px;border-radius:8px}.indexgrid{grid-template-columns:1fr}.fleetrow th:first-child,.fleetrow td:first-child{padding-left:11px}.fleetrow .asset{gap:5px}.fleetrow td,.fleetrow th{padding:10px 8px}.fleetrow .asset>.ico{display:none}.fleetpanel .fleetrow th:nth-child(1),.fleetpanel .fleetrow td:nth-child(1){display:none}.fleetpanel .fleetrow th:nth-child(2),.fleetpanel .fleetrow td:nth-child(2){padding-left:14px}}
+
+
+.cap-steps,.cap-banner{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#102e47;padding:14px 16px;border-radius:14px;margin-bottom:18px}
+.cap-steps button{display:flex;align-items:center;justify-content:flex-start;gap:12px;color:#f3faff;text-align:left;border:0;background:transparent;cursor:pointer;font:inherit;font-weight:600;border-radius:9px;padding:10px 12px}
+.cap-steps button:not(:last-child):after{content:'›';margin-left:auto;font-size:18px;color:#96b6ca}
+.cap-steps button b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;flex-shrink:0;background:#30536b;font-size:13px}
+.cap-steps button:hover,.cap-steps button[aria-current]{background:#20495d;color:#5cddd4}
+.cap-steps button[aria-current] b{background:#5cddd4;color:#102e47}
+.cap-banner>div{display:grid;gap:6px;padding:2px 12px;border-left:1px solid #355668}
+.cap-banner>div:first-child{border-left:none}
+.cap-banner>div>span{font-size:13px;color:#c5deef}
+.cap-banner strong{font-size:16px;color:white}
+.cap-blank{display:grid;justify-items:center;align-content:center;text-align:center;border-radius:12px;background:#f1f6fa;min-height:188px;padding:24px;color:#183a51}
+.cap-blank>svg{height:36px;width:36px;background:#daf5f1;padding:7px;color:#057871;border-radius:10px;margin-bottom:12px}
+.cap-blank p{margin:4px 0 12px;color:#506a82}
+.cap-help{background:#f1f7fc;padding:4px 16px;border-radius:10px}
+.cap-help p{margin-bottom:2px}
+.cap-thread{display:grid;gap:14px;padding:10px 0 18px;border-bottom:1px solid #dae5ef}
+.cap-msg{background:#edf3f9;color:#153248;padding:13px 18px;border-radius:14px 14px 14px 2px;max-width:85%;width:fit-content}
+.cap-msg p{margin:6px 0;color:#143449}
+.cap-msg small{color:#476178;font-size:12px}
+.cap-sent{background:#def5ef;justify-self:end;border-radius:14px 14px 2px 14px}
+@media(min-width:900px){.split.cap-follow{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}}
+@media(max-width:860px){.cap-steps,.cap-banner{grid-template-columns:1fr 1fr;gap:6px;padding:8px}.cap-steps button{font-size:13px;gap:7px;padding:7px}.cap-banner>div{padding:6px;border-left:0}.cap-steps button:not(:last-child):after{display:none}}
+@media(max-width:450px){.cap-steps button{font-size:12px;gap:5px}.cap-steps button b{width:21px;height:21px;font-size:11px}.cap-msg{max-width:100%}}
+
+.msg-fields{display:grid;grid-template-columns:1.42fr 1fr 1fr;gap:14px;align-items:end}
+.msg-fields>*{min-width:0}
+.msg-fields.msg-more{grid-template-columns:1fr 1fr 1.15fr 1.15fr 1.12fr;margin-top:14px}
+.msg-date{display:grid;gap:7px;font-size:13px;font-weight:600}
+.msg-date input{width:100%;min-width:0}
+.msg-count{margin:0 0 12px}
+.msg-snippet,.msg-bubble{display:block;text-align:left;cursor:pointer;border:0;letter-spacing:normal;font:inherit;color:inherit}
+.msg-snippet{background:transparent;padding:2px 0;max-width:clamp(195px,27vw,460px);color:#036c68}
+.msg-snippet:hover strong{text-decoration:underline}
+.msg-snippet span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#526780;font-size:13px;margin-top:3px}
+#msg-thread-view{display:flex;flex-direction:column;align-items:flex-start;gap:12px;border-radius:12px;padding:16px;background:#f1f5f9;margin:14px 0 10px}
+.msg-bubble{max-width:92%;padding:13px 15px;background:white;box-shadow:0 1px 3px #12294313;border-radius:12px 12px 12px 3px;line-height:1.5;overflow-wrap:anywhere}
+.msg-bubble.msg-reply{align-self:flex-end;background:#dff5f0;border-radius:12px 12px 3px 12px}
+.msg-bubble[aria-pressed=true],.msg-bubble:hover{box-shadow:0 0 0 2px #00877e}
+.msg-when{display:inline-block;margin-left:10px;color:#496178;font-size:12px}
+.msg-body,.msg-file{display:block;margin-top:5px;font-size:14px}
+.msg-file{display:flex;gap:6px;align-items:center;color:#006d68;font-weight:600}
+@media(max-width:980px){.msg-fields,.msg-fields.msg-more{grid-template-columns:repeat(2,minmax(0,1fr))}.msg-fields:first-child>:first-child{grid-column:1/-1}}
+@media(max-width:520px){.msg-fields,.msg-fields.msg-more{grid-template-columns:1fr}.msg-when{display:block;margin:3px 0 0}}
+
+.rc-fact{display:grid;grid-template-columns:minmax(110px,27%) 1fr;gap:14px;padding:13px 0;border-bottom:1px solid #e2eaf2;line-height:1.5}
+.rc-fact span,.rc-rank>span:last-child{color:#526781}
+.rc-fact b{color:#132f47}
+.rc-fact .btn{padding:0;min-height:0}
+.rc-grade{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.rc-grade small{display:block;color:#b7e8e7;margin-bottom:6px}
+.rc-grade .rc-number{border:4px solid #39687b;color:#5fe1d5;font-size:32px;border-radius:50%;display:grid;place-items:center;width:80px;height:80px}
+.rc-grade .rc-lead{flex:1 1 40%}
+.rc-grade .rc-lead h2{margin:0 0 6px;font-size:24px}
+.rc-grade>div:not(.rc-lead){border-left:1px solid #44637a;padding:10px 18px}
+.rc-rank{display:grid;grid-template-columns:auto 30% auto;align-items:center;justify-items:start;gap:12px;padding:11px 8px}
+.rc-current{background:#edf6ff;border-radius:9px}
+.rc-exports ul{padding:10px 0;list-style:none;border-top:1px solid #e2eaf2}
+.rc-exports li{display:flex;align-items:center;gap:10px;margin:14px 0}
+.rc-exports li svg{color:#087c75;width:16px}
+.rc-exports .btn{width:100%}
+@media(max-width:620px){.rc-fact{grid-template-columns:1fr;gap:5px}.rc-grade{gap:14px}.rc-grade>div:not(.rc-lead){padding:5px 10px}.rc-rank{gap:8px;grid-template-columns:auto 1fr 1.5fr}}
+
+
+.card p+.actions,.dark p+.actions,.card .step+.btn,.card .note+.actions,.card .step+.actions{margin-top:17px}
+.card .cap-help .step{padding:11px 0}
+.card .cap-help .step p{font-size:13px}
+.card .cap-help .stampico{background:#e2eef9;color:var(--blue)}
+.card .cap-help h3{color:#17588f}
+.dark .btn{align-self:center}
+.card .step:has(+.actions),.card .step:has(+.btn){border:0;padding-bottom:0}
+.card .step:last-child{padding:10px 0}
+.btn.link .ico{width:16px;height:16px}
+.cap-follow .stack{gap:10px;margin-top:14px}
+.cap-follow label+p{margin-top:6px}
+.cap-help+.actions{margin-top:16px}
+.rc-exports .cardhead .ico{width:28px;height:28px;color:var(--teal)}
+nav{position:relative}
+@media(max-width:900px){.cardhead .actions{max-width:100%}.card .row .btn{white-space:normal}.cap-help .step{padding:8px 0}}
+
+</style>
+</head>
+<body>
+<header id="top"></header>
+<div id="secondary"></div>
+<main class="wrap" id="main"><noscript>Enable JavaScript for the interactive Message Vault demo. All records are fictional.</noscript></main>
+<footer class="wrap" id="footer"></footer>
+<dialog id="modal" aria-labelledby="modaltitle"></dialog>
+<div id="toast" role="status"></div>
+<script>(function(){
+
+'use strict';
+const art={
+ shield:'M12 2 3 5v6c0 5 3 9 9 11 6-2 9-6 9-11V5Z M8 12l3 3 5-6',
+ grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ phone:'M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3Z M10 5h4 M11 19h2',
+ chat:'M21 11.5a9 9 0 0 1-13.5 8L3 21l1.3-4.9A9 9 0 1 1 21 11.5 M8 12h.1 M12 12h.1 M16 12h.1',
+ spark:'M10 3q1 8 9 9-8 1-9 9-1-8-9-9 8-1 9-9Z M19 2v5 M16.5 4.5h5 M19 17v4 M17 19h4',
+ download:'M12 3v12m-5-5 5 5 5-5 M3 15v5h18v-5',
+ users:'M15 21v-2q0-5-6-5t-6 5v2 M12.5 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0 M16 4a3.5 3.5 0 0 1 0 7 M17 14q4 1 4 5v2',
+ layers:'M2 7l10-5 10 5-10 5Z M2 12l10 5 10-5 M2 17l10 5 10-5',
+ plus:'M12 4v16 M4 12h16',user:'M20 21q0-7-8-7t-8 7 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
+ pulse:'M2 12h5l3-9 4 18 3-9h5',list:'M4 6h.5M4 12h.5M4 18h.5 M8 6h13 M8 12h13 M8 18h13',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+ arrow:'M3 12h18 M15 6l6 6-6 6',back:'M3 12h18 M9 6l-6 6 6 6',
+ server:'M3 4h18v6H3z M3 14h18v6H3z M6 7h.5 M6 17h.5',
+ db:'M4 6a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0v12a8 3.5 0 1 0 16 0V6 M4 12a8 3.5 0 0 0 16 0',
+ alert:'M12 3 2 20h20Z M12 9v4m0 3v.5',
+ bell:'M4 17h16l-2-4V9a6 6 0 1 0-12 0v4Z M10 20q2 3 4 0',
+ clock:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0 M12 6v6l4 2',
+ key:'M12 9a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M11 12l9 9 M16 17l3-3 M18 19l3-3',
+ lock:'M5 10h14v11H5Z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
+ file:'M5 2h9l5 5v15H5Z M14 2v6h5 M9 12h6 M9 16h5',
+ folder:'M2 6h8l2 2h10v12H2Z M2 12h20',check:'M4 12l5 5L20 6',
+ refresh:'M3 11a9 9 0 0 1 16-5l2 3M21 3v6h-6 M21 13a9 9 0 0 1-16 5l-2-3 M3 21v-6h6',
+ eye:'M2 12Q12-4 22 12 12 28 2 12Z M15 12a3 3 0 1 0-6 0 3 3 0 0 0 6 0',
+ send:'M2 10 22 2l-8 20-4-8Z M10 14 22 2',settings:'M3 6h8m4 0h6 M3 18h3m4 0h11 M3 12h12m4 0h2 M11 4v4h4V4z M6 16v4h4v-4z M15 10v4h4v-4z',
+ filter:'M3 4h18l-7 9v6l-4 2v-8z',link:'M10 13l4-4 M8 11l-3 3a4 4 0 1 0 5 5l3-3 M11 8l3-3a4 4 0 1 1 5 5l-3 3',
+ box:'M3 7l9-5 9 5v10l-9 5-9-5Z M3 7l9 5 9-5 M12 12v10',
+ calendar:'M3 5h18v16H3Z M3 10h18 M8 3v4 M16 3v4',
+ info:'M22 12a10 10 0 1 0-20 0 10 10 0 1 0 20 0 M12 11v5 M12 7.5v.5',chevron:'M9 6l6 6-6 6',x:'M6 6l12 12 M18 6 6 18'
+};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon=name=>name?`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="${art[name]||art.info}"/></svg>`:'';
+const btn=(label,act,ic='',tone='primary',value='')=>`<button type="button" class="btn ${tone}" data-act="${esc(act)}" data-val="${esc(value)}">${icon(ic)}${esc(label)}</button>`;
+const head=(title,sub='',actions='')=>`<div class="pagehead"><div><h1>${esc(title)}</h1><p>${esc(sub)}</p></div><div class="actions">${actions}</div></div>`;
+const card=(title,body,right='',cls='')=>`<section class="card ${cls}"><div class="cardhead">${title?'<h2>'+esc(title)+'</h2>':''}${right}</div>${body}</section>`;
+const badge=(label,tone='gray')=>`<span class="badge ${tone}">${esc(label)}</span>`;
+const note=(title,body,ic='info',tone='blue')=>`<div class="note ${tone}">${icon(ic)}<div><h3>${esc(title)}</h3><p>${esc(body)}</p></div></div>`;
+const row=(label,right)=>`<div class="row"><span>${esc(label)}</span><div>${right}</div></div>`;
+const step=(title,body,ic='check')=>`<div class="step"><span class="stampico">${icon(ic)}</span><div><h3>${esc(title)}</h3><p>${esc(body)}</p></div></div>`;
+const select=(id,label,opts,current='')=>`<label>${esc(label)}<select id="${id}" aria-label="${esc(label||String(opts[0]))}">${opts.map(opt=>{let [v,s]=Array.isArray(opt)?opt:[opt,opt];return `<option value="${esc(v)}"${String(v)===String(current)?' selected':''}>${esc(s)}</option>`}).join('')}</select></label>`;
+const input=(id,label,value='',placeholder='')=>`<label>${esc(label)}<input type="text" maxlength="150" spellcheck="false" id="${id}" autocomplete="off" placeholder="${esc(placeholder)}" aria-label="${esc(label||placeholder)}" value="${esc(value)}"></label>`;
+const val=id=>$(id)?.value??'';
+const table=(headers,rows)=>`<div class="tablebox"><table><thead><tr>${headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')}</tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`;
+let toastEnd;
+function toast(message){$('toast').textContent=message;clearTimeout(toastEnd);toastEnd=setTimeout(()=>$('toast').textContent='',3800)}
+function closeModal(){if($('modal').open)$('modal').close()}
+function modal(title,body,actions=''){
+ const d=$('modal');d.innerHTML=`<div class="between"><h2 id="modaltitle">${esc(title)}</h2><button data-act="dismiss" aria-label="Close dialog">${icon('x')}</button></div><div class="dialogbody">${body}</div><div class="actions">${actions}</div>`;if(!d.open)d.showModal()
+}
+function download(filename,text,mime='text/plain'){
+ const url=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'})), a=document.createElement('a');
+ a.href=url;a.download=filename;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
+ toast('Fictional sample downloaded · '+filename)
+}
+const views=Object.create(null),actions=Object.create(null);
+const on=(action,fn)=>{if(actions[action])throw Error('Repeated action '+action);actions[action]=fn};
+const demoSeed=()=>{
+ const devices=[
+ ['101','Alix Reed','Signal','01','Events','Healthy','7 s','10:26',0,0],
+ ['102','Blair Chen','WhatsApp','02','Design','Offline','26 min','10:08',0,1],
+ ['103','Noor Silva','Signal','01','Events','Degraded','9 s','10:20',3,1],
+ ['104','Casey Hart','WhatsApp','02','Design','Healthy','5 s','10:32',0,0],
+ ['105','Robin Vale','Signal','03','Events','Healthy','4 s','10:33',0,0]
+ ].map(([id,name,provider,n,group,status,beat,last,pending,alerts])=>({id:'MV-'+id,name,provider,station:'Collector '+n,group,status,beat,last,pending,alerts,policy:'Standard archive'}));
+ const users=[...devices.map(d=>({name:d.name,role:'Custodian',team:d.group})),{name:'Sky Ellis',role:'Admin',team:'Operations'},{name:'Remi Park',role:'Reviewer',team:'Records'},{name:'Jay Arden',role:'Helpdesk',team:'Operations'}];
+ const messages=[
+ [200,102,'09:59','Print desk',0,'Can you check the colors on the new badges?','badge-proof.png'],
+ [201,102,'10:08','Print desk',1,'The blue version is approved for the rehearsal.'],
+ [202,103,'10:17','Setup crew',0,'Here is the latest floor plan for the stage.','stage-plan.pdf','Group'],
+ [203,103,'10:20','Setup crew',1,'Thanks. We will keep the east aisle clear.','','Group'],
+ [204,101,'10:24','Event desk',0,'The vendor asked for the internal guest list. Can we send it today?'],
+ [205,101,'10:26','Event desk',1,'Please hold the list. I will confirm approval with Events first.'],
+ [206,104,'10:27','Studio team',0,'Sharing a short clip of the opening slide.','opening.mp4','Group'],
+ [207,105,'10:29','Venue desk',0,'The rehearsal room is unlocked.'],
+ [208,104,'10:32','Studio team',1,'The transition looks good. Keep this version.','','Group'],
+ [209,105,'10:33','Venue desk',1,'Thank you. We are checking the room now.']
+ ].reverse().map(([n,i,time,who,reply,body,file='',type='Direct'])=>({id:'MSG-'+n,device:'MV-'+i,time,who,direction:reply?'Handset reply':'Incoming',body,file,type}));
+ const audit=[['10:33','Archive service','Recorded delivery','MSG-209'],['10:31','Remi Park','Opened case','CASE-017'],['10:26','Archive service','Recorded delivery','MSG-205'],['10:22','Health monitor','Delivery delay','MV-103'],['10:09','Health monitor','Link offline','MV-102'],['09:58','Jay Arden','Verified link','MV-105']].map(([time,actor,action,target])=>({time,actor,action,target}));
+ return {device:'MV-105',devices,users,messages,record:'MSG-204',caseId:'CASE-017',tested:{},report:false,decision:'',hold:false,audit,filter:{},dir:{},refresh:0}
+};
+let S=demoSeed();
+const device=()=>S.devices.find(d=>d.id===S.device)||S.devices[0];
+const log=(action,target)=>S.audit.unshift({time:'10:35',actor:'Sky Ellis',action,target});
+
+
+
+{
+const tone=s=>({Healthy:'green',Offline:'red',Degraded:'amber',Stale:'amber'}[s]||'gray');
+const condition=s=>badge(s,tone(s));
+const priorities={Offline:0,Degraded:1,Stale:2,Healthy:3};
+const statuses=['All statuses','Healthy','Degraded','Offline','Stale','Unknown'];
+const linkDevice=d=>btn(d.id,'inspect','phone','link',d.id);
+const queue=()=>S.devices.reduce((n,d)=>n+d.pending,0);
+const last=()=>S.devices.map(d=>d.last).filter(t=>t!=='—').sort().at(-1);
+const browse=()=>btn('Browse all devices','all-devices','arrow','link');
+const stats=()=>[
+ ['phone','Assigned devices',S.devices.length,'Unique phones','All devices'],
+ ['pulse','Reporting',S.devices.filter(d=>d.status==='Healthy'||d.status==='Degraded').length,'Fresh heartbeats','Reporting'],
+ ['alert','Needs attention',S.devices.filter(d=>d.alerts).length,'Devices with issues','Needs attention'],
+ ['clock','Stale or unknown',S.devices.filter(d=>['Stale','Unknown'].includes(d.status)).length,'No recent reading','Stale or unknown'],
+ ['bell','Open incidents',S.devices.reduce((n,d)=>n+d.alerts,0),'Grouped by cause','Incidents']
+];
+function selected(which){
+ const f=S[which],matches=S.devices.filter(d=>[d.id,d.name,d.provider,d.group,d.station].join(' ').toLowerCase().includes((f.q||'').trim().toLowerCase()) &&
+   (!f.status||f.status===statuses[0]||d.status===f.status)&&
+   (!f.provider||f.provider==='All providers'||d.provider===f.provider)&&
+   (!f.group||f.group==='All groups'||d.group===f.group)&&
+   (!f.station||f.station==='All stations'||d.station===f.station)&&
+   (f.quick==='Needs attention'?d.alerts:f.quick==='Reporting'?['Degraded','Healthy'].includes(d.status):f.quick==='Stale or unknown'?['Stale','Unknown'].includes(d.status):f.quick==='Pending deliveries'?d.pending:true));
+ return matches.sort((a,b)=>(f.order==='Device ID'?0:f.order==='Most pending'?b.pending-a.pending:priorities[a.status]-priorities[b.status])||a.id.localeCompare(b.id))
+}
+const finder=(id,f)=>`<div class="find">${icon('search')}${input(id,'',f.q||'','Find a device or asset ID')}</div>`;
+function fleetRows(which){
+ const matches=selected(which),full=which==='dir',rows=matches.slice(0,full?Number(S.dir.size||25):5);
+ const body=rows.length?`<div class="tablebox fleetrow"><table><thead><tr>${(full?[]:['Row']).concat(['Device','Provider','Condition','Heartbeat','Last delivery','Pending','Alerts','']).map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${rows.map((d,i)=>`<tr data-act="inspect" data-val="${d.id}">${full?'':'<td>0'+(i+1)+'</td>'}<td><div class="asset">${linkDevice(d)}<span class="actor">${d.name}</span></div></td><td>${d.provider}</td><td>${condition(d.status)}</td><td>${d.beat}</td><td>${d.last==='—'?'—':d.last+' ET'}</td><td>${d.pending}</td><td class="${d.alerts?'flag':''}">${d.alerts}</td><td>${icon('chevron')}</td></tr>`).join('')}</tbody></table></div>`:`<div style="margin:20px">${note('No matching devices','Try a different device ID or clear the current filters.','search')}</div>`;
+ return body+`<div class="between fleetfoot"><div class="actions small muted">${icon('info')} Showing ${rows.length} of ${matches.length} matching devices · ${S.devices.length} assigned</div><div class="actions">${btn('Clear filters','clear-fleet','refresh','link',which)}${full?select('dir-size','Rows per page',['25','50','100'],S.dir.size):btn('View incidents','@alerts','bell','link')}</div></div>`
+}
+function refreshList(e){
+ const [which,k]=e.target.id.split('-');
+ if(!['dir','filter'].includes(which)||!['q','status','order','station','group','provider','size'].includes(k))return;
+ S[which][k]=e.target.value;
+ if(k==='size')render();else if($('fleetrows'))$('fleetrows').innerHTML=fleetRows(which)
+}
+document.addEventListener('input',e=>{if(e.target.tagName==='INPUT')refreshList(e)});
+document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')refreshList(e)});
+on('inspect',id=>{S.device=id;S.capDraft=null;closeModal();go('detail')});
+on('clear-fleet',which=>{S[which]={};render()});
+on('all-devices',()=>{S.dir={...S.filter};go('devices')});
+on('quick',k=>{S.dir.quick=k;render()});
+on('metric',k=>{if(k==='Incidents')return go('alerts');S.dir={quick:k};go('devices')});
+on('refresh',()=>{S.refresh++;render();toast('Demo snapshot refreshed · No live devices connected.')});
+views.overview=()=>head('Fleet overview','Meridian Studio  /  All authorized devices  /  17 Dec 2026',btn('Refresh now','refresh','refresh','outline')+btn('Enroll Device','@enroll','plus'))+
+ `<section class="dark metrics" aria-label="Fleet totals">${stats().map(([ic,t,n,s,k])=>`<button class="metric" data-act="metric" data-val="${k}"><span class="stampico">${icon(ic)}</span><span><b>${t}</b><strong>${n}</strong><small>${s}</small></span></button>`).join('')}</section>
+ <section class="card fleetpanel"><div class="between fleettools"><div class="actions"><h2>Device health</h2>${badge('Issues first','teal')}</div><div class="actions">${finder('filter-q',S.filter)}${select('filter-status','',statuses,S.filter.status)}</div><div class="actions"><span class="fresh small muted">Last refresh 10:35:${String(S.refresh%60).padStart(2,'0')} ET</span>${browse()}</div></div>
+ <div id="fleetrows">${fleetRows('filter')}</div></section>
+ <section class="card queuebar space"><div>${icon('layers')}Pending deliveries <strong>${queue()}</strong></div><div>${icon('clock')}Oldest pending item <strong>13 min</strong></div><div>${icon('db')}Last database commit <strong>${last()} ET</strong></div>${btn('Component health','@components','arrow','link')}</section>`;
+views.devices=()=>{
+ const filters=`<div class="stack"><div class="quick">${[['All devices','phone'],['Reporting','pulse'],['Needs attention','alert'],['Stale or unknown','clock'],['Pending deliveries','layers']].map(([k,ic])=>`<button data-act="quick" data-val="${k}" class="${(S.dir.quick||'All devices')===k?'picked':''}">${icon(ic)}${k}</button>`).join('')}</div>${select('dir-provider','Provider',['All providers','Signal','WhatsApp'],S.dir.provider)}${select('dir-group','Device group',['All groups','Design','Events'],S.dir.group)}${select('dir-status','Health',statuses,S.dir.status)}</div>`;
+ return head('Device directory','All authorized devices  /  Meridian Studio',btn('Create User','@create','user','outline')+btn('Enroll Device','@enroll','plus'))+
+ `<div class="split directory">${card('Filter devices',filters)}<section class="card fleetpanel"><div class="between fleettools"><h2>Authorized inventory</h2>${badge(S.devices.length+' assigned','teal')}</div><div class="actions fleettools" style="padding-top:0">${finder('dir-q',S.dir)}${select('dir-order','',['Sort by priority','Most pending','Device ID'],S.dir.order)}${select('dir-station','',['All stations','Collector 01','Collector 02','Collector 03'],S.dir.station)}</div><div id="fleetrows">${fleetRows('dir')}</div></section></div>`
+};
+const incidents=[['High','Device link offline','MV-102','10:09','Check the linked session with the device custodian before continuing.'],['Moderate','Delivery queue delayed','MV-103','10:22','Verify the three queued records against the archive receipts.']];
+views.detail=()=>{
+ const d=device(),offline=d.status==='Offline',issue=incidents.find(a=>a[2]===d.id),tested=S.tested[d.id],has=d.last!=='—';
+ const flow=[['chat',d.provider+' link',offline?'Offline':'Linked'],['server','Windows receiver','Heartbeat · '+d.beat],['folder','Local archive',has?'Last write · '+(d.pending?'10:31':d.last):'Waiting for a record'],['layers','Ingestion worker',d.pending+' pending'],['db','PostgreSQL',has?'Committed · '+d.last:'No delivery yet']];
+ return head('Device health',d.id+'  /  '+d.name+'  /  '+d.provider+'  /  '+d.station,btn('Device directory','@devices','list','outline')+btn('Test Capture','@test','pulse'))+
+ `<section class="dark"><div class="between"><h2>Message flow</h2>${condition(d.status)}</div><div class="flow">${flow.map(([ic,title,sub])=>`<div><span class="stampico">${icon(ic)}</span><b>${title}</b><small>${sub}</small></div>`).join('')}</div></section><div class="split space">
+ ${card('Enrollment and delivery',row('Enrollment receipt','LINK-'+d.id.slice(-3))+row('Provider link',badge(offline?'Offline':'Linked',offline?'red':'green'))+row('Operating policy',d.policy)+row('Receiver heartbeat',d.beat)+row('Last verified delivery',has?d.last+' ET':'Waiting for a record')+row('Two-way capture test',badge(tested?'Passed · simulation':'Not run',tested?'green':'gray'))+
+ `<div class="actions space">${btn('Follow Message Folder','@follow','folder','outline')}${btn('Search Database','fleet-search','search','outline')}</div>`)}
+ <div class="stack">${card('Delivery queue',row('Pending records',d.pending)+row('Oldest pending item',d.pending?'13 min':'—')+row('Awaiting retry',d.pending))}${card('Incident history',issue?note(issue[1],issue[4],'alert','amber'):note('No open incidents','This demo device is reporting on schedule.','check','teal'),btn('All alerts','@alerts','arrow','link'))}</div></div>`
+};
+on('fleet-search',()=>{S.searchDevice=S.device;go('search')});
+views.alerts=()=>head('Alerts and coverage','Meridian Studio  /  17 Dec 2026  /  Eastern time',btn('Components','@components','layers','outline'))+
+ `<div class="split"><div class="stack">${card('Open incidents',table(['Severity','Cause','Device','First seen','Last seen'],incidents.map(([rank,cause,id,time])=>[badge(rank,rank==='High'?'red':'amber'),cause,btn(id,'inspect','','link',id),time,'10:35'])),badge('2 open','amber'))}
+ ${card('Fleet impact',row('Open incidents',2)+row('Affected devices',2)+row('Oldest incident','26 min')+row('Pending deliveries',queue())+`<div class="space">${note('Review coverage','Check the provider link and delivery history before treating an interval as missing. A quiet phone alone does not prove an outage.','info')}</div>`)}</div>
+ ${card('Recommended checks',incidents.map(([rank,cause,id,time,advice])=>step(id+' · '+cause,advice,'alert')).join('')+step('Confirm recovery','Compare the next receiver observation with the next committed record.','check')+`<div class="space">${btn('Device directory','@devices','phone','outline')}</div>`)}</div>`;
+const checks=[
+ ['chat','Provider links','Device','Link receipts','Degraded','MV-102','One WhatsApp link is offline. Confirm the device assignment and review the link receipt.'],
+ ['server','Windows receiver','Device','Receiver heartbeat','Degraded','MV-102','Check the receiver and linked session on Collector 02.'],
+ ['folder','Local archive','Device','Write timestamps','Healthy','—','The latest write matches the sample archive.'],
+ ['layers','Ingestion worker','Worker','Queue depth','Degraded','MV-103','Three records are waiting in the queue. Check the oldest item and the corresponding receipt.'],
+ ['db','PostgreSQL','Storage','Commit receipt','Healthy','—','Inspect the database receipt for the latest delivered record.'],
+ ['grid','Console API','Console','Authorized response','Healthy','—','The sample inventory is available.'],
+ ['box','Object storage','Storage','Attachment check','Healthy','—','The sample catalog links three attachments to their parent messages.'],
+ ['folder','Follow helper','Local helper','Snapshot refresh','Healthy','—','Run Test Capture to replay the two sample records.'],
+ ['refresh','Follow Message Folder','Browser','Folder sample','Healthy','—','The demo uses an in-memory folder. No local folder is opened.'],
+ ['search','Search Database','Archive','Search result','Healthy','—','Try searching for “rehearsal” in the sample archive.'],
+ ['eye','Private View','Session','Viewing timer','Healthy','—','The timer closes the preview without removing sample records.'],
+ ['pulse','Health monitor','Monitoring','Evaluation cycle','Healthy','—','The sample dashboard is showing the 10:35 ET snapshot.']
+];
+views.components=()=>head('Component health','Device, shared service and browser checks  /  17 Dec 2026',btn('Device directory','@devices','phone','outline'))+
+ card('Health checks',table(['Component','Scope','Evidence','State','Affected device','Observed'],checks.map(([ic,n,scope,e,state,id],i)=>[btn(n,'check-component',ic,'link',i),scope,e,condition(state),id==='—'?id:btn(id,'inspect','','link',id),'10:35 ET'])),btn('View incidents','@alerts','bell','link'));
+on('check-component',n=>{const [ic,title,scope,e,state,id,detail]=checks[n];modal(title,row('Scope',scope)+row('Sample evidence',e)+row('Condition',condition(state))+`<div class="space">${note('What to check',detail,ic,state==='Healthy'?'teal':'amber')}</div>`,id!=='—'?btn('Inspect '+id,'inspect','phone','primary',id):btn('Close','dismiss','','outline'))});
+}
+
+
+{
+  const steps = i => '<nav class="cap-steps" aria-label="Enrollment steps">'+
+    ['Assign phone','Link & verify','Test Capture','Review delivery'].map((label,k)=>
+      `<button data-act="cap-step" data-val="${k}" ${i===k?'aria-current="step"':''}><b>${k+1}</b>${label}</button>`).join('')+'</nav>';
+  const spare = () => !S.devices.some(d=>d.id==='MV-106');
+  const draft = () => S.capDraft && S.capDraft.origin===S.device && spare() ? S.capDraft : null;
+  const chosen = () => draft() || device();
+  const desc = d => [d.id,d.name,d.provider,d.station].join('  /  ');
+  const receipt = d => 'LINK-'+d.id.slice(-3);
+  const trial = d => (S.capTrials ||= {})[d.id] ||= {stage:0,end:0};
+  const key = (d,k) => 'TEST-'+d.id.slice(-3)+'-'+(k+1);
+  const testReceipt = (d,k) => key(d,k).replace('TEST-','RCPT-');
+  const devices = () => S.devices.map(d=>[d.id,d.id+' · '+d.name]);
+  const testBtn = () => btn('Test Capture','cap-step','pulse','primary','2');
+  function choose(id){
+    if(id==='MV-106' && spare()){
+      S.capDraft={origin:S.device,id,name:'Logan Bay',group:'Events',provider:'Signal',station:'Collector 03',policy:'Standard archive'};
+    }else if(S.devices.some(d=>d.id===id)){
+      S.capDraft=null; S.device=id;
+    }
+    render();
+  }
+  document.addEventListener('change',e=>{
+    const {id,value}=e.target;
+    if(id==='cap-asset'||id==='cap-active')return choose(value);
+    if(id==='cap-person'&&!draft())return choose(value);
+    const d=draft();
+    if(!d || !['cap-name','cap-provider','cap-station','cap-policy'].includes(id))return;
+    d[id.slice(4)]=value;
+    if(id==='cap-name')d.group=S.users.find(u=>u.name===value)?.team||'Events';
+    render();
   });
+  on('cap-step',k=>{
+    if(draft() && Number(k)>1){
+      go('link');toast('Verify the new demo phone before testing it.');return;
+    }
+    go(['enroll','link','test','detail'][Number(k)]);
+  });
+  on('cap-spare',()=>choose('MV-106'));
+  views.enroll=()=>{
+    const d=chosen(),adding=!!draft(),tested=!!S.tested[d.id];
+    const assets=devices(); if(spare())assets.push(['MV-106','MV-106 · New phone']);
+    const names=[...new Set(['Logan Bay',...S.devices.map(x=>x.name),...S.users.filter(u=>u.role==='Custodian').map(u=>u.name)])];
+    const pick=(field,label,values)=>select('cap-'+field,label,adding?values:[d[field]],d[field]);
+    const fields=`<div class="formgrid">
+      ${adding?pick('name','Custodian',names):select('cap-person','Custodian',S.devices.map(x=>[x.id,x.name+' · '+x.id]),d.id)}
+      ${select('cap-asset','Inventory asset',assets,d.id)}
+      ${pick('provider','Messaging service',['Signal','WhatsApp'])}
+      ${pick('station','Receiving station',['Collector 01','Collector 02','Collector 03'])}
+      <div class="wide">${pick('policy','Operating policy',['Standard archive','Text only'])}</div></div>
+      <div class="space cap-help">${step('Receiving station','The approved Windows computer that runs the receiver for this phone and forwards messages to the archive.','server')}
+      ${step('Operating policy','The rules for what the receiver may collect and how to handle it. '+(d.policy==='Text only'?'Text only excludes attachments.':'Standard archive includes text and attachments.'),'shield')}</div>
+      <div class="actions space">${btn('Link & verify','@link','link')}${adding?btn('Cancel new phone','cap-cancel','x','outline'):spare()?btn('Assign new phone','cap-spare','plus','outline'):btn('Find a person','@users','users','outline')}</div>`;
+    return head('Enroll Device','People & devices  /  Register a corporate phone and check message capture',btn('Device directory','@devices','list','outline')+testBtn())+
+      steps(0)+`<div class="split">${card('Phone assignment',fields,badge(adding?'New assignment':'Assigned · '+d.id,adding?'amber':'teal'))}
+      <div class="stack"><section class="dark"><h2>Confirm capture</h2><p>Use Follow Message Folder to check a new incoming message and a reply from the handset. Then confirm both database receipts.</p>
+      <div class="actions">${btn('Test Capture','cap-step','pulse','light','2')}<span class="small">${adding?'Link required':tested?'Demo test passed':'Ready to test'}</span></div></section>
+      ${card('Enrollment checks',row('Inventory assignment',badge(adding?'Draft':d.id,adding?'amber':'green'))+row('Attended device link',badge(adding?'Pending':'Linked',adding?'amber':'green'))+
+      row('Verification receipt',adding?'—':esc(receipt(d)))+row('Capture scope',esc(d.policy))+
+      '<p class="muted small space">'+(adding?'This fictional phone joins the fleet after the simulated link.':'Linked phones retain their assigned settings. '+(spare()?'Choose Assign new phone to try different settings.':'All six demo phones are assigned.'))+'</p>')}</div></div>`;
+  };
+  on('cap-cancel',()=>{S.capDraft=null;go('enroll');render()});
+  on('cap-verify',()=>{
+    const d=draft(); if(!d)return;
+    const {origin,...asset}=d;
+    if(d.name==='Logan Bay'&&!S.users.some(u=>u.name===d.name))S.users.push({name:d.name,role:'Custodian',team:d.group});
+    S.devices.push({...asset,status:'Healthy',beat:'2 s',last:'—',pending:0,alerts:0});
+    S.device=d.id;S.capDraft=null;log('Simulated enrollment',d.id);render();toast('Demo phone linked. Test Capture is ready.');
+  });
+  views.link=()=>{
+    const d=chosen(),adding=!!draft();
+    const proceed=adding?btn('Simulate attended link','cap-verify','link'):btn('Continue to Test Capture','@test','pulse');
+    return head('Link & verify',desc(d),testBtn())+steps(1)+`<div class="split even">
+      ${card('Attended link',`<div class="cap-blank">${icon(adding?'phone':'check')}<h2>${adding?'Ready for confirmation':'Demo phone linked'}</h2>
+      <p>${esc(d.name)} · ${esc(d.id)} · ${esc(d.provider)}</p>${badge(adding?'Awaiting simulated link':'Receipt '+receipt(d),adding?'amber':'green')}</div>
+      ${row('Receiving station',esc(d.station))}${row('Operating policy',esc(d.policy))}
+      <div class="actions space">${proceed}${adding?btn('Cancel request','cap-cancel','x','outline'):btn('Review assignment','@enroll','back','outline')}</div>`)}
+      ${card('Verification sequence',step('Check asset and station','Match the phone to its custodian and receiving station.','phone')+
+      step('Confirm on the handset','In the live workflow, the device owner confirms the link in person. The demo never generates a real code.','link')+
+      step('Match the receipt','Confirm that the saved receipt belongs to this assignment.','file')+
+      step('Check capture authorization','Linking a device alone does not authorize collection. This walkthrough uses only fictional records.','shield'))}</div>`;
+  };
+  const blocked = d => d.status!=='Healthy';
+  const selector = d => select('cap-active','Demo phone',devices(),d.id);
+  const runButton=(d,t)=>blocked(d)?btn('Choose a healthy phone','@enroll','phone'):btn(t.stage===3?'Replay Follow test':t.stage?'Continue Follow test':'Start Follow test','cap-run','folder');
+  views.test=()=>{
+    if(draft())return head('Test Capture',desc(draft()))+steps(2)+card('Verification required',btn('Continue to Link & verify','@link','link'));
+    const d=device(),t=trial(d),done=t.stage===3;
+    const status=blocked(d)?badge('Blocked','red'):done?badge('Passed · simulation','green'):t.stage?badge('Checking','blue'):badge('Ready','teal');
+    const rows=['Incoming','Handset reply'].map((dir,k)=>[dir,t.stage>k?badge('Seen','teal'):'—',t.stage>k?['10:34','10:35'][k]:'—',done?badge('Saved','green'):'—',done?testReceipt(d,k):'—']);
+    return head('Test Capture',desc(d),btn('Follow Message Folder','@follow','folder'))+steps(2)+
+      `<div class="split">${card('Capture verification',selector(d)+
+        (blocked(d)?note('Test paused',d.status+' device. Select a healthy demo phone to replay the exchange.','alert','amber'):'')+
+        step('Receive a new message','The Event desk sends a fictional room check.','chat')+
+        step('Reply from the handset','The same phone replies in the same thread.','send')+
+        table(['Direction','Seen in Follow','Local write','DB commit','Receipt'],rows)+
+        `<p class="small muted space">${done?'Both sample messages appear once in the demo archive. Replaying the test reuses the same IDs.':'The test checks each local write separately from the database receipt. All times are Eastern.'}</p><div class="actions">${runButton(d,t)}${btn('Search Database','cap-search','search','outline')}</div>`,status)}
+      ${card('Verification sequence',step('Confirm the device',receipt(d)+' · '+d.provider+' on '+d.station,'shield')+step('Use the Follow source','The demo replays messages from a simulated folder. No local files are opened.','folder')+step('Keep the original deadline','An open 15-minute view keeps its remaining time during a test.','clock')+step('Check delivery','Verify each record ID in Search Database.','db')+btn('Inspect device health','@detail','phone','outline'))}</div>`;
+  };
+  on('cap-search',()=>{S.searchDevice=S.device;go('search')});
+  const exchange=d=>['Incoming','Handset reply'].map((direction,k)=>({id:key(d,k),receipt:testReceipt(d,k),device:d.id,time:['10:34','10:35'][k],who:'Event desk',direction,
+    body:['Can you confirm the rehearsal room is ready?','Yes, the rehearsal room is ready for setup.'][k],file:''}));
+  const active=t=>t.end>Date.now();
+  const remaining=t=>{const s=Math.max(0,Math.ceil((t.end-Date.now())/1000));return [Math.floor(s/60),s%60].map(x=>String(x).padStart(2,'0')).join(':')};
+  const openView=t=>{if(!active(t))t.end=Date.now()+900000};
+  function refreshTrial(d){
+    if(S.device===d.id && document.getElementById('cap-active'))render();
+  }
+  on('cap-run',()=>{
+    if(draft()){go('link');return}
+    const d=device(),t=trial(d);if(blocked(d))return;
+    openView(t);t.snapshot=false;
+    if(t.stage===3)t.stage=0;
+    if(!t.playing){
+      t.playing=true;
+      const next=()=>{
+        if(S.capTrials?.[d.id]!==t || !S.devices.includes(d))return;
+        t.stage++;
+        if(t.stage<3)setTimeout(next,1100);
+        else{
+          t.playing=false;
+          const pair=exchange(d);
+          for(const m of pair)if(!S.messages.some(x=>x.id===m.id))S.messages.unshift(m);
+          d.last='10:35';S.tested[d.id]=true;
+          log('Demo test · two receipts',d.id);
+        }
+        refreshTrial(d);
+      };
+      setTimeout(next,650);
+    }
+    go('follow');refreshTrial(d);
+  });
+  on('cap-view',mode=>{
+    const t=trial(device());openView(t);t.snapshot=mode==='snapshot';render()
+  });
+  on('cap-end',()=>{trial(device()).end=0;render();toast('Private view closed. Demo records stay in the archive.')});
+  setInterval(()=>{
+    const slot=document.getElementById('cap-time');if(!slot)return;
+    const t=trial(device());
+    if(active(t))slot.textContent=remaining(t);else render();
+  },1000);
+  function bubble(m){
+    return `<div class="cap-msg${m.direction==='Incoming'?'':' cap-sent'}"><b>${esc(m.direction==='Incoming'?m.who:'Handset reply')}</b>
+      <p>${esc(m.body)}</p><small>${esc(m.time)} ET · ${esc(m.id)}</small></div>`;
+  }
+  views.follow=()=>{
+    if(draft())return head('Follow Message Folder',desc(draft()))+card('Verification required',btn('Continue to Link & verify','@link','link'));
+    const d=device(),t=trial(d),open=active(t);
+    const title=open&&t.snapshot?'Single snapshot':'Message preview';
+    const msgs=t.stage&&!t.snapshot?exchange(d).slice(0,t.stage):S.messages.filter(m=>m.device===d.id).slice(0,3).reverse();
+    const status=t.playing?'Replaying exchange':t.snapshot?'Snapshot':t.stage===3?'2 receipts verified':'Demo folder';
+    const bar=[['Selected phone',d.id],['Folder source','Simulated'],['Last read',open?(msgs.at(-1)?.time||'—'):'—'],['Time remaining',open?`<span id="cap-time">${remaining(t)}</span>`:'View closed']];
+    const display= !open||!msgs.length ? `<div class="cap-blank">${icon(open?'chat':'lock')}<h2>${open?t.playing?'Waiting for the first message':'No sample messages yet':'Private content hidden'}</h2><p>${open?'Only fictional messages appear in this walkthrough.':'Open a demo view or start a Follow test.'}</p></div>`:msgs.map(bubble).join('');
+    return head('Follow Message Folder','Private View  /  Fictional records only',testBtn())+
+      `<section class="dark cap-banner">${bar.map(([a,b])=>`<div><span>${a}</span><strong>${b}</strong></div>`).join('')}</section>
+      <div class="split cap-follow">${card('Source access',selector(d)+`<p class="muted small">${esc(d.station)} · ${esc(d.provider)} · Sample folder</p>
+      <div class="stack">${!t.playing?runButton(d,t):badge('Follow test running','blue')}
+      ${!open||t.snapshot?btn(open?'Return to Follow':'Start 15-minute private view','cap-view','eye','outline'):''}
+      ${!t.playing&&(!open||!t.snapshot)?btn('Open a single snapshot','cap-view','file','subtle','snapshot'):''}</div>
+      <div class="space">${note('Private viewing','Closing a view hides the conversation and preserves the demo archive. No local files are accessed.','clock')}</div>`)}
+      ${card(title,`<div class="cap-thread">${display}</div>
+      <div class="actions space">${btn('Review capture checks','@test','pulse')}${t.stage===3?btn('Search Database','cap-search','search','outline'):''}${open?btn('End view','cap-end','lock','subtle'):''}</div>`,badge(open?status:'View closed',open?'teal':'gray'))}</div>`;
+  };
 }
-function act(action,id){if(state.collection!=="mvp")return;flash="";const target=action.startsWith("archive")?state.archivePhone:state.phone;const d=state.devices[target],p=phones.find(x=>x.id===target);switch(action){
-case "govarchive":state.phone="aspen";state.archivePhone="aspen";state.page="archive";break;
-case "person":if(!phones.some(x=>x.id===id))return;state.page="people";state.phone=id;confirmPhone="";break;
-case "enroll":if(!d.linked)confirmPhone=p.id;break;
-case "confirm":if(confirmPhone!==p.id||d.linked)return;d.linked=true;confirmPhone="";note("Simulated Signal link verified for "+p.device+".");break;
-case "cancel":confirmPhone="";break;
-case "start":if(!d.linked||d.capture==="active")return;d.capture="active";note("Simulated capture started for "+p.device+".");break;
-case "stop":case "archivestop":if(d.capture!=="active")return;d.capture="stopped";note("Capture stopped for "+p.device+". Its archived messages remain available.");break;
-case "exchange":case "archiveexchange":if(d.capture!=="active"||!d.linked)return;addExchange(p);note("Two texts archived for "+p.device+".");break;
-case "control":case "archivecontrol":if(d.capture!=="stopped")return;d.excluded+=1;note("The post-Stop test text was excluded. The archive count for "+p.device+" did not change.");break;
-case "openarchive":state.page="archive";state.archivePhone=state.phone;break;
-default:return;}render();}
-document.addEventListener("click",e=>{const n=e.target.closest("[data-nav]"),a=e.target.closest("[data-act]");if(n){state.page=n.dataset.nav;if(state.page==="archive")state.archivePhone=state.phone;confirmPhone="";flash="";render();$("heading").focus();}else if(a){act(a.dataset.act,a.dataset.id);}});
-document.addEventListener("input",e=>{if(e.target.id==="filter"){filterWord=e.target.value;filterRows();}});
-document.addEventListener("change",e=>{const t=e.target;if(t.id==="collection"){state.collection=t.value==="empty"?"empty":"mvp";confirmPhone="";flash="";render();}else if(t.id==="archiveDevice"||t.id==="readinessDevice"){if(!phones.some(p=>p.id===t.value))return;state.phone=t.value;state.archivePhone=t.value;confirmPhone="";flash="";render();}});
-$("refresh").addEventListener("click",()=>{note("Refreshed this browser’s simulation.");render();});
-$("reset").addEventListener("click",()=>{$("resetbox").hidden=false;$("confirm-reset").focus();});
-$("cancel-reset").addEventListener("click",()=>{$("resetbox").hidden=true;$("reset").focus();});
-$("confirm-reset").addEventListener("click",()=>{state=defaults();if(typeof clearArchiveView==="function")clearArchiveView();confirmPhone="";filterWord="";note("Simulation reset. The GOV sample conversations are ready to explore.");$("resetbox").hidden=true;render();$("heading").focus();});
-function openRequestedExample() {
-  if (window.location.hash !== "#example-thread") return false;
-  return openSampleThread();
+
+{
+  const day='2026-12-17', byDevice = m => S.devices.find(d=>d.id===m.device)||{};
+  const threadType=m=>m.type==='Group'||m.group===true?'Group':'Direct';
+  const attachment=m=>{
+    if(!m.file)return 'Text';
+    const ext=m.file.split('.').pop().toLowerCase();
+    return ({pdf:'Document',png:'Image',jpg:'Image',jpeg:'Image',webp:'Image',mp4:'Video',mov:'Video',gif:'GIF',wav:'Audio',m4a:'Audio',mp3:'Audio'})[ext]||'Document';
+  };
+  const options=(first,rest)=>[['',first],...rest];
+  const fields=['query','device','provider','start','end','thread','direction','media'];
+  const readFilter=()=>Object.fromEntries(fields.map(k=>[k,val('msg-'+k)]));
+  const dateField=(k,label,f)=>`<label class="msg-date">${label}<input type="date" id="msg-${k}" value="${esc(f[k]||day)}"></label>`;
+  function findRecords(f) {
+    const terms=(f.query||'').toLowerCase().trim().split(/\s+/);
+    return S.messages.filter(m=>{
+      const d=byDevice(m);
+      return (!f.start||f.start<=day)&&(!f.end||f.end>=day)&&
+        (!f.provider||f.provider===d.provider)&&(!f.device||f.device===m.device)&&
+        (!f.thread||f.thread===threadType(m))&&(!f.direction||f.direction===m.direction)&&
+        (!f.media||f.media===attachment(m))&&terms.every(t=>[m.id,m.body,m.file,m.who,m.device,d.name].join(' ').toLowerCase().includes(t));
+    });
+  }
+  function results(f){
+    const matches=findRecords(f);
+    const rows=matches.map(m=>[
+      `<strong>${esc(m.time)} ET</strong><br><span class="small muted">${esc(m.id)}</span>`,
+      `<strong>${esc(m.device)}</strong><br><span class="small muted">${esc(byDevice(m).provider)}</span>`,
+      `<button type="button" class="msg-snippet" data-act="msg-open" data-val="${esc(m.id)}"><strong>${esc(m.who)}</strong><span>${esc(m.body||m.file)}</span></button>`,
+      esc(m.direction),
+      m.file?btn(m.file,'msg-open','file','link',m.id):'—',
+      badge('Archived','green'),
+      btn('Open','msg-open','chevron','outline',m.id)
+    ]);
+    return `<div class="msg-count small muted" role="status">${matches.length} of ${S.messages.length} sample records · 17 Dec 2026 · Eastern time</div>`+
+      (rows.length?table(['Time','Device','Conversation','Direction','Attachment','Delivery','Record'],rows):
+      note(f.start&&f.end&&f.start>f.end?'Check the date range':'No matching records',
+      'Clear filters to view the full demo archive for December 17, 2026.','search','blue'));
+  }
+  views.search=()=>{
+    if(S.searchDevice){
+      S.archiveFilters={device:S.searchDevice};
+      S.searchDevice='';
+    }
+    const f=S.archiveFilters||{};
+    const filters=`<div id="msg-filters">
+      <div class="msg-fields">
+      ${input('msg-query','Keywords or record ID',f.query||'','Try guest list or MSG-204')}
+      ${select('msg-device','Device or custodian',options('All devices',S.devices.map(d=>[d.id,d.id+' · '+d.name])),f.device||'')}
+      ${select('msg-provider','Provider',options('All providers',['Signal','WhatsApp']),f.provider||'')}
+      </div>
+      <div class="msg-fields msg-more">
+      ${dateField('start','From',f)}${dateField('end','Through',f)}
+      ${select('msg-thread','Conversation',options('All conversations',['Direct','Group']),f.thread||'')}
+      ${select('msg-direction','Direction',options('Both directions',['Incoming','Handset reply']),f.direction||'')}
+      ${select('msg-media','Content',options('All content',['Text','Image','Video','GIF','Audio','Document']),f.media||'')}
+      </div></div>`;
+    return head('Search Database','Meridian Studio  /  Fictional archive  /  December 17, 2026',btn('Follow Message Folder','@follow','folder','outline'))+
+      `<div class="stack">${card('Search criteria',filters,btn('Clear filters','msg-clear','x','link'))}
+      ${card('Search results',`<div id="msg-results">${results(f)}</div>
+      <div class="between space">${btn('Insider Threat Analysis','@analysis','spark','link')}${btn('Prepare an export','@exports','download','link')}</div>`,
+      btn('Search Database','msg-run','search'))}</div>`;
+  };
+  function updateResults(){
+    S.archiveFilters=readFilter();
+    document.getElementById('msg-results').innerHTML=results(S.archiveFilters);
+  }
+  document.addEventListener('change',e=>{if(e.target.closest('#msg-filters')&&e.target.id!=='msg-query')updateResults()});
+  document.addEventListener('input',e=>{if(e.target.id==='msg-query')updateResults()});
+  document.addEventListener('keydown',e=>{if(e.target.id==='msg-query'&&e.key==='Enter'){e.preventDefault();runSearch()}});
+  function runSearch(){
+    updateResults();
+    const count=findRecords(S.archiveFilters).length;
+    log('Searched demo archive',count+' matches');
+    toast(count===1?'1 matching record':count+' matching records');
+    document.getElementById('msg-results').scrollIntoView({block:'nearest'});
+  }
+  on('msg-run',runSearch);
+  on('msg-clear',()=>{S.archiveFilters={};S.searchDevice='';render();document.getElementById('msg-query')?.focus()});
+  on('msg-open',id=>{
+    if(!S.messages.some(m=>m.id===id))return;
+    S.record=id;
+    log('Viewed demo record',id);
+    if(document.getElementById('msg-thread-view'))render();else go('record');
+  });
+  views.record=()=>{
+    const m=S.messages.find(x=>x.id===S.record)||S.messages[0];
+    if(!m)return head('Record & attachments','Fictional archive',btn('Back to search','@search','back'));
+    const d=byDevice(m);
+    const conversation=S.messages.filter(x=>x.device===m.device&&x.who===m.who&&threadType(x)===threadType(m)).reverse();
+    const chat=conversation.map(x=>`<button type="button" class="msg-bubble ${x.direction==='Incoming'?'':'msg-reply'}" data-act="msg-open" data-val="${esc(x.id)}" aria-pressed="${x.id===m.id}">
+      <strong>${esc(x.direction==='Incoming'?x.who:d.name)}</strong>
+      <span class="msg-when">${esc(x.time)} ET · ${esc(x.id)}</span>
+      <span class="msg-body">${esc(x.body)}</span>
+      ${x.file?`<span class="msg-file">${icon('file')}${esc(x.file)}</span>`:''}</button>`).join('');
+    const attachmentInfo=m.file?
+      row('Original name',esc(m.file))+row('Type and parent',esc(attachment(m)+' · '+m.id))+
+      row('File contents','Metadata only')+row('SHA-256','No file in demo'):
+      `<p class="muted">No files attached to ${esc(m.id)}.</p>`;
+    const left=`<div class="between small muted"><span>${esc(m.device)} · ${esc(d.provider)} · ${esc(threadType(m))}</span><span>17 Dec 2026</span></div>
+      <div id="msg-thread-view">${chat}</div>
+      <div class="small muted">Select a message to inspect its source and attachments.</div>
+      <h3 class="space">Attachments</h3>${attachmentInfo}`;
+    const held=S.hold&&['MSG-204','MSG-205'].includes(m.id);
+    const details=row('Record ID',esc(m.id))+row('Provider reference',esc('DEMO-'+m.id))+
+      row('Custodian',esc(d.name))+row('Device and source',esc(m.device+' · '+d.provider))+
+      row('Conversation',esc(m.who))+row('Direction',esc(m.direction))+
+      row('Event time',esc('17 Dec 2026 · '+m.time+' ET'))+row('Archive time',esc(m.time+' ET'))+
+      row('Database receipt',esc(m.receipt||'RCPT-'+m.id.replace('MSG-','')))+
+      row('Hold status',badge(held?'HOLD-017':'No hold',held?'amber':'gray'))+
+      `<div class="space">${note('Preserve the source','Prepare redactions on a working copy and preserve the original message, linked files and receipt.','shield','teal')}</div>`;
+    return head('Record & attachments','Message archive  /  Fictional conversation',
+      btn('Export options','@exports','download','outline')+btn('Review CASE-017','@analysis','spark'))+
+      `<div class="split">${card('Conversation',left,btn('Back to search','@search','back','link'))}${card('Record provenance',details,badge('Demo','blue'))}</div>`;
+  };
 }
-window.addEventListener("hashchange", openRequestedExample);
-if (!openRequestedExample()) render();
-</script></body></html>
+
+{
+  // These are fixed, fictional records. The preview never submits data to an AI provider.
+  const ids = ['MSG-204','MSG-205']
+  const records = () => ids.map(id => S.messages.find(m => m.id === id))
+  const scope = '17 Dec 2026 · 10:20–10:30 ET'
+  const question = 'Did the internal guest list leave the Events team?'
+  const conclusion = 'The event desk reports a vendor request. The reply asks the team to wait for approval. Neither record shows the list being sent.'
+  const gaps = 'These two messages do not cover other channels, prior approval or later exchanges.'
+  const next = 'Ask Events for the approval record and check the rest of the thread.'
+  const status = () => S.decision ? 'Reviewed' : 'Awaiting review'
+  const synthetic = 'FICTIONAL DATA • MESSAGE VAULT DEMO'
+  const links = (first,second) => '<div class="actions space">'+first+(second||'')+'</div>'
+  const button = (label,kind) => btn(label,'rc-file','download','outline',kind)
+  const toExports = () => btn('Export options','@exports','download','outline')
+  const withPanel = (main,side) => '<div class="split space">'+main+side+'</div>'
+  const line = (title,body) => '<div class="rc-fact"><b>'+title+'</b><span>'+body+'</span></div>'
+  const evidence = () => records().map(m => line(btn(m.id,'rc-evidence','file','link',m.id),
+    '<b>'+esc(m.time)+' ET · '+esc(m.direction)+'</b><br>“'+esc(m.body)+'”')).join('')
+  on('rc-evidence',id=>{
+    if(!ids.includes(id)) return
+    closeModal()
+    S.record=id
+    log('Viewed demo evidence',id)
+    go('record')
+  })
+  on('rc-generate',()=>{
+    S.report=true
+    log('Opened simulated AI report',S.caseId)
+    go('report')
+  })
+  views.analysis = () => head('Insider Threat Analysis','Security review  /  Meridian Studio  /  Events',btn('View report','@report','file','outline'))+
+    '<section class="dark between"><div><h2>AI-assisted case review</h2><p>Explore a prewritten assessment of two fictional messages. No AI service is connected.</p></div>'+
+    btn('Generate AI report','rc-generate','spark','light')+'</section>'+
+    withPanel(card('Case scope',
+      '<div class="rc-facts">'+line('Case reference',esc(S.caseId)+' · Guest list request')+line('Review period',scope)+
+      line('Source','MV-101 · Signal · Event desk')+line('Review question',question)+'</div>'+
+      '<div class="space">'+note('Read both sides of the exchange','A request for a document does not establish that anyone shared it. Check the reply before drawing conclusions.','lock','teal')+'</div>'+
+      links(btn('View source messages','rc-sources','chat','outline')),badge('2 messages','teal')),
+      card('Review criteria',
+        step('Transfers and disclosures','Check whether a list or attachment was sent to an external recipient.','send')+
+        step('Access and authorization','Look for a documented approval from Events.','key')+
+        step('Record integrity','Confirm the message pair, dates and attachment count.','file')+
+        step('Other explanations','Consider normal event planning and the instruction to wait.','shield')))
+  on('rc-sources',()=>modal('Source messages', '<p class="muted">MV-101 · Signal · '+scope+'</p>'+evidence(),
+    btn('View report','rc-open-report','spark')))
+  on('rc-open-report',()=>{closeModal();go('report')})
+
+  const scale = [['U','Ungraded','Insufficient evidence','gray'],['1','Low','Routine review','green'],['2','Moderate','Verify context','blue'],
+    ['3','High','Prompt review','amber'],['4','Critical','Urgent review','red']]
+  views.report = () => head('AI threat analysis report',esc(S.caseId)+'  /  Simulated AI output  /  '+scope,
+    toExports()+btn('Analyst review','@review','shield'))+
+    '<section class="dark rc-grade"><b class="rc-number">2</b><div class="rc-lead"><small>CASE PRIORITY GRADE</small><h2>Moderate</h2><span>Check authorization before concluding that any disclosure occurred.</span></div>'+
+      '<div><small>Confidence</small><b>Limited</b></div><div><small>Review state</small><b>'+status()+'</b></div></section>'+
+    withPanel(card('Findings and evidence',
+      line('Source','MV-101 · Signal · Event desk')+evidence()+line('Assessment',conclusion)+line('Limitations',gaps)+
+      line('Next step',next)+(S.decision?line('Reviewer decision',esc(S.decision)):'')+
+      links(btn('Analyst review','@review','shield'),button('Download report','report')),badge(S.report?'Simulated result':'Sample report','blue')),
+      card('Proposed grading guide','<p class="muted">Priority applies to this case. No individual receives a score.</p>'+
+        scale.map(([n,grade,text,tone])=>'<div class="rc-rank '+(n==='2'?'rc-current':'')+'">'+badge(n,tone)+'<b>'+grade+'</b><span>'+text+'</span></div>').join('')+
+        '<div class="space">'+note('Human review required','A grade cannot authorize release, change permissions or trigger disciplinary action.','shield')+'</div>'))
+
+  const decisions = ['Request more context','Close with no confirmed disclosure','Refer for further review']
+  const reasons = ['MSG-205 asks the team to wait. Approval is undocumented.','Neither message includes the guest list or an attachment.','A broader review would need other channels and dates.']
+  const checks = ['Needs more evidence','Message pair checked','Interpretation disputed']
+  views.review = () => head('Analyst review','Insider Threat Analysis  /  Simulate a human review',btn('Return to report','@report','file','outline'))+
+    withPanel(card('Review decision',
+      row('Case',esc(S.caseId)+' · MV-101')+row('Demo reviewer','Remi Park')+
+      '<div class="stack space">'+select('rc-source','Source verification',checks,S.rcCheck||checks[0])+
+      select('rc-choice','Reviewer disposition',decisions,S.decision||decisions[0])+
+      select('rc-reason','Rationale and contrary evidence',reasons,S.rcReason||reasons[0])+
+      note('Preserve the original assessment','The reviewer’s decision appears separately from the grade. Changes last only for this demo session.','file','teal')+'</div>'+
+      links(btn('Save disposition','rc-save','shield'),button('Download report','report')),badge(S.decision?'Saved in demo':'Pending review',S.decision?'green':'amber')),
+      card('Handling the report',
+      step('Separate the analysis','Keep the original messages intact and store case notes separately.','lock')+
+      step('Document the evidence','Record the sources checked and the reason for the decision.','file')+
+      step('Review disclosure separately','Direct any potentially responsive analysis to the FOIA reviewer.','download')+
+      step('Check retention authority','The records officer confirms the schedule and transfer eligibility.','box')+
+      links(btn('Open export center','@exports','download'))))
+  on('rc-save',()=>{
+    const check=val('rc-source'), choice=val('rc-choice'), reason=val('rc-reason')
+    if(!checks.includes(check)||!decisions.includes(choice)||!reasons.includes(reason)) return
+    S.decision=choice
+    S.rcCheck=check
+    S.rcReason=reason
+    S.report=true
+    log('Demo review · '+choice,S.caseId)
+    render()
+    toast('Demo disposition saved. The original grade is unchanged.')
+  })
+
+  const options = [
+    ['FOIA review','Prepare working copies for a disclosure review.','file',['Request FOIA-017','2 potentially responsive messages','Redaction and quality checks','Release decision pending'],'Prepare FOIA package','foia'],
+    ['NARA transfer','Inspect the index and confirm eligibility for transfer.','box',['Events correspondence','2 related messages','Metadata and finding aid','Transfer approval pending'],'Prepare NARA transfer','nara'],
+    ['Internal AI report','Keep case analysis separate from source records.','spark',['CASE-017 · Guest list request','Priority 2 · Moderate','Citations and limitations','Human decision'],'Review AI report','report']
+  ]
+  views.exports = () => head('Export center','Records management  /  Choose an export purpose',btn('Package review','@package','list','outline'))+
+    '<div class="trio rc-exports">'+options.map(([title,desc,ic,items,action,dest])=>
+      card(title,'<p class="muted">'+desc+'</p><ul>'+items.map((s,i)=>'<li>'+icon('chevron')+esc(dest==='report'&&i===3?status():s)+'</li>').join('')+
+      '</ul>'+btn(action,'@'+dest,ic,dest==='report'?'outline':'primary'),icon(ic))).join('')+'</div>'+
+    '<div class="space">'+card('Originals stay intact','<p>Download fictional samples locally. This console cannot release material to a requester or transfer records to NARA.</p>',
+       btn('Review package contents','@package','list','outline'))+'</div>'
+
+  const workingCopy = () => 'MV-101 · Signal · Event desk'
+  const searchRecord = '“guest list” plus the immediate reply in the same thread'
+  const guidance = name => links(btn('Open '+name+' guidance','@guidance','file','outline'))
+  views.foia = () => head('FOIA review package','Disclosure review  /  Fictional request FOIA-017',
+      btn('Inspect messages','rc-sources','eye','outline'))+
+    withPanel(card('Request scope',
+      line('Request ID','FOIA-017')+line('Requested format','Plain text')+line('Source',workingCopy())+
+      line('Search period',scope)+line('Search record',searchRecord)+line('Results','2 candidate messages · 0 attachments')+
+      '<div class="space">'+note('Keep the internal log separate','The log captures the search and review history. Only approved responsive copies may enter the requester package.','lock','teal')+'</div>'+
+      links(btn('Review FOIA package','@package','file'),button('FOIA review log','foia')),badge('Review pending','amber')),
+      card('Disclosure review',
+      step('Identify responsive records','Check the scope, missing sources, attachments and potential referrals.','search')+
+      step('Document withholding','Record any applicable exemptions and the foreseeable harm or legal prohibition.','shield')+
+      step('Check partial disclosure','Review segregable material and verify redactions and required markings.','eye')+
+      step('Approve the release copy','Check format and metadata before an authorized reviewer makes a release decision.','file')+guidance('DOJ')))
+  views.nara = () => head('NARA transfer preparation','Permanent electronic records  /  Agency records review',
+      btn('Retention & holds','@holds','lock','outline'))+
+    withPanel(card('Transfer authority',
+      line('Records schedule','Awaiting agency schedule and item')+line('Record series','Event planning correspondence')+
+      line('Eligibility date','Pending records officer review')+line('ERA 2.0 request','No submission')+
+      line('Restrictions','Rights review pending'+(S.hold?' · Demo hold active':''))+line('Sample files','2 messages in one related thread')+
+      '<div class="space">'+note('Metadata index','The pipe-delimited example maps record IDs to a sample thread file. Confirm acceptable formats and metadata with NARA.','file','teal')+'</div>'+
+      links(btn('Review transfer package','@package','box'),button('Metadata index','nara')),badge('Eligibility pending','amber')),
+      card('Records officer checks',
+      step('Confirm eligibility','Check permanent status, transfer timing, restrictions and preservation duties.','clock')+
+      step('Preserve the context','Keep participants, timestamps, relationships and attachments with the messages.','folder')+
+      step('Validate the materials','Reconcile the index, file counts, finding aid and supporting documentation.','list')+
+      step('Verify approval','Confirm the transfer request and use the authorized channel only after approval.','shield')+guidance('NARA')))
+  views.package = () => head('Package review','Export validation  /  Meridian Studio  /  Fictional data only',toExports())+
+    card('Proposed contents',table(['Package','Include','Keep separate','Status'],[
+      [btn('Internal FOIA review','@foia','file','link'),'Search log and 2 candidate messages','Approved release copies',badge('Draft','blue')],
+      [btn('FOIA release copy','@foia','lock','link'),'Only approved responsive copies','Internal notes and unredacted originals',badge('Awaiting approval','amber')],
+      [btn('NARA transfer','@nara','box','link'),'Eligible records, metadata and finding aid','Out-of-scope working material',badge(S.hold?'Check hold':'Eligibility pending','amber')],
+      [btn('Internal AI report','@report','spark','link'),'Assessment, references and review notes','Original archive files',badge(status(),S.decision?'green':'blue')]
+    ]),badge('No release or transfer'))+
+    '<div class="space">'+card('Download samples',
+       '<p>The review log, metadata index, sample thread and assessment are separate files. All contain fictional data. No official package has been approved.</p>'+
+       '<div class="actions space">'+button('FOIA review log','foia')+button('NARA index','nara')+button('Sample thread','thread')+button('AI report','report')+'</div>')+'</div>'
+
+  const threadName = 'DEMO-Event-desk.txt'
+  const csv = cells => cells.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')
+  on('rc-file',kind=>{
+    const messages=records()
+    const lines=messages.map(m=>m.id+' · '+m.time+' ET · '+m.direction+'\n'+m.body).join('\n\n')
+    const report = [synthetic,'CASE-017 • INTERNAL • PREWRITTEN AI EXAMPLE','Meridian Studio · '+scope,workingCopy(),question,'',
+      'Case priority 2 of 4 · Moderate · Limited confidence',conclusion,gaps,next,'',lines,'',
+      'Human review • Simulation',S.decision?'Remi Park · '+S.rcCheck+'\n'+S.decision+'\n'+S.rcReason:'Pending',
+      'No release authorized. No real AI service or personnel assessment.'].join('\n')
+    const reviewLog = [csv(['Data','Request_ID','Record_ID','Source','Search_Method','Time_Scope','Responsiveness','Referral','Exemption','Harm_or_Prohibition','Segregability','Release_Decision']),
+      ...messages.map(m=>csv([synthetic,'FOIA-017',m.id,workingCopy(),searchRecord,scope,'Candidate','Pending','','','Pending','Pending']))].join('\r\n')
+    const index = ['File Name|Record ID|Title|Description|Creator|Creation Date|Rights|Coverage|Relation',
+      ...messages.map((m,i)=>[threadName,m.id,'DEMO Event desk',synthetic+' - '+m.direction,i?'Alix Reed':'Event desk',
+        '2026-12-17T'+m.time+':00-05:00','Pending review','Events',ids[1-i]].join('|'))].join('\r\n')
+    const files = {
+      report:['DEMO-CASE-017.txt',report,'text/plain'],
+      foia:['DEMO-FOIA-017-review.csv',reviewLog,'text/csv'],
+      nara:['DEMO-NARA-index.csv',index,'text/csv'],
+      thread:[threadName,[synthetic,'Sample thread for demonstration only',workingCopy()+' · Alix Reed',scope,'',lines].join('\n'),'text/plain']
+    }
+    if(!Object.hasOwn(files,kind)) return
+    download(...files[kind])
+    log('Downloaded fictional sample',files[kind][0])
+    toast('Sample download started. All records are fictional.')
+  })
+  const sources = [["DOJ", "Freedom of Information Act", "Request format, scope and disclosure duties.", "https://www.justice.gov/oip/freedom-information-act-5-usc-552"], ["DOJ", "Foreseeable harm and segregation", "Review partial disclosure and withholding decisions.", "https://www.justice.gov/oip/oip-guidance-applying-presumption-openness-and-foreseeable-harm-standard"], ["DOJ", "Marking redactions", "Document deletions and applicable exemptions.", "https://www.justice.gov/oip/oip-guidance/segregating-and-marking-documents-release-accordance-open-government-act"], ["NARA", "Bulletin 2023-02", "Manage federal records in electronic messaging systems.", "https://www.archives.gov/records-mgmt/bulletins/2023/2023-02"], ["NARA", "Bulletin 2015-04", "Check core metadata and the pipe-delimited index.", "https://www.archives.gov/records-mgmt/bulletins/2015/2015-04.html"], ["NARA", "Transfer eligibility and ERA 2.0", "Check permanent status, approvals and file formats.", "https://www.archives.gov/records-mgmt/faqs/transfer-erec"], ["NARA", "Finding aids and transfer metadata", "Prepare descriptive material for a transfer request.", "https://records-express.blogs.archives.gov/2025/01/21/agency-metadata-requirements-for-transferring-permanent-electronic-records/"]]
+  views.guidance = () => head('Records guidance','Official references  /  Links open in a new browser tab',toExports())+
+    card('Review sources',table(['Agency','Reference','Purpose','Link'],sources.map(([source,title,desc,url])=>
+      [badge(source,'teal'),'<b>'+esc(title)+'</b>',esc(desc),'<a class="btn link" target="_blank" rel="noopener noreferrer" href="'+esc(url)+'" aria-label="Open '+esc(title)+'">Open '+icon('arrow')+'</a>'])),badge('External links'))+
+    '<div class="space">'+note('Agency review required','Confirm the current schedule, formats, restrictions and approval process. Demo files do not establish compliance or authorize release, transfer or disposal.','shield','amber')+'</div>'
+}
+
+{
+  const actionRow = (...buttons) => '<div class="actions space">'+buttons.join('')+'</div>';
+  const auditButton = () => btn('View audit log','@audit','list','outline');
+  const roles = {
+    Admin:'Manage profiles and review who can use the console.',
+    Helpdesk:'Enroll equipment and monitor assigned phones. Archive access is separate.',
+    Reviewer:'Review authorized records and evidence. Release decisions have separate permissions.',
+    Custodian:'A phone assignment alone gives no console access.'
+  };
+  const isOwner = u => u.role.toLowerCase()==='custodian';
+  const candidates = () => ['Drew Linden','Ari Wren','Mika Rowan','Jules Glen'].filter(name=>!S.users.some(u=>u.name===name));
+  const phonesOf = name => S.devices.filter(d=>d.name===name);
+  function deviceTag(name) {
+    const phones=phonesOf(name);
+    return badge(phones.length>1?phones.length+' devices':phones[0]?.id||'No device','blue');
+  }
+
+  function directoryList() {
+    const needle=(S.adName||'').toLowerCase().trim(), filter=S.adType||'All identities';
+    const matched=S.users.filter(u=>
+      [u.name,u.role,u.team,...phonesOf(u.name).map(d=>d.id)].join(' ').toLowerCase().includes(needle)
+      &&(filter==='All identities'||isOwner(u)===(filter==='Device custodians')));
+    return matched.length?table(['Identity','Profile','Collection','Access'],matched.map(u=>[
+      btn(u.name,'ad-inspect','', 'link',u.name),esc(u.role),esc(u.team),
+      isOwner(u)?deviceTag(u.name):badge('Active','green')])):
+      note('No matching identities','Clear the search or try another profile.','search');
+  }
+  views.users=()=>head('Users & profiles','Administration   /   Meridian Studio directory',btn('Create User','@create','plus'))+
+    `<div class="split">
+    ${card('Accounts and custodians',
+    `<div class="formgrid">${input('ad-name','Search directory',S.adName||'','Name, role or device')}${select('ad-type','Identity type',['All identities','Console accounts','Device custodians'],S.adType||'All identities')}</div>
+    <div id="ad-list" class="space">${directoryList()}</div>`+
+    actionRow(btn('Assign a corporate phone','@enroll','phone','outline'),btn('Clear filters','ad-clear','refresh','link')),
+    badge(S.users.length+' identities','teal'))}
+    ${card('Profile boundaries',Object.entries(roles).map(([name,desc],i)=>step(name,desc,['key','phone','shield','user'][i])).join('')+
+    actionRow(btn('Sign-in & access','@access','lock','outline')))}
+    </div>`;
+  on('ad-clear',()=>{S.adName='';S.adType='All identities';render()});
+  on('ad-inspect',name=>{
+    const u=S.users.find(x=>x.name===name);
+    if(!u)return;
+    const phones=phonesOf(name);
+    modal(u.name,row('Profile',esc(u.role))+row('Collection',esc(u.team))+
+      row('Console access',isOwner(u)?'No login':badge('Demo account','green'))+
+      phones.map(d=>row('Assigned phone',btn(d.id+' · '+d.provider,'ad-device','phone','link',d.id))).join('')+
+      (u.purpose?row('Business purpose',esc(u.purpose)):'')+
+      note('Profile scope',roles[u.role]||roles.Helpdesk,'shield'),
+      phones.length?btn('Close','ad-dismiss','','outline'):btn('Review access','ad-access','key'));
+  });
+  on('ad-device',id=>{S.device=id;closeModal();go('detail')});
+  on('ad-access',()=>{closeModal();go('access')});
+  const teams=['Events','Design'];
+  views.create=()=>head('Create User','Administration   /   New console account',btn('Back to users','@users','back','outline'))+
+    `<div class="split">
+    ${card('Account information',candidates().length?
+      `<div class="formgrid">
+        <div class="wide">${select('ad-person','Directory identity',candidates(),candidates()[0])}</div>
+        ${select('ad-team','Collection',teams,'Events')}${select('ad-role','Account profile',['Helpdesk','Reviewer'],'Helpdesk')}
+        <div class="wide" id="ad-purpose">${purposeField('Helpdesk')}</div>
+        <div class="wide">${note('Demo directory only','Choose a fictional identity. The account appears only in this walkthrough. No invitation, password or real access is created.','key','teal')}</div>
+      </div>`+actionRow(btn('Create account','ad-create','user'),btn('Cancel','@users','','link')):
+      note('All sample identities assigned','Use Reset demo to start a new walkthrough.','users')+actionRow(btn('View users','@users','users')),
+      badge('Fictional identities','blue'))}
+    ${card('Access review',
+      step('Choose a limited profile','Helpdesk handles devices. Reviewers can inspect assigned evidence.','lock')+
+      step('Verify collection','Check the team and the business reason before saving.','shield')+
+      step('Keep assignments separate','Creating a login leaves device assignments unchanged.','phone')+
+      step('Check the audit trail','Open the log to see the new account event.','list')+actionRow(auditButton()))}
+    </div>`;
+  function purposeField(role) {
+    const list=role==='Reviewer'?['Review a records request','Inspect case evidence']:['Support device enrollment','Monitor device health'];
+    return select('ad-reason','Business justification',list,list[0]);
+  }
+  on('ad-create',()=>{
+    const name=val('ad-person'),team=val('ad-team'),role=val('ad-role'),purpose=val('ad-reason');
+    if(!candidates().includes(name)||!teams.includes(team)||!['Helpdesk','Reviewer'].includes(role)||!purpose){
+      toast('Choose an available identity, collection and profile.');return;
+    }
+    S.users.unshift({name,team,role,purpose});
+    S.adName='';S.adType='All identities';
+    log('Created demo account',name+' · '+team+' · '+role+' · '+purpose);
+    go('users');toast(name+' added to the demo directory.');
+  });
+
+  views.holds=()=>head('Retention & legal holds','Records management   /   Preservation review',auditButton())+
+    `<div class="split">
+    ${card('Preservation scope',
+      row('Matter','HOLD-017 · '+esc(S.caseId))+
+      row('Record series','Event planning correspondence')+
+      row('Custodian','Alix Reed · MV-101')+
+      row('Source','Signal · 17 Dec 2026 ET')+
+      row('Records','MSG-204 and MSG-205')+
+      row('Preservation basis','Fictional case review')+
+      row('Next review','15 Jan 2027')+
+      note(S.hold?'Simulated hold active':'Review before applying',
+        S.hold?'Both messages are marked for preservation in this demo. The review date does not release the hold.':
+        'The hold covers the selected thread and its metadata. It grants no permission to release records.','shield',S.hold?'teal':'amber')+
+      actionRow(btn(S.hold?'Inspect held records':'Review hold scope','ad-hold','lock'),btn('View source','ad-record','file','outline')),
+      S.hold?badge('Demo hold active','green'):badge('Pending review','amber'))}
+    ${card('Records lifecycle',
+      step('Identify the authority','Check the applicable records schedule and preservation direction.','file')+
+      step('Preserve the scope','Keep messages, attachments and relationships together.','lock')+
+      step('Review disposition','Check for unresolved holds before a disposition decision.','clock')+
+      step('Prepare permanent records','Confirm transfer eligibility with the records officer.','box')+
+      actionRow(btn('NARA transfer preparation','@nara','box','outline')))}
+    </div>`;
+  on('ad-record',()=>{S.record='MSG-204';go('record')});
+  on('ad-hold',()=>{
+    const holdMessages=S.messages.filter(m=>['MSG-204','MSG-205'].includes(m.id));
+    const available=holdMessages.length===2;
+    modal('HOLD-017 · Preservation review',
+      table(['Record','Time ET','Source'],holdMessages.map(m=>[esc(m.id),esc(m.time),esc(m.device)]))+
+      note('Demonstration only',available?'This walkthrough marks the two fictional records for preservation until the demo is reset. The source content stays unchanged.':'Both messages must be available to apply this sample hold.','lock'),
+      S.hold||!available?btn('Close','ad-dismiss','','outline'):btn('Apply demo hold','ad-apply','lock'));
+  });
+  on('ad-dismiss',()=>closeModal());
+  on('ad-apply',()=>{
+    if(!S.hold){S.hold=true;log('Applied demo hold','HOLD-017 · '+S.caseId)}
+    closeModal();render();toast('Two sample records marked for preservation.');
+  });
+
+  const eventClass=a=>/account|login|access|sign.in/i.test(a)?'Accounts':
+    /hold|preserv/i.test(a)?'Legal holds':
+    /enroll|phone|link|capture|test|device|receiver/i.test(a)?'Devices':
+    /export|download|FOIA|NARA/i.test(a)?'Exports':
+    /case|AI\b|review|analysis|report/i.test(a)?'Analysis':'Operations';
+  function events() {
+    const term=(S.adTerm||'').toLowerCase().trim(), group=S.adGroup||'All actions', who=S.adActor||'All actors';
+    return S.audit.map((e,i)=>({...e,id:'EVT-'+String(S.audit.length-i).padStart(3,'0')})).filter(e=>
+      (group==='All actions'||eventClass(e.action)===group)&&(who==='All actors'||e.actor===who)
+      && [e.id,e.action,e.target,e.actor].join(' ').toLowerCase().includes(term));
+  }
+  function eventList(){
+    const filtered=events();
+    return (filtered.length? table(['Time ET','Actor','Action','Target','Event ID'],
+      filtered.map(e=>[e.time,e.actor,e.action,e.target,e.id].map(v=>esc(v)))):
+      note('No matching events','Try another name, event or reference.','search'))+
+      `<div class="between space"><span class="muted small">${filtered.length} of ${S.audit.length} sample events · 17 Dec 2026</span>
+      ${filtered.length?btn('Export audit CSV','ad-csv','download','outline'):''}</div>`;
+  }
+  views.audit=()=>head('Audit log','Administration   /   17 Dec 2026   /   Eastern time',btn('Clear filters','ad-clear-log','refresh','outline'))+
+    `<div class="stack">
+    ${card('Audit filters',`<div class="trio">
+    ${select('ad-group','Event family',['All actions','Accounts','Devices','Analysis','Exports','Legal holds','Operations'],S.adGroup||'All actions')}
+    ${select('ad-actor','Actor',['All actors',...new Set(S.audit.map(e=>e.actor))],S.adActor||'All actors')}
+    ${input('ad-term','Search events',S.adTerm||'','Case, device or event ID')}
+    </div>`)}
+    ${card('Event history','<div id="ad-events">'+eventList()+'</div>',badge('Fictional data','blue'))}
+    </div>`;
+  on('ad-clear-log',()=>{S.adTerm='';S.adGroup='All actions';S.adActor='All actors';render()});
+  on('ad-csv',()=>{
+    const data=events();
+    if(!data.length)return;
+    const quote=value=>'"'+String(value).replace(/^(?=\s*[=+@-])/,"'").replace(/"/g,'""')+'"';
+    const csv=[['Dataset','Event ID','Date','Time ET','Actor','Action','Target'],...data.map(e=>
+       ['FICTIONAL DATA',e.id,'2026-12-17',e.time,e.actor,e.action,e.target])].map(r=>r.map(quote).join(',')).join('\r\n')+'\r\n';
+    download('Meridian_Demo_Audit.csv',csv,'text/csv');
+    log('Exported audit CSV',data.length+' demo events');render();toast('Sample audit CSV prepared.');
+  });
+  function filterChange(e){
+    const id=e.target.id;
+    if(id==='ad-name'||id==='ad-type'){
+      S.adName=val('ad-name');S.adType=val('ad-type');
+      document.getElementById('ad-list').innerHTML=directoryList();
+    }else if(id==='ad-term'||id==='ad-group'||id==='ad-actor'){
+      S.adTerm=val('ad-term');S.adGroup=val('ad-group');S.adActor=val('ad-actor');
+      document.getElementById('ad-events').innerHTML=eventList();
+    }else if(id==='ad-role')document.getElementById('ad-purpose').innerHTML=purposeField(val('ad-role'));
+  }
+  document.addEventListener('input',filterChange);
+  document.addEventListener('change',e=>{if(e.target.tagName==='SELECT')filterChange(e)});
+
+  views.access=()=>head('Sign-in & access','Administration   /   Sample console entry',btn('Users & profiles','@users','users','outline'))+
+    `<div class="split even">
+      <section class="dark">
+        <div class="actions">${icon('shield')}<h2>Message Vault</h2></div>
+        <p>Monitor device health, preserve records and investigate delivery gaps.</p>
+        <p class="actions space">${icon('lock')} Use an approved individual identity.</p>
+        <p class="actions space">${icon('layers')} Select an authorized collection.</p>
+        <p class="actions space">${icon('eye')} Request private viewing separately.</p>
+        <p class="small space">Fictional session · No credentials collected</p>
+      </section>
+      ${card('Access the console',
+        row('Sample identity','Sky Ellis')+row('Account profile','Admin')+row('Collection','Meridian Studio')+
+        note('Simulated sign-in','This demonstration skips authentication. No access card, directory service or real account is connected.','key','teal')+
+        actionRow(btn('Continue as Sky Ellis','ad-session','shield'),btn('Explore fleet','@overview','grid','outline')),
+        badge('Demo','teal'))}
+    </div>`;
+  on('ad-session',()=>{log('Simulated sign-in','Meridian Studio');go('overview');toast('Viewing the fictional fleet as Sky Ellis.')});
+}
+
+
+const groups=[
+ ['Fleet','grid',{overview:'Fleet overview',components:'Components',alerts:'Alerts'}],
+ ['Devices','phone',{devices:'Directory',enroll:'Enroll Device',link:'Link & verify',test:'Test Capture',detail:'Device health'}],
+ ['Messages','chat',{search:'Search Database',follow:'Follow Message Folder',record:'Record & attachments'}],
+ ['Insider Threat Analysis','spark',{analysis:'Analysis scope',report:'AI report',review:'Analyst review'}],
+ ['Exports','download',{exports:'Export center',foia:'FOIA review',nara:'NARA transfer',package:'Package review',guidance:'Guidance'}],
+ ['Admin','users',{users:'Users & profiles',create:'Create User',holds:'Retention & holds',audit:'Audit log',access:'Sign-in & access'}]
+];
+const pages='overview devices enroll link test follow detail search record analysis report review exports foia nara package holds users create audit components alerts access guidance'.split(' ');
+const labels=Object.assign({},...groups.map(g=>g[2]),{devices:'Device directory',analysis:'Insider Threat Analysis',link:'Link & verify',report:'AI threat analysis report',foia:'FOIA review package',nara:'NARA transfer preparation',guidance:'Records guidance',components:'Component health',alerts:'Alerts and coverage'});
+const route=()=>{let page=location.hash.slice(1);if(page==='example-thread')return 'record';if(/^screen-\d+$/.test(page))page=pages[+page.split('-')[1]-1];return pages.includes(page)?page:'overview'};
+function go(page){closeModal();if(location.hash==='#'+page){render();scrollTo(0,0)}else location.hash=page}
+function navitem(id,label,current,ic=''){return `<a href="#${id}" ${current?'class="active" aria-current="page"':''}>${icon(ic)}${label}</a>`}
+function render(){
+ const page=route(),group=groups.find(g=>Object.hasOwn(g[2],page)),index=pages.indexOf(page);
+ document.title=labels[page]+' | Message Vault · Fictional demo';
+ $('top').innerHTML=`<div class="mast wrap"><a class="brand" href="#overview"><span class="logo">${icon('shield')}</span>Message Vault</a><nav class="mainnav" aria-label="Main navigation">${groups.map(g=>navitem(Object.keys(g[2])[0],g[0],group===g,g[1])).join('')}</nav><span class="demo-label">Demo · Fictional data</span></div>`;
+ $('secondary').innerHTML=`<div class="wrap navrow"><nav aria-label="${group[0]} screens">${Object.entries(group[2]).map(([id,name])=>navitem(id,name,id===page)).join('')}</nav><div class="identity"><span>${icon('layers')} &nbsp;MVP · Demo Console</span>${btn('Reset demo','reset','refresh','link')}</div></div>`;
+ $('main').innerHTML=views[page]();
+ $('footer').innerHTML=`<div class="foot"><div class="actions">${icon('info')} Fictional data only. No live services. Changes stay in this tab until reset or reload.</div><div class="actions">${btn('Screen index','index','grid','link')} &nbsp; ${btn('Previous','@'+pages[(index+23)%24],'back','link')} <b>${String(index+1).padStart(2,'0')} / 24</b> ${btn('Next','@'+pages[(index+1)%24],'arrow','link')}</div></div>`;
+ document.querySelectorAll('nav a.active').forEach(a=>{const n=a.parentElement;if(n.scrollWidth>n.clientWidth)n.scrollLeft=a.offsetLeft-n.offsetLeft-15});
+}
+on('dismiss',closeModal);
+on('index',()=>modal('Screen index',`<div class="indexgrid">${pages.map((k,i)=>btn(String(i+1).padStart(2,'0')+'  '+labels[k],'@'+k,'','subtle')).join('')}</div>`));
+on('reset',()=>modal('Reset the demo?',`<p>Return to the five original demo devices and the sample archive. This clears the simulated enrollment, tests, reviews and other changes in this tab.</p>`,btn('Reset demo','reset-now','refresh')+btn('Cancel','dismiss','','outline')));
+on('reset-now',()=>{S=demoSeed();go('overview');toast('Demo restored to five assigned phones.')});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b||b.disabled)return;
+ const name=b.dataset.act;
+ if(name.startsWith('@'))go(name.slice(1));else actions[name]?.(b.dataset.val||'',b)
+});
+function changeScreen(){
+ closeModal();
+ if(location.hash==='#example-thread') S.record='MSG-204';
+ render();scrollTo(0,0)
+}
+window.addEventListener('hashchange',changeScreen);
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+changeScreen();
+
+
+})();</script>
+</body></html>
