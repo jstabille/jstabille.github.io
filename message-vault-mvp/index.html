@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Walk through Message Vault with fictional devices, sample messages and simulated records workflows.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u/CFqJLRZkGjTKJV4D2fdAdDTX5eapRyAORLZiTbL1I='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sctHcmcGbatNcKHVVXpsuEGXRG0gwsAwdWCigJK/18s='; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'; frame-src 'none'">
 <title>Message Vault | Interactive demo · Fictional data</title>
 <style>
 :root{--nav:#0d2035;--navy:#0d2035;--dark:#102e47;--ink:#142b44;--muted:#536d85;--line:#d9e3ed;--teal:#006e69;--mint:#e3f5f1;--ice:#eff5fa;--blue:#175ea0;--aqua:#58d9ce;--paper:#fff;--bg:#f0f5fa;--slate:#506981;--red:#a62c40;font-family:"Segoe UI",Inter,-apple-system,BlinkMacSystemFont,Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums}
@@ -125,8 +125,6 @@ dialog::backdrop{background:#081e33A6}
 @media(max-width:800px){.wrap{padding:0 15px}.split,.split.even{grid-template-columns:100%}.pagehead{align-items:start;flex-direction:column;gap:13px}.navrow{gap:6px}.btn{padding:9px 13px;font-size:13px}.mainnav{gap:10px}.mainnav a{font-size:13.5px}.mainnav a .ico{width:16px;height:16px}.navrow a{font-size:13px}.navrow nav{gap:0}.identity .ico{display:none}h2{font-size:18px}.card,.dark{padding:17px}.foot{font-size:12px}.split,.trio,.stack{gap:14px}}
 @media(max-width:520px){.formgrid{grid-template-columns:100%;gap:14px}.brand{font-size:17px;gap:7px;padding:0}.logo{width:32px;height:32px;border-radius:9px}.logo .ico{width:21px}.demo-label{font-size:11px}.navrow{flex-direction:column;align-items:stretch;gap:0;padding-bottom:3px}.navrow nav{min-height:46px}.identity{justify-content:flex-end}.identity .btn{min-height:22px;font-size:12px}.identity .ico{display:block;width:14px;height:14px}.identity span{display:inline;margin-right:auto;font-size:11px}.pagehead{margin-top:16px}.cardhead{margin-bottom:13px}th,td{padding:10px}.actions{gap:7px}.row{font-size:13px}.note{padding:13px}.step{gap:10px}.row>:last-child{max-width:60%}}
 @media print{#top,#secondary,.foot,.btn,#toast{display:none!important}body:before{content:"Message Vault • Fictional demo data";display:block}body{background:white}.wrap{padding:0}.card,.dark{break-inside:avoid}.tablebox{overflow:visible}table{font-size:11px}.dark,.dark p,.dark .muted{color:#162e43;background:#ecf3f9}}
-
-
 
 .metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:21px 4px;margin-bottom:19px;overflow:hidden}
 .metric{display:flex;gap:13px;text-align:left;color:white;border-right:1px solid #38546b;padding:4px clamp(12px,1.6vw,26px);align-items:flex-start}
@@ -337,6 +335,25 @@ nav{position:relative}
 .identity .layout-link span{display:inline;font-size:14px;color:inherit;margin:0}
 @media(max-width:800px){.identity{gap:7px}.layout-link{padding:5px 8px 5px 0;font-size:12px}}
 @media(max-width:650px){.identity{gap:8px;justify-content:space-between}.navrow{flex-direction:column;gap:0;align-items:stretch;padding-bottom:4px}.navrow nav{min-height:44px}.layout-link{border:0}.identity .ico{display:inline;width:14px;height:14px}}
+.reg-new,.reg-hint,.reg-meta,.reg-summary{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+.reg-new,.reg-hint{justify-content:space-between;margin:0 0 20px;padding:13px 16px;background:#f0f8f8;border:1px solid #d9edea;border-radius:10px;color:#15534f}
+.reg-new .btn{background:white;border-color:#97cac3;min-height:36px}
+.reg-hint span,.reg-summary div{flex:1;min-width:148px}
+.reg-meta{margin:12px 0 21px;font-size:13px;gap:7px;overflow-wrap:anywhere}
+.reg-meta span:last-child{margin-left:auto}
+.reg-summary{align-items:flex-start;padding:17px 0;border-block:1px solid var(--line);margin-top:22px}
+.reg-summary h3,.reg-summary .ico,.reg-meta .ico{color:var(--teal)}
+#reg-alert:not(:empty){color:var(--red);font-weight:600;margin-top:12px}
+#reg-fields input[aria-invalid=true]{border-color:var(--red)}
+#new-custodian[hidden],#reg-fields[hidden]{display:none}
+@media(max-width:550px){.reg-meta span:last-child{margin-left:0}.reg-new .btn{width:100%;justify-content:center}.reg-hint .btn{width:100%}}
+.qr-layout{display:grid;grid-template-columns:minmax(0,225px) minmax(0,1fr);align-items:center;gap:20px}
+.qr-layout h3{margin-top:12px;font-size:19px;overflow-wrap:anywhere}
+.qr-frame{background:white;border:1px solid #c7d8e4;overflow:hidden;border-radius:14px}
+.qr-frame svg{display:block;width:100%;height:auto}
+#modal .actions{flex-wrap:wrap}
+#modal .cap-blank p,.row>div,.actor,.pagehead p{overflow-wrap:anywhere}
+@media(max-width:540px){.qr-layout{grid-template-columns:1fr;gap:10px;text-align:center}.qr-frame{width:min(100%,190px);margin:auto}.qr-layout h3{margin-top:7px;font-size:16px}.qr-layout p{font-size:13px}}
 </style>
 </head>
 <body>
@@ -350,6 +367,7 @@ nav{position:relative}
 
 'use strict';
 const art={
+ qr:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h-3z M21 14v3 M14 21h3 M21 20v1',
  shield:'M12 2 3 5v6c0 5 3 9 9 11 6-2 9-6 9-11V5Z M8 12l3 3 5-6',
  grid:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
  phone:'M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3Z M10 5h4 M11 19h2',
@@ -414,7 +432,13 @@ const demoSeed=()=>{
  ['104','Casey Hart','WhatsApp','02','Design','Healthy','5 s','10:32',0,0],
  ['105','Robin Vale','Signal','03','Events','Healthy','4 s','10:33',0,0]
  ].map(([id,name,provider,n,group,status,beat,last,pending,alerts])=>({id:'MV-'+id,name,provider,station:'Collector '+n,group,status,beat,last,pending,alerts,policy:'Standard archive'}));
- const users=[...devices.map(d=>({name:d.name,role:'Custodian',team:d.group})),{name:'Sky Ellis',role:'Admin',team:'Operations'},{name:'Remi Park',role:'Reviewer',team:'Records'},{name:'Jay Arden',role:'Helpdesk',team:'Operations'}];
+
+  const custodians=devices.map((d,i)=>({
+    id:'C-'+d.id.slice(-3),name:d.name,department:d.group,asset:d.id,
+    email:d.name.toLowerCase().replace(' ','.')+'@example.org',phone:'+1202555010'+i
+  }));
+  devices.forEach((d,i)=>{d.custodianId=custodians[i].id});
+  const users=[{name:'Sky Ellis',role:'Administrator',team:'Operations'},{name:'Remi Park',role:'Security',team:'Records'},{name:'Jay Arden',role:'Help Desk',team:'Operations'}];
  const messages=[
  [200,102,'09:59','Print desk',0,'Can you check the colors on the new badges?','badge-proof.png'],
  [201,102,'10:08','Print desk',1,'The blue version is approved for the rehearsal.'],
@@ -428,13 +452,11 @@ const demoSeed=()=>{
  [209,105,'10:33','Venue desk',1,'Thank you. We are checking the room now.']
  ].reverse().map(([n,i,time,who,reply,body,file='',type='Direct'])=>({id:'MSG-'+n,device:'MV-'+i,time,who,direction:reply?'Handset reply':'Incoming',body,file,type}));
  const audit=[['10:33','Archive service','Recorded delivery','MSG-209'],['10:31','Remi Park','Opened case','CASE-017'],['10:26','Archive service','Recorded delivery','MSG-205'],['10:22','Health monitor','Delivery delay','MV-103'],['10:09','Health monitor','Link offline','MV-102'],['09:58','Jay Arden','Verified link','MV-105']].map(([time,actor,action,target])=>({time,actor,action,target}));
- return {device:'MV-105',devices,users,messages,record:'MSG-204',caseId:'CASE-017',tested:{},report:false,decision:'',hold:false,audit,filter:{},dir:{},refresh:0}
+ return {device:'MV-105',devices,custodians,users,messages,record:'MSG-204',caseId:'CASE-017',tested:{},report:false,decision:'',hold:false,audit,filter:{},dir:{},refresh:0}
 };
 let S=demoSeed();
 const device=()=>S.devices.find(d=>d.id===S.device)||S.devices[0];
 const log=(action,target)=>S.audit.unshift({time:'10:35',actor:'Sky Ellis',action,target});
-
-
 
 {
 const tone=s=>({Healthy:'green',Offline:'red',Degraded:'amber',Stale:'amber'}[s]||'gray');
@@ -464,7 +486,7 @@ function selected(which){
 const finder=(id,f)=>`<div class="find">${icon('search')}${input(id,'',f.q||'','Find a device or asset ID')}</div>`;
 function fleetRows(which){
  const matches=selected(which),full=which==='dir',rows=matches.slice(0,full?Number(S.dir.size||25):5);
- const body=rows.length?`<div class="tablebox fleetrow"><table><thead><tr>${(full?[]:['Row']).concat(['Device','Provider','Condition','Heartbeat','Last delivery','Pending','Alerts','']).map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${rows.map((d,i)=>`<tr data-act="inspect" data-val="${d.id}">${full?'':'<td>0'+(i+1)+'</td>'}<td><div class="asset">${linkDevice(d)}<span class="actor">${d.name}</span></div></td><td>${d.provider}</td><td>${condition(d.status)}</td><td>${d.beat}</td><td>${d.last==='—'?'—':d.last+' ET'}</td><td>${d.pending}</td><td class="${d.alerts?'flag':''}">${d.alerts}</td><td>${icon('chevron')}</td></tr>`).join('')}</tbody></table></div>`:`<div style="margin:20px">${note('No matching devices','Try a different device ID or clear the current filters.','search')}</div>`;
+ const body=rows.length?`<div class="tablebox fleetrow"><table><thead><tr>${(full?[]:['Row']).concat(['Device','Provider','Condition','Heartbeat','Last delivery','Pending','Alerts','']).map(t=>'<th>'+t+'</th>').join('')}</tr></thead><tbody>${rows.map((d,i)=>`<tr data-act="inspect" data-val="${d.id}">${full?'':'<td>0'+(i+1)+'</td>'}<td><div class="asset">${linkDevice(d)}<span class="actor">${esc(d.name)}</span></div></td><td>${d.provider}</td><td>${condition(d.status)}</td><td>${d.beat}</td><td>${d.last==='—'?'—':d.last+' ET'}</td><td>${d.pending}</td><td class="${d.alerts?'flag':''}">${d.alerts}</td><td>${icon('chevron')}</td></tr>`).join('')}</tbody></table></div>`:`<div style="margin:20px">${note('No matching devices','Try a different device ID or clear the current filters.','search')}</div>`;
  return body+`<div class="between fleetfoot"><div class="actions small muted">${icon('info')} Showing ${rows.length} of ${matches.length} matching devices · ${S.devices.length} assigned</div><div class="actions">${btn('Clear filters','clear-fleet','refresh','link',which)}${full?select('dir-size','Rows per page',['25','50','100'],S.dir.size):btn('View incidents','@alerts','bell','link')}</div></div>`
 }
 function refreshList(e){
@@ -604,8 +626,8 @@ views.overview=()=>head('Fleet overview','Meridian Studio  /  All authorized dev
  <section class="card queuebar space"><div>${icon('layers')}Pending deliveries <strong>${queue()}</strong></div><div>${icon('clock')}Oldest pending item <strong>13 min</strong></div><div>${icon('db')}Last database commit <strong>${last()} ET</strong></div>${btn('Component health','@components','arrow','link')}</section>
  <section id="act-card" tabindex="-1" aria-labelledby="act-title" class="card space">${activityPanel()}</section>`;
 views.devices=()=>{
- const filters=`<div class="stack"><div class="quick">${[['All devices','phone'],['Reporting','pulse'],['Needs attention','alert'],['Stale or unknown','clock'],['Pending deliveries','layers']].map(([k,ic])=>`<button data-act="quick" data-val="${k}" class="${(S.dir.quick||'All devices')===k?'picked':''}">${icon(ic)}${k}</button>`).join('')}</div>${select('dir-provider','Provider',['All providers','Signal','WhatsApp'],S.dir.provider)}${select('dir-group','Device group',['All groups','Design','Events'],S.dir.group)}${select('dir-status','Health',statuses,S.dir.status)}</div>`;
- return head('Device directory','All authorized devices  /  Meridian Studio',btn('Create User','@create','user','outline')+btn('Enroll Device','@enroll','plus'))+
+ const filters=`<div class="stack"><div class="quick">${[['All devices','phone'],['Reporting','pulse'],['Needs attention','alert'],['Stale or unknown','clock'],['Pending deliveries','layers']].map(([k,ic])=>`<button data-act="quick" data-val="${k}" class="${(S.dir.quick||'All devices')===k?'picked':''}">${icon(ic)}${k}</button>`).join('')}</div>${select('dir-provider','Provider',['All providers','Signal','WhatsApp'],S.dir.provider)}${select('dir-group','Device group',['All groups',...new Set(S.devices.map(d=>d.group).sort())],S.dir.group)}${select('dir-status','Health',statuses,S.dir.status)}</div>`;
+ return head('Device directory','All authorized devices  /  Meridian Studio',btn('Register custodian','@register','user','outline')+btn('Enroll Device','@enroll','plus'))+
  `<div class="split directory">${card('Filter devices',filters)}<section class="card fleetpanel"><div class="between fleettools"><h2>Authorized inventory</h2>${badge(S.devices.length+' assigned','teal')}</div><div class="actions fleettools" style="padding-top:0">${finder('dir-q',S.dir)}${select('dir-order','',['Sort by priority','Most pending','Device ID'],S.dir.order)}${select('dir-station','',['All stations','Collector 01','Collector 02','Collector 03'],S.dir.station)}</div><div id="fleetrows">${fleetRows('dir')}</div></section></div>`
 };
 const incidents=[['High','Device link offline','MV-102','10:09','Check the linked session with the device custodian before continuing.'],['Moderate','Delivery queue delayed','MV-103','10:22','Verify the three queued records against the archive receipts.']];
@@ -647,81 +669,193 @@ on('check-component',n=>{const [ic,title,scope,e,state,id,detail]=checks[n];moda
   const steps = i => '<nav class="cap-steps" aria-label="Enrollment steps">'+
     ['Assign phone','Link & verify','Test Capture','Review delivery'].map((label,k)=>
       `<button data-act="cap-step" data-val="${k}" ${i===k?'aria-current="step"':''}><b>${k+1}</b>${label}</button>`).join('')+'</nav>';
-  const spare = () => !S.devices.some(d=>d.id==='MV-106');
-  const draft = () => S.capDraft && S.capDraft.origin===S.device && spare() ? S.capDraft : null;
+
+  const draft=()=>S.capDraft && S.capDraft.origin===S.device ? S.capDraft : null;
+  const person=id=>S.custodians.find(p=>p.id===id);
+  const nextAsset=()=>'MV-'+(101+S.custodians.length);
+  const knownAssets=()=>S.custodians.map(p=>[p.asset,p.asset+' · '+p.name]);
+  const activePhone=id=>S.devices.find(d=>d.id===id);
+  function selectAssignment(id){
+    const p=S.custodians.find(p=>p.asset===id);
+    if(!p)return;
+    if(activePhone(id)){S.capDraft=null;S.device=id}
+    else S.capDraft={origin:S.device,id,custodianId:p.id,name:p.name,group:p.department,provider:'Signal',station:'Collector 03',policy:'Standard archive',...p.settings};
+    render();
+  }
+  function openRegistration(){
+    if(route()!=='enroll'){go('enroll');return}
+    $('reg-fields').hidden=false;$('existing-fields').hidden=true;
+    $('new-custodian').hidden=true;$('reg-name').focus();
+    $('assign-label').textContent='Register custodian';
+    $('assign-state').innerHTML=badge('New assignment','amber');
+    $('current-checks').hidden=true;$('registration-guide').hidden=false;
+    document.querySelectorAll('.cap-steps button:not([aria-current]),[data-act="cap-step"][data-val="2"]').forEach(b=>b.disabled=true);
+  }
+  on('cap-register',openRegistration);
+  on('cap-return',()=>{render();$('new-custodian').querySelector('button').focus()});
+  on('cap-example',()=>{
+    let n=S.custodians.length-5;
+    $('reg-name').value=['Logan Bay','Morgan Lake','Jordan Finch'][n]||'Taylor Lane '+(n+1);
+    $('reg-email').value=$('reg-name').value.toLowerCase().replaceAll(' ','.')+'@example.org';
+    $('reg-dept').value='Events';
+    $('reg-phone').value='+1 202 555 '+String(105+n).padStart(4,'0');
+    $('reg-alert').textContent='';$('reg-fields').querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
+    $('reg-name').focus();
+  });
+  function registerCustodian(){
+    if(route()!=='enroll'||!$('reg-fields')||$('reg-fields').hidden)return;
+    const name=val('reg-name').trim().replace(/\s+/g,' '),email=val('reg-email').trim().toLowerCase();
+    const department=val('reg-dept').trim().replace(/\s+/g,' '),phone=val('reg-phone').replace(/[\s().-]/g,'');
+    const fail=(key,msg)=>{
+      $('reg-alert').textContent=msg;const field=$('reg-'+key);field.setAttribute('aria-invalid','true');field.focus();
+    };
+    $('reg-fields').querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));
+    if(!name||name.length>100||/[<>]/.test(name))return fail('name','Enter a full name using up to 100 characters.');
+    if(!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(email)||!$('reg-email').validity.valid)return fail('email','Enter a valid official email address.');
+    if(!department||department.length>80||/[<>]/.test(department))return fail('dept','Enter a department using up to 80 characters.');
+    if(!/^\+[1-9][0-9]{6,14}$/.test(phone))return fail('phone','Include the country code, starting with +, followed by 7 to 15 digits.');
+    if(S.custodians.some(p=>p.email===email))return fail('email','That email is already registered. Cancel and select the existing custodian.');
+    if(S.custodians.some(p=>p.phone===phone))return fail('phone','This phone already has a custodian. Choose the existing assignment or use a different number.');
+    const asset=nextAsset(),id='C-'+asset.slice(3);
+    S.custodians.push({id,name,email,department,phone,asset});
+    log('Registered custodian and phone',asset);
+    selectAssignment(asset);$('cap-person').focus();
+    toast('Custodian registered for '+asset+'. No console account created.');
+  }
+  document.addEventListener('submit',e=>{
+    if(e.target.id==='reg-fields'){e.preventDefault();registerCustodian()}
+  });
+  document.addEventListener('change',e=>{
+    const {id,value}=e.target;
+    if(id==='cap-asset'||id==='cap-active')return selectAssignment(value);
+    if(id==='cap-person')return selectAssignment(person(value)?.asset);
+    const d=draft();if(!d||!['cap-provider','cap-station','cap-policy'].includes(id))return;
+    d[id.slice(4)]=value;
+    person(d.custodianId).settings={provider:d.provider,station:d.station,policy:d.policy};
+    render();$(id)?.focus();
+  });
+
   const chosen = () => draft() || device();
   const desc = d => [d.id,d.name,d.provider,d.station].join('  /  ');
-  const receipt = d => 'LINK-'+d.id.slice(-3);
+  const receipt = d => 'LINK-'+d.id.slice(3);
   const trial = d => (S.capTrials ||= {})[d.id] ||= {stage:0,end:0};
   const key = (d,k) => 'TEST-'+d.id.slice(-3)+'-'+(k+1);
   const testReceipt = (d,k) => key(d,k).replace('TEST-','RCPT-');
   const devices = () => S.devices.map(d=>[d.id,d.id+' · '+d.name]);
   const testBtn = () => btn('Test Capture','cap-step','pulse','primary','2');
-  function choose(id){
-    if(id==='MV-106' && spare()){
-      S.capDraft={origin:S.device,id,name:'Logan Bay',group:'Events',provider:'Signal',station:'Collector 03',policy:'Standard archive'};
-    }else if(S.devices.some(d=>d.id===id)){
-      S.capDraft=null; S.device=id;
-    }
-    render();
-  }
-  document.addEventListener('change',e=>{
-    const {id,value}=e.target;
-    if(id==='cap-asset'||id==='cap-active')return choose(value);
-    if(id==='cap-person'&&!draft())return choose(value);
-    const d=draft();
-    if(!d || !['cap-name','cap-provider','cap-station','cap-policy'].includes(id))return;
-    d[id.slice(4)]=value;
-    if(id==='cap-name')d.group=S.users.find(u=>u.name===value)?.team||'Events';
-    render();
-  });
+
   on('cap-step',k=>{
+    if(Number(k)===1 && draft()?.provider==='Signal')return actions['cap-link']();
     if(draft() && Number(k)>1){
       go('link');toast('Verify the new demo phone before testing it.');return;
     }
     go(['enroll','link','test','detail'][Number(k)]);
   });
-  on('cap-spare',()=>choose('MV-106'));
+
+
+  // Encoded text only: Message Vault demo only. No Signal account or device is linked.
+  const qrRows='1111111000001110011011101000101111111/1000001000001100000101000011101000001/1011101011101010001111001011001011101/1011101011111101111101101110001011101/1011101011010010101110011100101011101/1000001010010100101010101111001000001/1111111010101010101010101010101111111/0000000010100001100000010001100000000/1011111001111111001011111111001111100/1101010110000011100000000100100101010/1011001111111100001010111011011111111/0110000011011000101001010011100001011/1000111000101100110000111110011101111/1000000011111010111111011100100101010/0110011001001111010001000101011000111/0011010111011000111111101011011000010/1000011010100000100101010111001010110/1110000110000101001010101100100101000/0101001011100011101100100111001101011/0011110101000101000111101011011010011/0010101100111111010100000101011011110/0111010001010000101110010000010001000/1000011100011011101010101011001100111/0000100001110001100110000011101100001/0100111010110101001011111111011011101/1110010111110011100001000000000100001/1001001010010010011011011001111011011/1000010010100000100001010000011100010/1011111010010110110001111111111111110/0000000011000110111111110000100011000/1111111000110011110011001010101010001/1000001011011110111001110000100010001/1011101010101000100101011101111111111/1011101010010101001011101101011010010/1011101010010101111100001110100100001/1000001000100011000111110010100110001/1111111011010101010100111110011100111'.split('/');
+  const qrPath=qrRows.map((r,y)=>r.replace(/0+|1+/g,(run,x)=>run[0]==='0'?'':`M${x+4} ${y+4}h${run.length}v1h-${run.length}z`)).join('');
+  const qrButton=(d,label='Show Signal QR code')=>d.provider==='Signal'?btn(label,'cap-qr','qr','outline'):'';
+  let qrTarget=null;
+  function showQR(){
+    const d=chosen();if(d.provider!=='Signal'||!['enroll','link'].includes(route()))return;
+    qrTarget=d;
+    modal('Signal QR code',
+      `<div class="qr-layout"><div class="qr-frame"><svg role="img" aria-label="Demo QR code containing a plain text notice only" viewBox="0 0 45 45" shape-rendering="crispEdges"><rect width="45" height="45" fill="white"/><path d="${qrPath}" fill="#0d2035"/></svg></div>
+       <div>${badge('Simulation only','teal')}<h3>${esc(d.name)}</h3><p>${esc(d.id)} · ${esc(d.station)}</p><p>Select <strong>Simulate scan</strong> to continue without a phone.</p></div></div>
+       <div class="space">${note('Demo code only','This QR contains a text notice. It cannot link a real Signal account or start capture.','lock','teal')}</div>`,
+       btn('Simulate scan','cap-scan','phone')+btn('Cancel','dismiss','','outline'));
+    $('modal').querySelector('[data-act="cap-scan"]').focus();
+  }
+  on('cap-qr',showQR);
+  on('cap-scan',()=>{
+    if(!$('modal').open||qrTarget!==chosen()||qrTarget.provider!=='Signal')return;
+    const d=qrTarget;
+    modal('Confirm simulated link',`<div class="cap-blank">${icon('phone')}<h2>Scan simulated</h2><p>Confirm the phone and receiving station.</p>${badge('Signal · Demo only','teal')}</div>`+
+      row('Custodian',esc(d.name))+row('Phone',esc(d.id))+row('Receiving station',esc(d.station))+
+      `<p class="space">${draft()?'Confirmation links this fictional phone in the walkthrough only.':'This rehearsal leaves the existing assignment and receipt unchanged.'}</p>`,
+      btn('Confirm simulated link','cap-confirm','check')+btn('Cancel','dismiss','','outline'));
+    $('modal').querySelector('[data-act="cap-confirm"]').focus();
+  });
+  on('cap-confirm',()=>{
+    if(!$('modal').open||!qrTarget||qrTarget!==chosen())return;
+    const d=qrTarget,adding=!!draft();qrTarget=null;closeModal();
+    if(adding)finishLink();
+    modal('Signal link verified',`<div class="cap-blank">${icon('check')}<h2>${adding?'Demo phone linked':'Rehearsal complete'}</h2><p>${esc(d.name)} · ${esc(d.id)}</p>${badge('Demo receipt · '+receipt(d),'green')}</div>`+
+      '<p class="space">No real device was linked. Test Capture uses fictional messages only.</p>',
+      btn('Test Capture','@test','pulse')+btn('Done','dismiss','','outline'));
+  });
+  on('cap-link',()=>{
+    if(route()==='link'){if(chosen().provider==='Signal')showQR();return}
+    if(draft()&&chosen().provider==='Signal')S.openQR=draft().id;
+    go('link');
+  });
+  const field=(id,label,type,hint,max)=>`<label>${label}<input id="reg-${id}" type="${type}" maxlength="${max}" placeholder="${hint}" required aria-describedby="reg-alert" autocomplete="off" spellcheck="false"></label>`;
+  const registration=()=>`<form id="reg-fields" hidden novalidate autocomplete="off">
+    <div class="reg-hint">${icon('info')}<span>Use fictional details only. All four fields are required.</span>${btn('Fill example','cap-example','plus','link')}</div>
+    <div class="formgrid">
+      ${field('name','Full name','text','Logan Bay',100)}
+      ${field('email','Official email','email','logan.bay@example.org',150)}
+      ${field('dept','Department','text','Events',80)}
+      ${field('phone','Government phone','tel','+1 202 555 0105',26)}
+    </div>
+    <p id="reg-alert" role="alert"></p>
+    <div class="reg-summary">${icon('phone')}<div><h3>Phone assignment</h3><p>Saving creates a custodian record and assigns the next inventory ID. It grants no console access.</p></div></div>
+    <div class="actions space"><button class="btn primary" type="submit">${icon('check')}Register &amp; assign phone</button>${btn('Cancel','cap-return','','outline')}</div>
+  </form>`;
   views.enroll=()=>{
-    const d=chosen(),adding=!!draft(),tested=!!S.tested[d.id];
-    const assets=devices(); if(spare())assets.push(['MV-106','MV-106 · New phone']);
-    const names=[...new Set(['Logan Bay',...S.devices.map(x=>x.name),...S.users.filter(u=>u.role==='Custodian').map(u=>u.name)])];
+    const d=chosen(),adding=!!draft(),tested=!!S.tested[d.id],p=person(d.custodianId);
+    const names=S.custodians.map(x=>[x.id,x.name+' · '+x.asset+(!activePhone(x.asset)?' · Pending':'')]);
     const pick=(field,label,values)=>select('cap-'+field,label,adding?values:[d[field]],d[field]);
-    const fields=`<div class="formgrid">
-      ${adding?pick('name','Custodian',names):select('cap-person','Custodian',S.devices.map(x=>[x.id,x.name+' · '+x.id]),d.id)}
-      ${select('cap-asset','Inventory asset',assets,d.id)}
-      ${pick('provider','Messaging service',['Signal','WhatsApp'])}
-      ${pick('station','Receiving station',['Collector 01','Collector 02','Collector 03'])}
-      <div class="wide">${pick('policy','Operating policy',['Standard archive','Text only'])}</div></div>
-      <div class="space cap-help">${step('Receiving station','The approved Windows computer that runs the receiver for this phone and forwards messages to the archive.','server')}
-      ${step('Operating policy','The rules for what the receiver may collect and how to handle it. '+(d.policy==='Text only'?'Text only excludes attachments.':'Standard archive includes text and attachments.'),'shield')}</div>
-      <div class="actions space">${btn('Link & verify','@link','link')}${adding?btn('Cancel new phone','cap-cancel','x','outline'):spare()?btn('Assign new phone','cap-spare','plus','outline'):btn('Find a person','@users','users','outline')}</div>`;
-    return head('Enroll Device','People & devices  /  Register a corporate phone and check message capture',btn('Device directory','@devices','list','outline')+testBtn())+
-      steps(0)+`<div class="split">${card('Phone assignment',fields,badge(adding?'New assignment':'Assigned · '+d.id,adding?'amber':'teal'))}
-      <div class="stack"><section class="dark"><h2>Confirm capture</h2><p>Use Follow Message Folder to check a new incoming message and a reply from the handset. Then confirm both database receipts.</p>
-      <div class="actions">${btn('Test Capture','cap-step','pulse','light','2')}<span class="small">${adding?'Link required':tested?'Demo test passed':'Ready to test'}</span></div></section>
-      ${card('Enrollment checks',row('Inventory assignment',badge(adding?'Draft':d.id,adding?'amber':'green'))+row('Attended device link',badge(adding?'Pending':'Linked',adding?'amber':'green'))+
-      row('Verification receipt',adding?'—':esc(receipt(d)))+row('Capture scope',esc(d.policy))+
-      '<p class="muted small space">'+(adding?'This fictional phone joins the fleet after the simulated link.':'Linked phones retain their assigned settings. '+(spare()?'Choose Assign new phone to try different settings.':'All six demo phones are assigned.'))+'</p>')}</div></div>`;
+    const fields=registration()+`<div id="existing-fields">
+      <div class="formgrid">
+        ${select('cap-person','Custodian',names,p.id)}
+        ${select('cap-asset','Inventory asset',knownAssets(),d.id)}
+      </div>
+      <div class="reg-meta">${icon('user')}<span>${esc(p.department)} · Phone ending ${esc(p.phone.slice(-4))}</span><span>Device record only</span></div>
+      <div class="formgrid">
+        ${pick('provider','Messaging service',['Signal','WhatsApp'])}
+        ${pick('station','Receiving station',['Collector 01','Collector 02','Collector 03'])}
+        <div class="wide">${pick('policy','Operating policy',['Standard archive','Text only'])}</div>
+      </div>
+      <div class="actions space">${btn('Link & verify','cap-link','link')+qrButton(d,'Show Signal QR')}${adding?btn('Return to linked phone','cap-cancel','back','outline'):''}</div></div>`;
+    const title=`<div class="cardhead"><h2 id="assign-label">Phone assignment</h2><span id="assign-state">${badge((adding?'Pending link':'Assigned')+' · '+d.id,adding?'amber':'teal')}</span></div>`;
+    const intro=`<div id="new-custodian" class="reg-new" tabindex="-1"><span>Select an existing custodian or register a new one.</span>${btn('Register custodian','cap-register','plus','outline')}</div>`;
+    return head('Enroll Device','Register a custodian and assign a corporate phone.',btn('Device directory','@devices','list','outline')+testBtn())+
+      steps(0)+`<div class="split"><section class="card">${title}${intro}${fields}</section>
+      <div class="stack" id="registration-guide" hidden>
+        <section class="dark"><h2>Custodian registration</h2><p>The custodian is the person responsible for this phone. Administrators and Help Desk can register them here.</p></section>
+        ${card('After registration',step('Confirm the assignment','Review the custodian and inventory ID, then choose the service, receiving station and operating policy.','phone')+step('Link & verify','Complete the attended link for this phone. Capture requires separate authorization.','link')+step('Keep access separate','Only an administrator can create a console account under Admin.','lock'))}
+      </div>
+      <div id="current-checks" class="stack">
+        <section class="dark"><h2>${adding?'Ready to link':'Confirm capture'}</h2><p>${adding?'The phone is assigned. Check its settings and verify the attended link before testing.':'Use Follow Message Folder to check an incoming message and a reply from the handset. Then confirm both database receipts.'}</p>
+        <div class="actions">${adding?btn('Link & verify','cap-link','link','light'):btn('Test Capture','cap-step','pulse','light','2')}<span class="small">${adding?'Link required':tested?'Demo test passed':'Ready to test'}</span></div></section>
+        ${card('Enrollment checks',row('Inventory assignment',badge(d.id,'green'))+row('Attended device link',badge(adding?'Pending':'Linked',adding?'amber':'green'))+
+        row('Verification receipt',adding?'—':esc(receipt(d)))+row('Capture scope',esc(d.policy))+
+        '<div class="space cap-help">'+step('Receiving station','The approved Windows computer that runs the receiver and forwards messages to the archive.','server')+step('Operating policy',d.policy==='Text only'?'Only text is included.':'Standard archive includes text and attachments.','shield')+'</div>')}
+      </div></div>`;
   };
+
   on('cap-cancel',()=>{S.capDraft=null;go('enroll');render()});
-  on('cap-verify',()=>{
+  function finishLink(){
     const d=draft(); if(!d)return;
     const {origin,...asset}=d;
-    if(d.name==='Logan Bay'&&!S.users.some(u=>u.name===d.name))S.users.push({name:d.name,role:'Custodian',team:d.group});
+
     S.devices.push({...asset,status:'Healthy',beat:'2 s',last:'—',pending:0,alerts:0});
     S.device=d.id;S.capDraft=null;log('Simulated enrollment',d.id);render();toast('Demo phone linked. Test Capture is ready.');
-  });
+  }
+  on('cap-verify',()=>{if(draft()?.provider==='WhatsApp')finishLink()});
   views.link=()=>{
     const d=chosen(),adding=!!draft();
-    const proceed=adding?btn('Simulate attended link','cap-verify','link'):btn('Continue to Test Capture','@test','pulse');
+    const proceed=adding?(d.provider==='Signal'?btn('Show Signal QR code','cap-qr','qr'):btn('Simulate attended link','cap-verify','link')):qrButton(d)+btn('Continue to Test Capture','@test','pulse');
     return head('Link & verify',desc(d),testBtn())+steps(1)+`<div class="split even">
       ${card('Attended link',`<div class="cap-blank">${icon(adding?'phone':'check')}<h2>${adding?'Ready for confirmation':'Demo phone linked'}</h2>
       <p>${esc(d.name)} · ${esc(d.id)} · ${esc(d.provider)}</p>${badge(adding?'Awaiting simulated link':'Receipt '+receipt(d),adding?'amber':'green')}</div>
       ${row('Receiving station',esc(d.station))}${row('Operating policy',esc(d.policy))}
-      <div class="actions space">${proceed}${adding?btn('Cancel request','cap-cancel','x','outline'):btn('Review assignment','@enroll','back','outline')}</div>`)}
+      <div class="actions space">${proceed}${adding?btn('Return to linked phone','cap-cancel','x','outline'):btn('Review assignment','@enroll','back','outline')}</div>`)}
       ${card('Verification sequence',step('Check asset and station','Match the phone to its custodian and receiving station.','phone')+
-      step('Confirm on the handset','In the live workflow, the device owner confirms the link in person. The demo never generates a real code.','link')+
+      step('Confirm on the handset','In the live workflow, the device owner confirms the link in person. The demo uses a simulated scan for Signal.','link')+
       step('Match the receipt','Confirm that the saved receipt belongs to this assignment.','file')+
       step('Check capture authorization','Linking a device alone does not authorize collection. This walkthrough uses only fictional records.','shield'))}</div>`;
   };
@@ -1100,85 +1234,78 @@ on('check-component',n=>{const [ic,title,scope,e,state,id,detail]=checks[n];moda
 {
   const actionRow = (...buttons) => '<div class="actions space">'+buttons.join('')+'</div>';
   const auditButton = () => btn('View audit log','@audit','list','outline');
-  const roles = {
-    Admin:'Manage profiles and review who can use the console.',
-    Helpdesk:'Enroll equipment and monitor assigned phones. Archive access is separate.',
-    Reviewer:'Review authorized records and evidence. Release decisions have separate permissions.',
-    Custodian:'A phone assignment alone gives no console access.'
-  };
-  const isOwner = u => u.role.toLowerCase()==='custodian';
-  const candidates = () => ['Drew Linden','Ari Wren','Mika Rowan','Jules Glen'].filter(name=>!S.users.some(u=>u.name===name));
-  const phonesOf = name => S.devices.filter(d=>d.name===name);
-  function deviceTag(name) {
-    const phones=phonesOf(name);
-    return badge(phones.length>1?phones.length+' devices':phones[0]?.id||'No device','blue');
-  }
 
-  function directoryList() {
-    const needle=(S.adName||'').toLowerCase().trim(), filter=S.adType||'All identities';
-    const matched=S.users.filter(u=>
-      [u.name,u.role,u.team,...phonesOf(u.name).map(d=>d.id)].join(' ').toLowerCase().includes(needle)
-      &&(filter==='All identities'||isOwner(u)===(filter==='Device custodians')));
+  const roles = {
+    Administrator:'Manage console accounts and system settings. Enroll phones, monitor devices and handle authorized capture, archive delivery, evidence and audit.',
+    'Help Desk':'Register custodians, enroll phones and handle assigned device incidents. No message access, export, delivery retry or capture control.',
+    Security:'Review and export authorized evidence and audit logs, retry delivery, control eligible capture and respond to incidents. May suspend accounts and revoke sessions in scope. No enrollment or account creation.'
+  };
+  const profiles=Object.keys(roles);
+  const candidates = () => ['Drew Linden','Ari Wren','Mika Rowan','Jules Glen'].filter(name=>!S.users.some(u=>u.name===name));
+  function directoryList(){
+    const needle=(S.adName||'').toLowerCase().trim(),filter=S.adType||'All profiles';
+    const matched=S.users.filter(u=>profiles.includes(u.role)&&(filter==='All profiles'||filter===u.role)&&
+      [u.name,u.role,u.team].join(' ').toLowerCase().includes(needle));
     return matched.length?table(['Identity','Profile','Collection','Access'],matched.map(u=>[
-      btn(u.name,'ad-inspect','', 'link',u.name),esc(u.role),esc(u.team),
-      isOwner(u)?deviceTag(u.name):badge('Active','green')])):
-      note('No matching identities','Clear the search or try another profile.','search');
+      btn(u.name,'ad-inspect','','link',u.name),esc(u.role),esc(u.team),badge('Active','green')])):
+      note('No matching accounts','Clear the search or try another profile.','search');
   }
-  views.users=()=>head('Users & profiles','Administration   /   Meridian Studio directory',btn('Create User','@create','plus'))+
+  views.users=()=>head('Users & profiles','Administration  /  Console access',btn('Create User','@create','plus'))+
     `<div class="split">
-    ${card('Accounts and custodians',
-    `<div class="formgrid">${input('ad-name','Search directory',S.adName||'','Name, role or device')}${select('ad-type','Identity type',['All identities','Console accounts','Device custodians'],S.adType||'All identities')}</div>
-    <div id="ad-list" class="space">${directoryList()}</div>`+
-    actionRow(btn('Assign a corporate phone','@enroll','phone','outline'),btn('Clear filters','ad-clear','refresh','link')),
-    badge(S.users.length+' identities','teal'))}
-    ${card('Profile boundaries',Object.entries(roles).map(([name,desc],i)=>step(name,desc,['key','phone','shield','user'][i])).join('')+
+    ${card('Console accounts',
+      `<div class="formgrid">${input('ad-name','Search accounts',S.adName||'','Name or collection')}${select('ad-type','Profile',['All profiles',...profiles],S.adType||'All profiles')}</div>
+      <div id="ad-list" class="space">${directoryList()}</div>`+actionRow(btn('Clear filters','ad-clear','refresh','link')),
+      badge(S.users.length+' accounts','teal'))}
+    ${card('Console profiles',Object.entries(roles).map(([name,desc],i)=>step(name,desc,['key','phone','shield'][i])).join('')+
     actionRow(btn('Sign-in & access','@access','lock','outline')))}
     </div>`;
-  on('ad-clear',()=>{S.adName='';S.adType='All identities';render()});
+  on('ad-clear',()=>{S.adName='';S.adType='All profiles';render()});
   on('ad-inspect',name=>{
     const u=S.users.find(x=>x.name===name);
-    if(!u)return;
-    const phones=phonesOf(name);
+    if(!u||!profiles.includes(u.role))return;
     modal(u.name,row('Profile',esc(u.role))+row('Collection',esc(u.team))+
-      row('Console access',isOwner(u)?'No login':badge('Demo account','green'))+
-      phones.map(d=>row('Assigned phone',btn(d.id+' · '+d.provider,'ad-device','phone','link',d.id))).join('')+
+      row('Console access',badge('Demo account','green'))+
       (u.purpose?row('Business purpose',esc(u.purpose)):'')+
-      note('Profile scope',roles[u.role]||roles.Helpdesk,'shield'),
-      phones.length?btn('Close','ad-dismiss','','outline'):btn('Review access','ad-access','key'));
+      note('Profile scope',roles[u.role],'shield'),btn('Review access','ad-access','key'));
   });
-  on('ad-device',id=>{S.device=id;closeModal();go('detail')});
   on('ad-access',()=>{closeModal();go('access')});
-  const teams=['Events','Design'];
-  views.create=()=>head('Create User','Administration   /   New console account',btn('Back to users','@users','back','outline'))+
+  const teams=['Events','Design','Operations','Records'];
+  const reasons={
+    Administrator:['Manage console access','Administer system configuration'],
+    'Help Desk':['Support device enrollment','Monitor device health'],
+    Security:['Review authorized evidence','Investigate an incident','Review capture authorization']
+  };
+  function purposeField(role){
+    if(!profiles.includes(role))return '<label>Business justification<select disabled id="ad-reason"><option value="">Choose an account profile first</option></select></label>';
+    return select('ad-reason','Business justification',[['','Select a reason'],...reasons[role]],'')+
+      '<div class="space">'+note(role,roles[role],'shield','teal')+'</div>';
+  }
+  views.create=()=>head('Create User','Administration  /  New console account',btn('Back to users','@users','back','outline'))+
     `<div class="split">
     ${card('Account information',candidates().length?
       `<div class="formgrid">
-        <div class="wide">${select('ad-person','Directory identity',candidates(),candidates()[0])}</div>
-        ${select('ad-team','Collection',teams,'Events')}${select('ad-role','Account profile',['Helpdesk','Reviewer'],'Helpdesk')}
-        <div class="wide" id="ad-purpose">${purposeField('Helpdesk')}</div>
-        <div class="wide">${note('Demo directory only','Choose a fictional identity. The account appears only in this walkthrough. No invitation, password or real access is created.','key','teal')}</div>
+        <div class="wide">${select('ad-person','Directory identity',[['','Select a verified identity'],...candidates()])}</div>
+        ${select('ad-team','Collection',[['','Select a collection'],...teams])}${select('ad-role','Account profile',[['','Choose a profile'],...profiles])}
+        <div class="wide" id="ad-purpose">${purposeField('')}</div>
+        <div class="wide">${note('Demo directory only','Choose a fictional identity. No invitation, password or real access is created.','key','teal')}</div>
       </div>`+actionRow(btn('Create account','ad-create','user'),btn('Cancel','@users','','link')):
       note('All sample identities assigned','Use Reset demo to start a new walkthrough.','users')+actionRow(btn('View users','@users','users')),
-      badge('Fictional identities','blue'))}
+      badge('Administrator only','blue'))}
     ${card('Access review',
-      step('Choose a limited profile','Helpdesk handles devices. Reviewers can inspect assigned evidence.','lock')+
-      step('Verify collection','Check the team and the business reason before saving.','shield')+
-      step('Keep assignments separate','Creating a login leaves device assignments unchanged.','phone')+
+      step('Choose one profile','Only Administrator, Help Desk and Security can sign in to the console.','lock')+
+      step('Verify collection','Check the scope and reason for access before saving.','shield')+
+      step('Keep enrollment separate','Register phone custodians under Devices → Enroll Device. This form creates a console account only.','phone')+
       step('Check the audit trail','Open the log to see the new account event.','list')+actionRow(auditButton()))}
     </div>`;
-  function purposeField(role) {
-    const list=role==='Reviewer'?['Review a records request','Inspect case evidence']:['Support device enrollment','Monitor device health'];
-    return select('ad-reason','Business justification',list,list[0]);
-  }
   on('ad-create',()=>{
     const name=val('ad-person'),team=val('ad-team'),role=val('ad-role'),purpose=val('ad-reason');
-    if(!candidates().includes(name)||!teams.includes(team)||!['Helpdesk','Reviewer'].includes(role)||!purpose){
-      toast('Choose an available identity, collection and profile.');return;
+    if(!candidates().includes(name)||!teams.includes(team)||!profiles.includes(role)||!reasons[role].includes(purpose)){
+      toast('Choose an identity, collection, profile and business justification.');return;
     }
     S.users.unshift({name,team,role,purpose});
-    S.adName='';S.adType='All identities';
+    S.adName='';S.adType='All profiles';
     log('Created demo account',name+' · '+team+' · '+role+' · '+purpose);
-    go('users');toast(name+' added to the demo directory.');
+    go('users');toast(name+' added to console accounts.');
   });
 
   views.holds=()=>head('Retention & legal holds','Records management   /   Preservation review',auditButton())+
@@ -1220,7 +1347,7 @@ on('check-component',n=>{const [ic,title,scope,e,state,id,detail]=checks[n];moda
 
   const eventClass=a=>/account|login|access|sign.in/i.test(a)?'Accounts':
     /hold|preserv/i.test(a)?'Legal holds':
-    /enroll|phone|link|capture|test|device|receiver/i.test(a)?'Devices':
+    /custodian|enroll|phone|link|capture|test|device|receiver/i.test(a)?'Devices':
     /export|download|FOIA|NARA/i.test(a)?'Exports':
     /case|AI\b|review|analysis|report/i.test(a)?'Analysis':'Operations';
   function events() {
@@ -1280,7 +1407,7 @@ on('check-component',n=>{const [ic,title,scope,e,state,id,detail]=checks[n];moda
         <p class="small space">Fictional session · No credentials collected</p>
       </section>
       ${card('Access the console',
-        row('Sample identity','Sky Ellis')+row('Account profile','Admin')+row('Collection','Meridian Studio')+
+        row('Sample identity','Sky Ellis')+row('Account profile','Administrator')+row('Collection','Meridian Studio')+
         note('Simulated sign-in','This demonstration skips authentication. No access card, directory service or real account is connected.','key','teal')+
         actionRow(btn('Continue as Sky Ellis','ad-session','shield'),btn('Explore fleet','@overview','grid','outline')),
         badge('Demo','teal'))}
@@ -1299,7 +1426,7 @@ const groups=[
 ];
 const pages='overview devices enroll link test follow detail search record analysis report review exports foia nara package holds users create audit components alerts access guidance'.split(' ');
 const labels=Object.assign({},...groups.map(g=>g[2]),{devices:'Device directory',analysis:'Insider Threat Analysis',link:'Link & verify',report:'AI threat analysis report',foia:'FOIA review package',nara:'NARA transfer preparation',guidance:'Records guidance',components:'Component health',alerts:'Alerts and coverage'});
-const route=()=>{let page=location.hash.slice(1);if(page==='activity')return 'overview';if(page==='example-thread')return 'record';if(/^screen-\d+$/.test(page))page=pages[+page.split('-')[1]-1];return pages.includes(page)?page:'overview'};
+const route=()=>{let page=location.hash.slice(1);if(page==='signal-qr')return 'link';if(page==='register')return 'enroll';if(page==='activity')return 'overview';if(page==='example-thread')return 'record';if(/^screen-\d+$/.test(page))page=pages[+page.split('-')[1]-1];return pages.includes(page)?page:'overview'};
 function go(page){closeModal();if(location.hash==='#'+page){render();scrollTo(0,0)}else location.hash=page}
 function navitem(id,label,current,ic=''){return `<a href="#${id}" ${current?'class="active" aria-current="page"':''}>${icon(ic)}${label}</a>`}
 function render(){
@@ -1324,7 +1451,10 @@ function changeScreen(){
  closeModal();
  if(location.hash==='#example-thread') S.record='MSG-204';
  render();
- if(location.hash==='#activity')actions['act-open']();else scrollTo(0,0)
+ if(location.hash==='#activity')actions['act-open']();else scrollTo(0,0);
+ if(location.hash==='#register')actions['cap-register']();
+ if(location.hash==='#signal-qr'||(route()==='link'&&S.openQR&&S.openQR===S.capDraft?.id))actions['cap-qr']();
+ S.openQR=null;
 }
 window.addEventListener('hashchange',changeScreen);
 if('scrollRestoration' in history)history.scrollRestoration='manual';
